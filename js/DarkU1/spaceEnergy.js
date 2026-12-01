@@ -70,6 +70,7 @@
         player.ds.spaceEnergyToGet = player.ds.spaceEnergyToGet.mul(levelableEffect("car", 408)[0])
         player.ds.spaceEnergyToGet = player.ds.spaceEnergyToGet.mul(levelableEffect("spet", 301)[0])
         player.ds.spaceEnergyToGet = player.ds.spaceEnergyToGet.mul(player.dec.samarium146Effect)
+        if (!player.pet.legPetTimers[0].active && hasMilestone("db", 201)) player.ds.spaceEnergyToGet = player.ds.spaceEnergyToGet.mul(player.db.boosterEffect2)
 
         player.ds.spaceEnergyEffect = player.ds.spaceEnergy.add(1).log(10).pow(1.4).div(25).add(1)
 

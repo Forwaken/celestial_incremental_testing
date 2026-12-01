@@ -2570,6 +2570,25 @@ addLayer("fl", {
                 return look
             }
         },
+        100: {
+            title: "Max Gild",
+            canClick() {return player.fl.goldenSeeds.gt(0)},
+            onClick() {
+                for (let i = 101; i < 626; ) {
+                    let tier = parseInt(i.toString()[1])+1
+                    if (!player.fl.gilding[i] && player.fl.goldenSeeds.gte(tier)) {
+                        player.fl.gilding[i] = true
+                        player.fl.goldenSeeds = player.fl.goldenSeeds.sub(tier)
+                    }
+                    if (i % 100 == 25) {i = i+76} else if (i % 10 == 5) {i = i+6} else {i++}
+                }
+            },
+            style() {
+                let look = {width: "200px", minHeight: "40px", color: "white", background: "#443619", border: "3px solid rgba(0,0,0,0.5)", borderRadius: "0"}
+                if (!this.canClick()) look.filter = "brightness(80%)"
+                return look
+            },
+        },
     },
     buyables: {
         1: {
@@ -2763,7 +2782,7 @@ addLayer("fl", {
         honeycombBar: {
             unlocked: true,
             direction: RIGHT,
-            width: 565,
+            width: 360,
             height: 20,
             progress() {
                 return player.al.highestHoneycomb.div(Decimal.pow(3, player.al.highestHoneycomb.add(1).log(3).ceil()))
@@ -2778,7 +2797,7 @@ addLayer("fl", {
         royalJellyBar: {
             unlocked: true,
             direction: RIGHT,
-            width: 565,
+            width: 360,
             height: 20,
             progress() {
                 return player.al.highestRoyalJelly.div(Decimal.pow(3, player.al.highestRoyalJelly.add(1).log(3).ceil()))
@@ -2928,8 +2947,13 @@ addLayer("fl", {
                                     ["raw-html", () => {return "You have<br>" + formatWhole(player.fl.goldenSeeds) + "/" + formatWhole(player.fl.goldenSeedsTotal) + "<br>Golden Seeds"}]
                                 ], {width: "200px", height: "85px", borderBottom: "5px solid #3e3117"}],
                             ]],
-                            ["bar", "honeycombBar"],
-                            ["bar", "royalJellyBar"],
+                            ["row", [
+                                ["style-column", [
+                                    ["bar", "honeycombBar"],
+                                    ["bar", "royalJellyBar"],
+                                ], {width: "360px", height: "40px", borderRight: "5px solid #3e3117"}],
+                                ["clickable", 100],
+                            ]],
                         ], {width: "565px", height: "130px", background: "#251d0d", borderBottom: "5px solid #3e3117"}],
                         ["row", [
                             ["top-column", [

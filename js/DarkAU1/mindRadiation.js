@@ -255,7 +255,8 @@
             currencyDisplayName: "Mind Radiation",
             currencyInternalName: "amount",
             effect() {
-                return player.dec.decay.pow(3).add(1)
+                if (player.pet.legPetTimers[0].active) return player.dec.decay.add(1)
+                return player.dec.decay.add(1).pow(3)
             },
             effectDisplay() { return "x" + format(upgradeEffect(this.layer, this.id)) }, // Add formatting to the effect
             style() {

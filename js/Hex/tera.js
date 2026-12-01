@@ -1651,7 +1651,7 @@ addLayer("tera", {
             }
         },
         "hex6": {
-            fullDisplay() {return "<h3>???</h3><br>???.<br><br>Cost: 1e6 ζ-Provenance<br><small>[REQ BEING IN HEX]</small>"},
+            fullDisplay() {return "<h3>To Infinitum</h3><br>Unlock a new row of infinitum upgrades.<br><br>Cost: 1e6 ζ-Provenance<br><small>[REQ BEING IN HEX]</small>"},
             unlocked() {return player.tera.unsealed},
             canAfford() { return player.h.stage.eq(6) && player.hpr.rank[5].gte(1e6)},
             pay() {player.hpr.rank[5] = player.hpr.rank[5].sub(1e6)},

@@ -204,7 +204,7 @@ addLayer("pu", {
             },
         },
         4: {
-            title: "Hold Card",
+            title() {return "Hold Card<br><small>In Slot " + (player.pu.heldIndex+1) + "</small>"},
             canClick() {return player.pu.heldCards[player.pu.heldIndex] != layers.pu.levelables.index && (layers.pu.levelables.index < 400 || layers.pu.levelables.index > 500) && layers.pu.levelables.index != 0},
             unlocked() {return hasMilestone("db", 100)},
             tooltip() {
@@ -269,7 +269,7 @@ addLayer("pu", {
                 }
             },
             style() {
-                let look = {width: "246px", border: "3px solid #0000003f", minHeight: "40px", color: "black", fontSize: "12px", borderRadius: "0px"}
+                let look = {width: "182px", border: "3px solid #0000003f", minHeight: "40px", color: "black", lineHeight: "1", borderRadius: "0px"}
                 look.backgroundColor = this.canClick() ? "#8ca3ff" : "#465280"
                 return look
             }
@@ -467,6 +467,44 @@ addLayer("pu", {
                 return look
             },
         },
+        22: {
+            title() {
+                let val = player.pu.heldCards[1]
+                if (val == null) val = 0
+                let str = "<img src='resources/Punchcards/"
+                if (val >= 100 && val < 200) {
+                    str = str.concat("commonPunchcard" + (val - 100))
+                } else if (val >= 200 && val < 300) {
+                    str = str.concat("rarePunchcard" + (val - 200))
+                } else if (val >= 300 && val < 400) {
+                    str = str.concat("epicPunchcard" + (val - 300))
+                } else if (val >= 400 && val < 500) {
+                    str = str.concat("legendaryPunchcard" + (val - 400))
+                } else if (val >= 500 && val < 600) {
+                    str = str.concat("radioactivePunchcard" + (val - 500))
+                }  else {
+                    str = str.concat("lockedPunchcard")
+                }
+                return str.concat(".png'style='width:70px;height:119px'></img>")
+            },
+            canClick() {
+                let val = player.pu.heldCards[1]
+                if (val == null) val = 0
+                return run(layers.pu.levelables[val].canSelect) && !getLevelableTier("pu", val, true) && player.pu.storedSelections.gte(1) && player.pu.heldCards[1] != 0
+            },
+            unlocked() { return player.pu.selTab == 1 && hasMilestone("db", 109)},
+            onClick() {
+                player.pu.selectionIndex = player.pu.heldCards[1]
+            },
+            style() {
+                let look = {width: "75px", height: "125px", border: "3px solid", padding: "0px", borderRadius: "0px", margin: "5px"}
+                if (player.pu.heldCards[1] != 0 && getLevelableTier("pu", player.pu.heldCards[1], true)) {look.borderColor = "#8c8"}
+                else if (!this.canClick()) {look.borderColor = "#c88"}
+                else if (player.pu.heldCards[1] != 0 && player.pu.selectionIndex == player.pu.heldCards[1] && player.pu.storedSelections.gte(1)) {look.borderColor = "white"} 
+                else {look.borderColor = "#444"}
+                return look
+            },
+        },
         50: {
             title() {
                 let val = player.pu.selectedPunchcards[4]
@@ -540,6 +578,36 @@ addLayer("pu", {
             style() {
                 let look = {width: "40px", minHeight: "150px", color: "white", border: "2px solid #384166", borderRadius: "40px 0 0 40px"}
                 look.backgroundColor = this.canClick() ? "black" : "#361e1e"
+                return look
+            },
+        },
+        301: {
+            title: "◀",
+            canClick() {return player.pu.heldIndex > 0},
+            unlocked() {return hasMilestone("db", 100)},
+            onClick() {
+                player.pu.heldIndex -= 1
+            },
+            style() {
+                let look = {width: "30px", minHeight: "40px", color: "black", border: "3px solid #0000003f", borderRadius: "0"}
+                look.backgroundColor = this.canClick() ? "#8ca3ff" : "#465280"
+                return look
+            },
+        },
+        302: {
+            title: "▶",
+            canClick() {
+                let max = 0
+                if (hasMilestone("db", 109)) max++
+                return player.pu.heldIndex < max
+            },
+            unlocked() {return hasMilestone("db", 100)},
+            onClick() {
+                player.pu.heldIndex += 1
+            },
+            style() {
+                let look = {width: "30px", minHeight: "40px", color: "black", border: "3px solid #0000003f", borderRadius: "0"}
+                look.backgroundColor = this.canClick() ? "#8ca3ff" : "#465280"
                 return look
             },
         },
@@ -3486,7 +3554,7 @@ addLayer("pu", {
                             ["clickable", 201],
                             ["style-row", [
                                 ["clickable", 11], ["clickable", 12], ["clickable", 13], ["clickable", 14],
-                                ["clickable", 21],
+                                ["clickable", 21], ["clickable", 22],
                             ], {width: "540px"}],
                             ["clickable", 202],
                         ], () => {
@@ -3528,7 +3596,11 @@ addLayer("pu", {
                             ["levelable-display", [
                                 ["clickable", 1],
                                 ["style-row", [], () => {return hasMilestone("db", 100) ? {width: "2px", height: "40px", background: "white"} : {display: "none !important"}}],
+                                ["clickable", 301],
+                                ["style-row", [], () => {return hasMilestone("db", 100) ? {width: "2px", height: "40px", background: "white"} : {display: "none !important"}}],
                                 ["clickable", 4],
+                                ["style-row", [], () => {return hasMilestone("db", 100) ? {width: "2px", height: "40px", background: "white"} : {display: "none !important"}}],
+                                ["clickable", 302],
                             ], {width: "620px", background: "#232940"}],
                         ], {width: "620px", height: "175px", borderBottom: "3px solid #8ca3ff"}],
                         ["always-scroll-column", [

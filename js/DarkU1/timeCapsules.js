@@ -37,6 +37,7 @@
         if (getLevelableTier("pu", 114, true)) player.dt.timeCapsulesToGet = player.dt.timeCapsulesToGet.mul(levelableEffect("pu", 114)[0])
         if (getLevelableTier("pu", 215, true)) player.dt.timeCapsulesToGet = player.dt.timeCapsulesToGet.mul(levelableEffect("pu", 215)[0])
         if (hasAchievement("achievements", 1204)) player.dt.timeCapsulesToGet = player.dt.timeCapsulesToGet.mul(1.1)
+        if (player.pet.legPetTimers[0].active && hasMilestone("db", 201)) player.dt.timeCapsulesToGet = player.dt.timeCapsulesToGet.mul(player.db.boosterEffect2)
 
         player.dt.timeCapsulesToGet = player.dt.timeCapsulesToGet.floor()
 

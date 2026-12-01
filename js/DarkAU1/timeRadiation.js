@@ -423,14 +423,15 @@
             currency() { return player.tr.radiation.amount},
             pay(amt) { player.tr.radiation.amount = this.currency().sub(amt) },
             effect(x) {
-                let eff = getBuyableAmount(this.layer, this.id).pow(20).add(1)
+                let eff = getBuyableAmount(this.layer, this.id).add(1).pow(20)
+                if (player.pet.legPetTimers[0].active) eff = getBuyableAmount(this.layer, this.id).add(1).pow(5)
                 return eff
             },
             unlocked() { return hasUpgrade("hr", 16) },
             cost(x) { return this.costGrowth().pow(x || getBuyableAmount(this.layer, this.id)).mul(this.costBase()) },
             canAfford() { return this.currency().gte(this.cost()) },
             title() {
-                return "Softcap Extension Multiplier^20"
+                return "Softcap Extension Multiplier^2"
             },
             display() {
                 return "which are extending the second unavoidable softcap by x" + format(tmp[this.layer].buyables[this.id].effect) + ".\n\

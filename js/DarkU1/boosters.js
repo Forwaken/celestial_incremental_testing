@@ -11,7 +11,8 @@
         bestBoosters: new Decimal(0),
         bestBoosters2: new Decimal(0),
         boosters: new Decimal(0),
-        boosterEffect: new Decimal(0),
+        boosterEffect: new Decimal(1),
+        boosterEffect2: new Decimal(1),
         boosterReq: new Decimal(1e9),
         boosterReqDivisor: new Decimal(1),
         boosterReqRoot: new Decimal(1),
@@ -75,6 +76,9 @@
         if (getLevelableTier("pu", 403, true)) player.db.boosterEffect = player.db.boosterEffect.pow(buyableEffect("ani", 33))
         if (hasUpgrade("dv", 12)) player.db.boosterEffect = player.db.boosterEffect.pow(player.dgr.grassEclipseEffect);
         player.db.boosterEffect = player.db.boosterEffect.pow(buyableEffect("dt", 12))
+
+        if (player.pet.legPetTimers[0].active) player.db.boosterEffect2 = Decimal.pow(1.1, player.db.boosters.sub(100).max(0))
+        else player.db.boosterEffect2 = Decimal.pow(1.2, player.db.boosters.sub(100).max(0))
 
         if (player.pet.legPetTimers[0].active && player.db.boosters.gt(player.db.bestBoosters)) { 
             player.db.bestBoosters = player.db.boosters
@@ -362,10 +366,21 @@
                 return look
             },
         },
+        109: {
+            requirementDescription: "100 Total Boosters",
+            effectDescription() {return "Unlock the second card holding slot."},
+            unlocked() { return player.lightRift.interspaceUnlocked },
+            done() {return player.db.bestBoosters.gte(100) && player.lightRift.interspaceUnlocked},
+            style() {
+                let look = {width: "500px", minHeight: "75px", color: "white", border: "3px solid #9f98d4", borderTop: "0px", borderRadius: "0px"}
+                if (hasMilestone("db", this.id)) {look.backgroundColor = "#1a3b0f"} else {look.backgroundColor = "#361e1e"}
+                return look
+            },
+        },
         
         201: {
             requirementDescription: "100 Total Boosters",
-            effectDescription: "[COMING SOON]",
+            effectDescription: "Unlock a second booster effect.",
             done() { return player.db.bestBoosters2.gte(100) },
             style() {
                 let look = {width: "500px", minHeight: "75px", color: "white", border: "3px solid #9f98d4", borderTop: "0px", borderRadius: "0px"}
@@ -392,6 +407,15 @@
                         else return "(Best boosters [SMA]: " + formatWhole(player.db.bestBoosters2) + ")"
                     }, {color: "white", fontSize: "16px", fontFamily: "monospace"}],
                     ["raw-html", () => {return player.pet.legPetTimers[0].active ? "Boosts point gain by x" + format(player.db.boosterEffect) : "Extends unavoidable point softcap<sup>2</sup> by x" + format(player.db.boosterEffect)}, {color: "white", fontSize: "20px", fontFamily: "monospace"}],
+                    ["raw-html", () => {
+                        if (!hasMilestone("db", 201)) return ""
+                        return player.pet.legPetTimers[0].active ? "[After 100] Boosts time capsules by x" + format(player.db.boosterEffect2) : 
+                        "[After 100] Boosts space energy by x" + format(player.db.boosterEffect2)
+                    }, () => {
+                        let look = {fontSize: "20px", fontFamily: "monospace"}
+                        if (player.db.boosters.gte(100)) {look.color = "white"} else {look.color = "gray"}
+                        return look
+                    }],
                     ['blank', '25px'],
                     ["row", [["clickable", 11]]],
                     ['blank', '25px'],
@@ -593,6 +617,16 @@
                                     return look
                                 }],
                                 ["titleless-milestone", 108],
+                            ]],
+                            ["style-row", [
+                                ["style-column", [
+                                    ["raw-html", "100", {color: "white", fontSize: "32px", fontFamily: "monospace"}],
+                                ], () => {
+                                    let look =  {backgroundColor: "#6e64c4", border: "3px solid #9f98d4", borderRight: "0px", borderTop: "0px", borderRadius: "0px", width: "75px", height: "75px"}
+                                    look.display = tmp.db.milestones[109].unlocked ? "" : "none !important"
+                                    return look
+                                }],
+                                ["titleless-milestone", 109],
                             ]],
                             ], () => {return player.db.milestoneTab == 1 ? {} : {display: "none !important"}}],
 

@@ -1,7 +1,7 @@
 const MERIDIANS = {
     0: {
         name: "Hara",
-        exponential: true,
+        type: "exponential",
         base: [new Decimal(1000000)],
         scale: [new Decimal(1000)],
         resource() {return [player.mse.ki]},
@@ -26,10 +26,12 @@ const MERIDIANS = {
     },
     1: {
         name: "Lung Point",
-        base: () => [new Decimal(500).div(player.mme.meridianKiDiv).div(buyableEffect("mse", "mea1"))],
-        scale: [new Decimal(1.8)],
-        resource() {return [player.mse.ki]},
-        resourceName: ["Ki"],
+        type: "polylog",
+        base: () => new Decimal(500).div(player.mme.meridianKiDiv).div(buyableEffect("mse", "mea1")), // Base Cost
+        scale: new Decimal(125), // Exponent Log Value
+        scale2: new Decimal(1), // Exponent Multiplier
+        resource() {return player.mse.ki},
+        resourceName: "Ki",
         auto() {return buyableEffect("mse", "mea2").sub(1)},
         effect() {return [player.mme.meridian[1].level.pow(0.7).div(3).add(1), player.mme.meridian[1].level.pow(1.2).add(1)]},
         effectDisplay() {
@@ -68,7 +70,7 @@ const MERIDIANS = {
     },
     3: {
         name: "Yang Linking Vessel",
-        exponential: true,
+        type: "exponential",
         base: () => [new Decimal(4).div(buyableEffect("mse", "mez1"))],
         scale: [new Decimal(2)],
         resource() {return [player.mme.meridian[2].level]},
@@ -90,7 +92,7 @@ const MERIDIANS = {
     },
     4: {
         name: "Yang Heel Vessel",
-        exponential: true,
+        type: "exponential",
         base: () => [new Decimal(3).div(buyableEffect("mse", "mey1"))],
         scale: [new Decimal(3)],
         resource() {return [player.mme.meridian[3].level]},
@@ -112,10 +114,12 @@ const MERIDIANS = {
     },
     5: {
         name: "Pericardium Point",
-        base: () => [new Decimal(10000).div(player.mme.meridianKiDiv).div(buyableEffect("mse", "mec1"))],
-        scale: [new Decimal(2)],
-        resource() {return [player.mse.ki]},
-        resourceName: ["Ki"],
+        type: "polylog",
+        base: () => new Decimal(10000).div(player.mme.meridianKiDiv).div(buyableEffect("mse", "mec1")),
+        scale: new Decimal(100),
+        scale2: new Decimal(1.5),
+        resource() {return player.mse.ki},
+        resourceName: "Ki",
         auto() {return buyableEffect("mse", "mec2").sub(1)},
         effect() {return [player.mme.meridian[5].level.pow(0.72).div(4).add(1), player.mme.meridian[5].level.pow(1.1).div(1.5).add(1)]},
         effectDisplay() {
@@ -521,13 +525,21 @@ addLayer("mme", {
         player.mme.meridianTotal = new Decimal(0)
         for (let i = 0; i < 21; i++) {
             let merGains = []
-            if (MERIDIANS[i].exponential) {
-                for (let j = 0; j < 3; j++) {
-                    if (run(MERIDIANS[i].base, MERIDIANS[i])[j]) merGains.push(run(MERIDIANS[i].resource, MERIDIANS[i])[j].max(1).mul(player.mme.meridianDiv).div(run(MERIDIANS[i].base, MERIDIANS[i])[j]).ln().div(run(MERIDIANS[i].scale, MERIDIANS[i])[j].max(1).ln()).add(1).sub(player.mme.meridian[i].level).max(0))
-                }
-            } else {
-                for (let j = 0; j < 3; j++) {
-                    if (run(MERIDIANS[i].base, MERIDIANS[i])[j]) merGains.push(layers.h.hexGain(run(MERIDIANS[i].resource, MERIDIANS[i])[j], run(MERIDIANS[i].base, MERIDIANS[i])[j], run(MERIDIANS[i].scale, MERIDIANS[i])[j], player.mme.meridianDiv).sub(player.mme.meridian[i].level).max(0))
+            for (let j = 0; j < 3; j++) {
+                switch (MERIDIANS[i].type) {
+                    case "exponential":
+                        if (run(MERIDIANS[i].base, MERIDIANS[i])[j]) merGains.push(run(MERIDIANS[i].resource, MERIDIANS[i])[j].max(1).mul(player.mme.meridianDiv).div(run(MERIDIANS[i].base, MERIDIANS[i])[j]).ln().div(run(MERIDIANS[i].scale, MERIDIANS[i])[j].max(1).ln()).add(1).sub(player.mme.meridian[i].level).max(0))
+                        break;
+                    case "polylog":
+                        if (run(MERIDIANS[i].base, MERIDIANS[i])) {
+                            let scale = run(MERIDIANS[i].scale, MERIDIANS[i])
+                            let scale2 = run(MERIDIANS[i].scale2, MERIDIANS[i])
+                            merGains.push(Decimal.pow(scale, Decimal.div(Decimal.pow(scale2.pow(2).add(Decimal.logarithm(run(MERIDIANS[i].resource, MERIDIANS[i]).mul(player.mme.meridianDiv).div(run(MERIDIANS[i].base, MERIDIANS[i])).max(0.99), scale).mul(4)), 0.5).sub(scale2), 2)).sub(player.mme.meridian[i].level).max(0))
+                        }
+                        break;
+                    default:
+                        if (run(MERIDIANS[i].base, MERIDIANS[i])[j]) merGains.push(layers.h.hexGain(run(MERIDIANS[i].resource, MERIDIANS[i])[j], run(MERIDIANS[i].base, MERIDIANS[i])[j], run(MERIDIANS[i].scale, MERIDIANS[i])[j], player.mme.meridianDiv).sub(player.mme.meridian[i].level).max(0))
+                        break;
                 }
             }
             for (let k = 0; k < merGains.length; ) {
@@ -568,14 +580,20 @@ addLayer("mme", {
         str = str.concat("<hr>")
         if (MERIDIANS[index].effectDisplay) str = str.concat(run(MERIDIANS[index].effectDisplay, MERIDIANS[index]) + "<hr>")
         str = str.concat("Next Req:")
-        if (MERIDIANS[index].exponential) {
-            if (run(MERIDIANS[index].base, MERIDIANS[player.mme.meridianSelect])[0]) str = str.concat(" " + formatSimple(Decimal.pow(run(MERIDIANS[index].scale, MERIDIANS[index])[0], player.mme.meridian[index].level.add(player.mme.meridian[index].gain)).mul(run(MERIDIANS[index].base, MERIDIANS[index])[0]).div(player.mme.meridianDiv)) + " " + MERIDIANS[index].resourceName[0])
-            if (run(MERIDIANS[index].base, MERIDIANS[player.mme.meridianSelect])[1]) str = str.concat(",<br>" + formatSimple(Decimal.pow(run(MERIDIANS[index].scale, MERIDIANS[index])[1], player.mme.meridian[index].level.add(player.mme.meridian[index].gain)).mul(run(MERIDIANS[index].base, MERIDIANS[index])[1]).div(player.mme.meridianDiv)) + " " + MERIDIANS[index].resourceName[1])
-            if (run(MERIDIANS[index].base, MERIDIANS[player.mme.meridianSelect])[2]) str = str.concat(",<br>" + formatSimple(Decimal.pow(run(MERIDIANS[index].scale, MERIDIANS[index])[2], player.mme.meridian[index].level.add(player.mme.meridian[index].gain)).mul(run(MERIDIANS[index].base, MERIDIANS[index])[2]).div(player.mme.meridianDiv)) + " " + MERIDIANS[index].resourceName[2])
-        } else {
-            if (run(MERIDIANS[index].base, MERIDIANS[player.mme.meridianSelect])[0]) str = str.concat(" " + formatSimple(layers.h.hexReq(player.mme.meridian[index].level.add(player.mme.meridian[index].gain), run(MERIDIANS[index].base, MERIDIANS[index])[0], run(MERIDIANS[index].scale, MERIDIANS[index])[0], player.mme.meridianDiv)) + " " + MERIDIANS[index].resourceName[0])
-            if (run(MERIDIANS[index].base, MERIDIANS[player.mme.meridianSelect])[1]) str = str.concat(",<br>" + formatSimple(layers.h.hexReq(player.mme.meridian[index].level.add(player.mme.meridian[index].gain), run(MERIDIANS[index].base, MERIDIANS[index])[1], run(MERIDIANS[index].scale, MERIDIANS[index])[1], player.mme.meridianDiv)) + " " + MERIDIANS[index].resourceName[1])
-            if (run(MERIDIANS[index].base, MERIDIANS[player.mme.meridianSelect])[2]) str = str.concat(",<br>" + formatSimple(layers.h.hexReq(player.mme.meridian[index].level.add(player.mme.meridian[index].gain), run(MERIDIANS[index].base, MERIDIANS[index])[2], run(MERIDIANS[index].scale, MERIDIANS[index])[2], player.mme.meridianDiv)) + " " + MERIDIANS[index].resourceName[2])
+        switch (MERIDIANS[index].type) {
+            case "exponential":
+                if (run(MERIDIANS[index].base, MERIDIANS[index])[0]) str = str.concat(" " + formatSimple(Decimal.pow(run(MERIDIANS[index].scale, MERIDIANS[index])[0], player.mme.meridian[index].level.add(player.mme.meridian[index].gain)).mul(run(MERIDIANS[index].base, MERIDIANS[index])[0]).div(player.mme.meridianDiv)) + " " + MERIDIANS[index].resourceName[0])
+                if (run(MERIDIANS[index].base, MERIDIANS[index])[1]) str = str.concat(",<br>" + formatSimple(Decimal.pow(run(MERIDIANS[index].scale, MERIDIANS[index])[1], player.mme.meridian[index].level.add(player.mme.meridian[index].gain)).mul(run(MERIDIANS[index].base, MERIDIANS[index])[1]).div(player.mme.meridianDiv)) + " " + MERIDIANS[index].resourceName[1])
+                if (run(MERIDIANS[index].base, MERIDIANS[index])[2]) str = str.concat(",<br>" + formatSimple(Decimal.pow(run(MERIDIANS[index].scale, MERIDIANS[index])[2], player.mme.meridian[index].level.add(player.mme.meridian[index].gain)).mul(run(MERIDIANS[index].base, MERIDIANS[index])[2]).div(player.mme.meridianDiv)) + " " + MERIDIANS[index].resourceName[2])
+                break;
+            case "polylog":
+                    if (run(MERIDIANS[index].base, MERIDIANS[index])) str = str.concat(" " + formatSimple(run(MERIDIANS[index].base, MERIDIANS[index]).mul(Decimal.pow(player.mme.meridian[index].level.add(1), run(MERIDIANS[index].scale2, MERIDIANS[index]).add(player.mme.meridian[index].level.add(1).log(run(MERIDIANS[index].scale, MERIDIANS[index]))))).div(player.mme.meridianDiv)) + " " + MERIDIANS[index].resourceName)
+                break;
+            default:
+                    if (run(MERIDIANS[index].base, MERIDIANS[index])[0]) str = str.concat(" " + formatSimple(layers.h.hexReq(player.mme.meridian[index].level.add(player.mme.meridian[index].gain), run(MERIDIANS[index].base, MERIDIANS[index])[0], run(MERIDIANS[index].scale, MERIDIANS[index])[0], player.mme.meridianDiv)) + " " + MERIDIANS[index].resourceName[0])
+                    if (run(MERIDIANS[index].base, MERIDIANS[index])[1]) str = str.concat(",<br>" + formatSimple(layers.h.hexReq(player.mme.meridian[index].level.add(player.mme.meridian[index].gain), run(MERIDIANS[index].base, MERIDIANS[index])[1], run(MERIDIANS[index].scale, MERIDIANS[index])[1], player.mme.meridianDiv)) + " " + MERIDIANS[index].resourceName[1])
+                    if (run(MERIDIANS[index].base, MERIDIANS[index])[2]) str = str.concat(",<br>" + formatSimple(layers.h.hexReq(player.mme.meridian[index].level.add(player.mme.meridian[index].gain), run(MERIDIANS[index].base, MERIDIANS[index])[2], run(MERIDIANS[index].scale, MERIDIANS[index])[2], player.mme.meridianDiv)) + " " + MERIDIANS[index].resourceName[2])
+                break;
         }
         if (index != 0) str = str.concat("<br>Next Cap: +" + formatSimple(Decimal.pow(run(MERIDIANS[index].mScale), player.mme.meridian[index].cap.sub(1)).mul(run(MERIDIANS[index].mBase)).div(player.mme.penaltyDiv).mul(10).floor().div(10)) + " Miasma")
         return str
@@ -1160,22 +1178,23 @@ addLayer("mme", {
                 ["style-column", [
                     ["row", [
                         ["raw-html", () => {
-                            if (run(MERIDIANS[player.mme.meridianSelect].base, MERIDIANS[player.mme.meridianSelect])[0]) {
-                                if (MERIDIANS[player.mme.meridianSelect].exponential) return "Next Req: " + formatSimple(Decimal.pow(run(MERIDIANS[player.mme.meridianSelect].scale, MERIDIANS[player.mme.meridianSelect])[0], player.mme.meridian[player.mme.meridianSelect].level.add(player.mme.meridian[player.mme.meridianSelect].gain)).mul(run(MERIDIANS[player.mme.meridianSelect].base, MERIDIANS[player.mme.meridianSelect])[0]).div(player.mme.meridianDiv)) + " " + MERIDIANS[player.mme.meridianSelect].resourceName[0]
-                                else return "Next Req: " + formatSimple(layers.h.hexReq(player.mme.meridian[player.mme.meridianSelect].level.add(player.mme.meridian[player.mme.meridianSelect].gain), run(MERIDIANS[player.mme.meridianSelect].base, MERIDIANS[player.mme.meridianSelect])[0], run(MERIDIANS[player.mme.meridianSelect].scale, MERIDIANS[player.mme.meridianSelect])[0], player.mme.meridianDiv)) + " " + MERIDIANS[player.mme.meridianSelect].resourceName[0]
-                            } else return "Next Req: "
-                        }, {color: "white", fontSize: "16px", fontFamily: "monospace"}],
-                        ["raw-html", () => {
-                            if (run(MERIDIANS[player.mme.meridianSelect].base, MERIDIANS[player.mme.meridianSelect])[1]) {
-                                if (MERIDIANS[player.mme.meridianSelect].exponential) return ", " + formatSimple(Decimal.pow(run(MERIDIANS[player.mme.meridianSelect].scale, MERIDIANS[player.mme.meridianSelect])[1], player.mme.meridian[player.mme.meridianSelect].level.add(player.mme.meridian[player.mme.meridianSelect].gain)).mul(run(MERIDIANS[player.mme.meridianSelect].base, MERIDIANS[player.mme.meridianSelect])[1]).div(player.mme.meridianDiv)) + " " + MERIDIANS[player.mme.meridianSelect].resourceName[1]
-                                else return ", " + formatSimple(layers.h.hexReq(player.mme.meridian[player.mme.meridianSelect].level.add(player.mme.meridian[player.mme.meridianSelect].gain), run(MERIDIANS[player.mme.meridianSelect].base, MERIDIANS[player.mme.meridianSelect])[1], run(MERIDIANS[player.mme.meridianSelect].scale, MERIDIANS[player.mme.meridianSelect])[1], player.mme.meridianDiv)) + " " + MERIDIANS[player.mme.meridianSelect].resourceName[1]
-                            } else return ""
-                        }, {color: "white", fontSize: "16px", fontFamily: "monospace"}],
-                        ["raw-html", () => {
-                            if (run(MERIDIANS[player.mme.meridianSelect].base, MERIDIANS[player.mme.meridianSelect])[2]) {
-                                if (MERIDIANS[player.mme.meridianSelect].exponential) return ", " + formatSimple(Decimal.pow(run(MERIDIANS[player.mme.meridianSelect].scale, MERIDIANS[player.mme.meridianSelect])[2], player.mme.meridian[player.mme.meridianSelect].level.add(player.mme.meridian[player.mme.meridianSelect].gain)).mul(run(MERIDIANS[player.mme.meridianSelect].base, MERIDIANS[player.mme.meridianSelect])[2]).div(player.mme.meridianDiv)) + " " + MERIDIANS[player.mme.meridianSelect].resourceName[2]
-                                else return ", " + formatSimple(layers.h.hexReq(player.mme.meridian[player.mme.meridianSelect].level.add(player.mme.meridian[player.mme.meridianSelect].gain), run(MERIDIANS[player.mme.meridianSelect].base, MERIDIANS[player.mme.meridianSelect])[2], run(MERIDIANS[player.mme.meridianSelect].scale, MERIDIANS[player.mme.meridianSelect])[2], player.mme.meridianDiv)) + " " + MERIDIANS[player.mme.meridianSelect].resourceName[2]
-                            } else return ""
+                            let str = "Next Req: "
+                            switch (MERIDIANS[player.mme.meridianSelect].type) {
+                                case "exponential":
+                                    if (run(MERIDIANS[player.mme.meridianSelect].base, MERIDIANS[player.mme.meridianSelect])[0]) str = str.concat(" " + formatSimple(Decimal.pow(run(MERIDIANS[player.mme.meridianSelect].scale, MERIDIANS[player.mme.meridianSelect])[0], player.mme.meridian[player.mme.meridianSelect].level.add(player.mme.meridian[player.mme.meridianSelect].gain)).mul(run(MERIDIANS[player.mme.meridianSelect].base, MERIDIANS[player.mme.meridianSelect])[0]).div(player.mme.meridianDiv)) + " " + MERIDIANS[player.mme.meridianSelect].resourceName[0])
+                                    if (run(MERIDIANS[player.mme.meridianSelect].base, MERIDIANS[player.mme.meridianSelect])[1]) str = str.concat(" " + formatSimple(Decimal.pow(run(MERIDIANS[player.mme.meridianSelect].scale, MERIDIANS[player.mme.meridianSelect])[1], player.mme.meridian[player.mme.meridianSelect].level.add(player.mme.meridian[player.mme.meridianSelect].gain)).mul(run(MERIDIANS[player.mme.meridianSelect].base, MERIDIANS[player.mme.meridianSelect])[1]).div(player.mme.meridianDiv)) + " " + MERIDIANS[player.mme.meridianSelect].resourceName[1])
+                                    if (run(MERIDIANS[player.mme.meridianSelect].base, MERIDIANS[player.mme.meridianSelect])[2]) str = str.concat(" " + formatSimple(Decimal.pow(run(MERIDIANS[player.mme.meridianSelect].scale, MERIDIANS[player.mme.meridianSelect])[2], player.mme.meridian[player.mme.meridianSelect].level.add(player.mme.meridian[player.mme.meridianSelect].gain)).mul(run(MERIDIANS[player.mme.meridianSelect].base, MERIDIANS[player.mme.meridianSelect])[2]).div(player.mme.meridianDiv)) + " " + MERIDIANS[player.mme.meridianSelect].resourceName[2])
+                                    break;
+                                case "polylog":
+                                    if (run(MERIDIANS[player.mme.meridianSelect].base, MERIDIANS[player.mme.meridianSelect])) str = str.concat(" " + formatSimple(run(MERIDIANS[player.mme.meridianSelect].base, MERIDIANS[player.mme.meridianSelect]).mul(Decimal.pow(player.mme.meridian[player.mme.meridianSelect].level.add(1), run(MERIDIANS[player.mme.meridianSelect].scale2, MERIDIANS[player.mme.meridianSelect]).add(player.mme.meridian[player.mme.meridianSelect].level.add(1).log(run(MERIDIANS[player.mme.meridianSelect].scale, MERIDIANS[player.mme.meridianSelect]))))).div(player.mme.meridianDiv)) + " " + MERIDIANS[player.mme.meridianSelect].resourceName)
+                                    break;
+                                default:
+                                    if (run(MERIDIANS[player.mme.meridianSelect].base, MERIDIANS[player.mme.meridianSelect])[0]) str = str.concat("  " + formatSimple(layers.h.hexReq(player.mme.meridian[player.mme.meridianSelect].level.add(player.mme.meridian[player.mme.meridianSelect].gain), run(MERIDIANS[player.mme.meridianSelect].base, MERIDIANS[player.mme.meridianSelect])[0], run(MERIDIANS[player.mme.meridianSelect].scale, MERIDIANS[player.mme.meridianSelect])[0], player.mme.meridianDiv)) + " " + MERIDIANS[player.mme.meridianSelect].resourceName[0])
+                                    if (run(MERIDIANS[player.mme.meridianSelect].base, MERIDIANS[player.mme.meridianSelect])[1]) str = str.concat("  " + formatSimple(layers.h.hexReq(player.mme.meridian[player.mme.meridianSelect].level.add(player.mme.meridian[player.mme.meridianSelect].gain), run(MERIDIANS[player.mme.meridianSelect].base, MERIDIANS[player.mme.meridianSelect])[1], run(MERIDIANS[player.mme.meridianSelect].scale, MERIDIANS[player.mme.meridianSelect])[1], player.mme.meridianDiv)) + " " + MERIDIANS[player.mme.meridianSelect].resourceName[1])
+                                    if (run(MERIDIANS[player.mme.meridianSelect].base, MERIDIANS[player.mme.meridianSelect])[2]) str = str.concat("  " + formatSimple(layers.h.hexReq(player.mme.meridian[player.mme.meridianSelect].level.add(player.mme.meridian[player.mme.meridianSelect].gain), run(MERIDIANS[player.mme.meridianSelect].base, MERIDIANS[player.mme.meridianSelect])[2], run(MERIDIANS[player.mme.meridianSelect].scale, MERIDIANS[player.mme.meridianSelect])[2], player.mme.meridianDiv)) + " " + MERIDIANS[player.mme.meridianSelect].resourceName[2])
+                                    break;
+                            }
+                            return str
                         }, {color: "white", fontSize: "16px", fontFamily: "monospace"}],
                     ]],
                     ["raw-html", () => {

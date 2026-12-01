@@ -946,8 +946,7 @@ addLayer("bh", {
         if (player.bh.autoCooldown.gte(30) && player.bh.autoEnter) {
             player.bh.autoCooldown = new Decimal(0)
             if (player.bh.autoEnter == "laboratory") {
-                player.laboratory.cooldown = player.laboratory.cooldownMax
-                player.bh.autoCooldown = Decimal.mul(player.laboratory.cooldownMax.sub(30), -1)
+                clickClickable("laboratory", "enter")
             }
             if (player.bh.autoEnter == "zarDungeon") {
                 BHStageEnter("zarDungeon", [player.zarDungeon.navToggle ? "nav" : "none", player.zarDungeon.diceFiveToggle ? "diceFive" : "none", "none"])
@@ -2020,7 +2019,10 @@ addLayer("bh", {
             },
         },
         "Auto-Enter": {
-            title() {return player.bh.autoEnter ? "<div style='margin-bottom:-20px;line-height:1'>Auto Enter<br><small>[" + BHS[player.bh.autoEnter].nameCap + "]<br>[" + formatTime(Decimal.sub(30, player.bh.autoCooldown)) + "]</small></div>" : "Auto Enter<br><small>[Disabled]"},
+            title() {
+                if (player.bh.autoEnter == "laboratory") return "<div style='margin-bottom:-20px;line-height:0.8'>Auto Enter<br><small style='font-size:10px'>[" + BHS[player.bh.autoEnter].nameCap + "]<br>[On Cooldown]</small></div>"
+                return player.bh.autoEnter ? "<div style='margin-bottom:-20px;line-height:0.8'>Auto Enter<br><small style='font-size:10px'>[" + BHS[player.bh.autoEnter].nameCap + "]<br>[" + formatTime(Decimal.sub(30, player.bh.autoCooldown)) + "]</small></div>" : "Auto Enter<br><small>[Disabled]"
+            },
             canClick: true,
             unlocked: true,
             tooltip: "Activates after 30 seconds when exiting a BH stage",
@@ -2030,10 +2032,6 @@ addLayer("bh", {
                     player.bh.autoCooldown = new Decimal(0)
                 } else {
                     player.bh.autoEnter = player.subtabs["bh"]["stages"]
-                    if (player.subtabs["bh"]["stages"] == "laboratory") {
-                        player.laboratory.cooldown = player.laboratory.cooldownMax
-                        player.bh.autoCooldown = Decimal.mul(player.laboratory.cooldown.sub(30), -1)
-                    }
                 }
             },
             style: {width: "110px", minHeight: "55px", color: "var(--textColor)", background: "var(--miscButtonHover)", border: "3px solid var(--miscButton)", borderRadius: "15px"},
