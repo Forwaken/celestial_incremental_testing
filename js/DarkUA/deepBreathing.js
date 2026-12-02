@@ -693,8 +693,7 @@ addLayer("mdb", {
         ["style-row", [["clickable", 1], ["style-row", [], {width: "3px", height: "40px", background: "#556"}], ["clickable", 2]], {width: "700px", height: "40px", border: "3px solid #556", marginTop: "-3px"}],
         ["buttonless-microtabs", "stuff", { 'border-width': '0px' }],
         ["style-row", [
-            ["raw-html", "<i>Penalty is applied once, even when buying max", {color: "white", fontSize: "16px", fontFamily: "monospace"}],
-        ], {width: "700px", height: "30px", background: "#5566", border: "3px solid #556", borderRadius: "0 0 20px 20px", marginTop: "-3px"}],
+        ], {width: "700px", height: "20px", background: "#5566", border: "3px solid #556", borderRadius: "0 0 20px 20px", marginTop: "-3px"}],
     ],
     layerShown() { return hasUpgrade("mcu", 21) ? true : 'ghost' },
     deactivated() { return !player.sma.inStarmetalChallenge},

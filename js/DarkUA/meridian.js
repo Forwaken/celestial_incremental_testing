@@ -511,7 +511,7 @@ addLayer("mme", {
 
         player.mme.meridianKiDiv = new Decimal(1)
         player.mme.meridianKiDiv = player.mme.meridianKiDiv.mul(buyableEffect("mse", "me2"))
-        if (hasUpgrade("mcu", 22)) player.mme.meridianKiDiv = player.mme.meridianKiDiv.mul(5)
+        if (hasUpgrade("mcu", 22)) player.mme.meridianKiDiv = player.mme.meridianKiDiv.mul(10)
 
         player.mme.penaltyDiv = new Decimal(1)
         if (player.mcu.mantraSelected[2] == 2) player.mme.penaltyDiv = player.mme.penaltyDiv.mul(player.mcu.mantraEffects[32])

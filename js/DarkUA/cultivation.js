@@ -390,7 +390,7 @@ addLayer("mcu", {
         22: {
             fullDisplay() {
                 return "<h3>Expanded Entryways</h3><br>" +
-                    "Reduce meridian ki level requirements by /5<br><br>" +
+                    "Reduce meridian ki level requirements by /10<br><br>" +
                     "Cost: " + formatShortWhole(tmp[this.layer].upgrades[this.id].cost) + " Ki<br>" +
                     "Penalty: +5 Miasma"
             },
