@@ -38,7 +38,9 @@ addLayer("mse", {
 
         player.mse.kiPerSec = new Decimal(0.2)
         player.mse.kiPerSec = player.mse.kiPerSec.add(buyableEffect("mse", "ki1").sub(1))
-        player.mse.kiPerSec = player.mse.kiPerSec.add(buyableEffect("mdb", 14).sub(1))
+        if (player.mcu.mantraSelected[0] == 3) player.mse.kiPerSec = player.mse.kiPerSec.add(player.mcu.mantraEffects[13])
+        player.mse.kiPerSec = player.mse.kiPerSec.add(1).pow(buyableEffect("mdb", 14)).sub(1)
+
         if (hasMilestone("mci", 11)) player.mse.kiPerSec = player.mse.kiPerSec.mul(player.mci.flowEffects[0])
         if (hasMilestone("mci", 12)) player.mse.kiPerSec = player.mse.kiPerSec.mul(player.mci.flowEffects[1])
         if (player.mcu.mantraSelected[0] == 1) player.mse.kiPerSec = player.mse.kiPerSec.mul(player.mcu.mantraEffects[11])

@@ -11,12 +11,16 @@ addLayer("mcu", {
         mantraEffects: {
             11: new Decimal(1),
             12: new Decimal(1),
+            13: new Decimal(0),
             21: new Decimal(1),
             22: new Decimal(1),
+            23: new Decimal(1),
             31: new Decimal(1),
             32: new Decimal(1),
+            33: new Decimal(1),
             41: new Decimal(1),
             42: new Decimal(1),
+            43: new Decimal(1),
         },
     }},
     automate() {
@@ -43,6 +47,7 @@ addLayer("mcu", {
 
         player.mcu.mantraEffects[11] = player.mse.ki.add(1).log(10).add(1).pow(mantraPower)
         player.mcu.mantraEffects[12] = player.mse.miasma.add(player.mse.tempMiasma).add(1).log(2).add(1).pow(mantraPower)
+        player.mcu.mantraEffects[13] = player.mme.meridianTotal.pow(0.7).div(5).add(1).pow(mantraPower).sub(1)
         player.mcu.mantraEffects[21] = player.mci.flow.add(1).log(10).div(2).add(1).pow(mantraPower)
         player.mcu.mantraEffects[22] = player.mci.circAmt.add(1).log(2).div(5).add(1).pow(mantraPower)
         player.mcu.mantraEffects[31] = player.mme.meridianTotal.pow(0.7).div(20).add(1).pow(mantraPower)
@@ -70,6 +75,19 @@ addLayer("mcu", {
             unlocked() { return true },
             onClick() {
                 player.mcu.mantraSelected[0] = 2
+            },
+            style() {
+                let look = {width: "225px", minHeight: "100px", borderRadius: "15px", color: "white", border: "3px solid #735307", margin: "5px"}
+                !this.canClick() ? look.backgroundColor =  "#433004" : look.backgroundColor = "black"
+                return look
+            },
+        },
+        13: {
+            title() { return "<h3>Mantra 1:3</h3><hr style='width:200px;border:1px solid white'><small>Boost base Ki based on total meridian level magnitudes</small><br>Currently: +" + formatSimple(player.mcu.mantraEffects[13], 2) },
+            canClick() { return player.mcu.mantraSelected[0] != 3},
+            unlocked() { return hasUpgrade("mcu", 25) },
+            onClick() {
+                player.mcu.mantraSelected[0] = 3
             },
             style() {
                 let look = {width: "225px", minHeight: "100px", borderRadius: "15px", color: "white", border: "3px solid #735307", margin: "5px"}
@@ -533,10 +551,10 @@ addLayer("mcu", {
                     ], {width: "755px", height: "40px", background: "#b8860b44", border: "3px solid #735307", borderRadius: "15px 15px 0 0", marginBottom: "-3px"}],
                     ["style-column", [
                         ["blank", "5px"],
-                        ["style-row", [["clickable", 11], ["clickable", 12]], {width: "755px"}],
-                        ["style-row", [["clickable", 21], ["clickable", 22]], {borderTop: "3px solid #503a04"}],
-                        ["style-row", [["clickable", 31], ["clickable", 32]], () => {return hasUpgrade("mcu", 18) ? {borderTop: "3px solid #503a04"} : {display: "none !important"}}],
-                        ["style-row", [["clickable", 41], ["clickable", 42]], () => {return hasUpgrade("mcu", 23) ? {borderTop: "3px solid #503a04"} : {display: "none !important"}}],
+                        ["style-row", [["clickable", 11], ["clickable", 12], ["clickable", 13]], {width: "755px"}],
+                        ["style-row", [["clickable", 21], ["clickable", 22], ["clickable", 23]], {borderTop: "3px solid #503a04"}],
+                        ["style-row", [["clickable", 31], ["clickable", 32], ["clickable", 33]], () => {return hasUpgrade("mcu", 18) ? {borderTop: "3px solid #503a04"} : {display: "none !important"}}],
+                        ["style-row", [["clickable", 41], ["clickable", 42], ["clickable", 43]], () => {return hasUpgrade("mcu", 23) ? {borderTop: "3px solid #503a04"} : {display: "none !important"}}],
                         ["blank", "5px"],
                     ], {width: "755px", background: "#b8860b11", border: "3px solid #735307"}],
                     ["style-column", [

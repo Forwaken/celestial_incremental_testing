@@ -137,7 +137,7 @@ const MERIDIANS = {
     6: {
         name: "Triple Burner Point",
         base: () => [new Decimal(5).div(buyableEffect("mse", "med1")), new Decimal(3).div(buyableEffect("mse", "med1"))],
-        scale: [new Decimal(1.45), new Decimal(1.5)],
+        scale: [new Decimal(1.45), new Decimal(1.9)],
         resource() {return [player.mme.meridian[2].level, player.mme.meridian[5].level]},
         resourceName: ["He:P Levels", "Pe:P Levels"],
         auto() {return buyableEffect("mse", "med2").sub(1)},
@@ -587,7 +587,7 @@ addLayer("mme", {
                 if (run(MERIDIANS[index].base, MERIDIANS[index])[2]) str = str.concat(",<br>" + formatSimple(Decimal.pow(run(MERIDIANS[index].scale, MERIDIANS[index])[2], player.mme.meridian[index].level.add(player.mme.meridian[index].gain)).mul(run(MERIDIANS[index].base, MERIDIANS[index])[2]).div(player.mme.meridianDiv)) + " " + MERIDIANS[index].resourceName[2])
                 break;
             case "polylog":
-                    if (run(MERIDIANS[index].base, MERIDIANS[index])) str = str.concat(" " + formatSimple(run(MERIDIANS[index].base, MERIDIANS[index]).mul(Decimal.pow(player.mme.meridian[index].level.add(1), run(MERIDIANS[index].scale2, MERIDIANS[index]).add(player.mme.meridian[index].level.add(1).log(run(MERIDIANS[index].scale, MERIDIANS[index]))))).div(player.mme.meridianDiv)) + " " + MERIDIANS[index].resourceName)
+                    if (run(MERIDIANS[index].base, MERIDIANS[index])) str = str.concat(" " + formatSimple(run(MERIDIANS[index].base, MERIDIANS[index]).mul(Decimal.pow(player.mme.meridian[index].level.add(player.mme.meridian[index].gain).add(1), run(MERIDIANS[index].scale2, MERIDIANS[index]).add(player.mme.meridian[index].level.add(player.mme.meridian[index].gain).add(1).log(run(MERIDIANS[index].scale, MERIDIANS[index]))))).div(player.mme.meridianDiv)) + " " + MERIDIANS[index].resourceName)
                 break;
             default:
                     if (run(MERIDIANS[index].base, MERIDIANS[index])[0]) str = str.concat(" " + formatSimple(layers.h.hexReq(player.mme.meridian[index].level.add(player.mme.meridian[index].gain), run(MERIDIANS[index].base, MERIDIANS[index])[0], run(MERIDIANS[index].scale, MERIDIANS[index])[0], player.mme.meridianDiv)) + " " + MERIDIANS[index].resourceName[0])
@@ -1186,7 +1186,7 @@ addLayer("mme", {
                                     if (run(MERIDIANS[player.mme.meridianSelect].base, MERIDIANS[player.mme.meridianSelect])[2]) str = str.concat(" " + formatSimple(Decimal.pow(run(MERIDIANS[player.mme.meridianSelect].scale, MERIDIANS[player.mme.meridianSelect])[2], player.mme.meridian[player.mme.meridianSelect].level.add(player.mme.meridian[player.mme.meridianSelect].gain)).mul(run(MERIDIANS[player.mme.meridianSelect].base, MERIDIANS[player.mme.meridianSelect])[2]).div(player.mme.meridianDiv)) + " " + MERIDIANS[player.mme.meridianSelect].resourceName[2])
                                     break;
                                 case "polylog":
-                                    if (run(MERIDIANS[player.mme.meridianSelect].base, MERIDIANS[player.mme.meridianSelect])) str = str.concat(" " + formatSimple(run(MERIDIANS[player.mme.meridianSelect].base, MERIDIANS[player.mme.meridianSelect]).mul(Decimal.pow(player.mme.meridian[player.mme.meridianSelect].level.add(1), run(MERIDIANS[player.mme.meridianSelect].scale2, MERIDIANS[player.mme.meridianSelect]).add(player.mme.meridian[player.mme.meridianSelect].level.add(1).log(run(MERIDIANS[player.mme.meridianSelect].scale, MERIDIANS[player.mme.meridianSelect]))))).div(player.mme.meridianDiv)) + " " + MERIDIANS[player.mme.meridianSelect].resourceName)
+                                    if (run(MERIDIANS[player.mme.meridianSelect].base, MERIDIANS[player.mme.meridianSelect])) str = str.concat(" " + formatSimple(run(MERIDIANS[player.mme.meridianSelect].base, MERIDIANS[player.mme.meridianSelect]).mul(Decimal.pow(player.mme.meridian[player.mme.meridianSelect].level.add(player.mme.meridian[player.mme.meridianSelect].gain).add(1), run(MERIDIANS[player.mme.meridianSelect].scale2, MERIDIANS[player.mme.meridianSelect]).add(player.mme.meridian[player.mme.meridianSelect].level.add(player.mme.meridian[player.mme.meridianSelect].gain).add(1).log(run(MERIDIANS[player.mme.meridianSelect].scale, MERIDIANS[player.mme.meridianSelect]))))).div(player.mme.meridianDiv)) + " " + MERIDIANS[player.mme.meridianSelect].resourceName)
                                     break;
                                 default:
                                     if (run(MERIDIANS[player.mme.meridianSelect].base, MERIDIANS[player.mme.meridianSelect])[0]) str = str.concat("  " + formatSimple(layers.h.hexReq(player.mme.meridian[player.mme.meridianSelect].level.add(player.mme.meridian[player.mme.meridianSelect].gain), run(MERIDIANS[player.mme.meridianSelect].base, MERIDIANS[player.mme.meridianSelect])[0], run(MERIDIANS[player.mme.meridianSelect].scale, MERIDIANS[player.mme.meridianSelect])[0], player.mme.meridianDiv)) + " " + MERIDIANS[player.mme.meridianSelect].resourceName[0])

@@ -172,11 +172,11 @@ addLayer("mdb", {
     buyables: {
         11: {
             costBase() { return new Decimal(4) },
-            costGrowth() { return new Decimal(1.5) },
+            costGrowth() { return new Decimal(2) },
             purchaseLimit() { return new Decimal(250) },
             currency() { return player.mdb.inhalation},
             pay(amt) { player.mdb.inhalation = this.currency().sub(amt) },
-            effect(x) {return getBuyableAmount(this.layer, this.id).div(4).add(1).mul(Decimal.pow(1.08, getBuyableAmount(this.layer, this.id)))},
+            effect(x) {return Decimal.pow(1.4, getBuyableAmount(this.layer, this.id))},
             unlocked() { return true },
             cost(x) { return this.costGrowth().pow(x || getBuyableAmount(this.layer, this.id)).mul(this.costBase()) },
             canAfford() { return this.currency().gte(this.cost()) },
@@ -184,16 +184,16 @@ addLayer("mdb", {
                 return "Inhalation 1:1"
             },
             display() {
-                return "Multiplies inhalation gain by x" + format(tmp[this.layer].buyables[this.id].effect) + ".\n\
+                return "Multiply inhalation gain by x1.4<br>Currently: x" + format(tmp[this.layer].buyables[this.id].effect) + ".\n\
                     Cost: " + format(tmp[this.layer].buyables[this.id].cost) + " Inhalation\n\
-                    Penalty: " + formatSimple(getBuyableAmount(this.layer, this.id).div(10).add(0.1)) + " Temp Miasma"
+                    Penalty: 0.1 Miasma Per Purchase"
             },
             buy(mult) {
-                player.mse.tempMiasma = player.mse.tempMiasma.add(getBuyableAmount(this.layer, this.id).div(10).add(0.1))
-                layers.mse.resetCheck()
                 if (mult != true) {
                     let buyonecost = new Decimal(this.costGrowth()).pow(getBuyableAmount(this.layer, this.id)).mul(this.costBase())
                     this.pay(buyonecost)
+                    player.mse.miasma = player.mse.miasma.add(0.1)
+                    layers.mse.resetCheck()
 
                     setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
                 } else {
@@ -201,6 +201,8 @@ addLayer("mdb", {
                     if (max.gt(this.purchaseLimit().sub(getBuyableAmount(this.layer, this.id)))) { max = this.purchaseLimit().sub(getBuyableAmount(this.layer, this.id)) }
                     let cost = Decimal.sumGeometricSeries(max, this.costBase(), this.costGrowth(), getBuyableAmount(this.layer, this.id))
                     this.pay(cost)
+                    player.mse.miasma = player.mse.miasma.add(max.mul(0.1))
+                    layers.mse.resetCheck()
 
                     setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(max))
                 }
@@ -221,16 +223,16 @@ addLayer("mdb", {
                 return "Inhalation 1:2"
             },
             display() {
-                return "Multiplies exhalation gain by x" + format(tmp[this.layer].buyables[this.id].effect) + ".\n\
+                return "Multiplies exhalation gain by x1.2<br>Currently: x" + format(tmp[this.layer].buyables[this.id].effect) + ".\n\
                     Cost: " + format(tmp[this.layer].buyables[this.id].cost) + " Inhalation\n\
-                    Penalty: " + formatSimple(getBuyableAmount(this.layer, this.id).div(5).add(0.2)) + " Temp Miasma"
+                    Penalty: 0.1 Miasma Per Purchase"
             },
             buy(mult) {
-                player.mse.tempMiasma = player.mse.tempMiasma.add(getBuyableAmount(this.layer, this.id).div(5).add(0.2))
-                layers.mse.resetCheck()
                 if (mult != true) {
                     let buyonecost = new Decimal(this.costGrowth()).pow(getBuyableAmount(this.layer, this.id)).mul(this.costBase())
                     this.pay(buyonecost)
+                    player.mse.miasma = player.mse.miasma.add(0.1)
+                    layers.mse.resetCheck()
 
                     setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
                 } else {
@@ -238,6 +240,8 @@ addLayer("mdb", {
                     if (max.gt(this.purchaseLimit().sub(getBuyableAmount(this.layer, this.id)))) { max = this.purchaseLimit().sub(getBuyableAmount(this.layer, this.id)) }
                     let cost = Decimal.sumGeometricSeries(max, this.costBase(), this.costGrowth(), getBuyableAmount(this.layer, this.id))
                     this.pay(cost)
+                    player.mse.miasma = player.mse.miasma.add(max.mul(0.1))
+                    layers.mse.resetCheck()
 
                     setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(max))
                 }
@@ -260,14 +264,14 @@ addLayer("mdb", {
             display() {
                 return "Raise breath currency gain by ^" + format(tmp[this.layer].buyables[this.id].effect) + ".\n\
                     Cost: " + format(tmp[this.layer].buyables[this.id].cost) + " Inhalation\n\
-                    Penalty: " + formatSimple(getBuyableAmount(this.layer, this.id).add(1)) + " Temp Miasma"
+                    Penalty: 0.2 Miasma Per Purchase"
             },
             buy(mult) {
-                player.mse.tempMiasma = player.mse.tempMiasma.add(getBuyableAmount(this.layer, this.id).add(1))
-                layers.mse.resetCheck()
                 if (mult != true) {
                     let buyonecost = new Decimal(this.costGrowth()).pow(getBuyableAmount(this.layer, this.id)).mul(this.costBase())
                     this.pay(buyonecost)
+                    player.mse.miasma = player.mse.miasma.add(0.2)
+                    layers.mse.resetCheck()
 
                     setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
                 } else {
@@ -275,6 +279,8 @@ addLayer("mdb", {
                     if (max.gt(this.purchaseLimit().sub(getBuyableAmount(this.layer, this.id)))) { max = this.purchaseLimit().sub(getBuyableAmount(this.layer, this.id)) }
                     let cost = Decimal.sumGeometricSeries(max, this.costBase(), this.costGrowth(), getBuyableAmount(this.layer, this.id))
                     this.pay(cost)
+                    player.mse.miasma = player.mse.miasma.add(max.mul(0.2))
+                    layers.mse.resetCheck()
 
                     setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(max))
                 }
@@ -282,12 +288,12 @@ addLayer("mdb", {
             style: { width: '225px', height: '150px', backgroundColor: '#334', color: 'white'}
         },
         14: {
-            costBase() { return new Decimal(3) },
-            costGrowth() { return new Decimal(1.4) },
+            costBase() { return new Decimal(5) },
+            costGrowth() { return new Decimal(2.2) },
             purchaseLimit() { return new Decimal(250) },
             currency() { return player.mdb.inhalation},
             pay(amt) { player.mdb.inhalation = this.currency().sub(amt) },
-            effect(x) {return getBuyableAmount(this.layer, this.id).div(12.5).mul(Decimal.pow(1.05, getBuyableAmount(this.layer, this.id))).add(1)},
+            effect(x) {return getBuyableAmount(this.layer, this.id).div(10).add(1)},
             unlocked() { return true },
             cost(x) { return this.costGrowth().pow(x || getBuyableAmount(this.layer, this.id)).mul(this.costBase()) },
             canAfford() { return this.currency().gte(this.cost()) },
@@ -295,16 +301,17 @@ addLayer("mdb", {
                 return "Inhalation 2:1"
             },
             display() {
-                return "Boosts base ki gain by +" + format(tmp[this.layer].buyables[this.id].effect.sub(1)) + ".\n\
+                return "Boosts base ki gain by +^0.1<br>Currently: ^" + format(tmp[this.layer].buyables[this.id].effect) + ".\n\
                     Cost: " + format(tmp[this.layer].buyables[this.id].cost) + " Inhalation\n\
-                    Penalty: " + formatSimple(getBuyableAmount(this.layer, this.id).div(10).add(0.1)) + " Temp Miasma"
+                    Penalty: 0.1 Miasma Per Purchase"
             },
+            tooltip: "Calculated as \"((Base+1)^Effect)-1\"",
             buy(mult) {
-                player.mse.tempMiasma = player.mse.tempMiasma.add(getBuyableAmount(this.layer, this.id).div(10).add(0.1))
-                layers.mse.resetCheck()
                 if (mult != true) {
                     let buyonecost = new Decimal(this.costGrowth()).pow(getBuyableAmount(this.layer, this.id)).mul(this.costBase())
                     this.pay(buyonecost)
+                    player.mse.miasma = player.mse.miasma.add(0.1)
+                    layers.mse.resetCheck()
 
                     setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
                 } else {
@@ -312,6 +319,8 @@ addLayer("mdb", {
                     if (max.gt(this.purchaseLimit().sub(getBuyableAmount(this.layer, this.id)))) { max = this.purchaseLimit().sub(getBuyableAmount(this.layer, this.id)) }
                     let cost = Decimal.sumGeometricSeries(max, this.costBase(), this.costGrowth(), getBuyableAmount(this.layer, this.id))
                     this.pay(cost)
+                    player.mse.miasma = player.mse.miasma.add(max.mul(0.1))
+                    layers.mse.resetCheck()
 
                     setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(max))
                 }
@@ -319,12 +328,12 @@ addLayer("mdb", {
             style: { width: '225px', height: '150px', backgroundColor: '#334', color: 'white'}
         },
         15: {
-            costBase() { return new Decimal(20) },
-            costGrowth() { return new Decimal(2.5) },
+            costBase() { return new Decimal(15) },
+            costGrowth() { return new Decimal(3) },
             purchaseLimit() { return new Decimal(100) },
             currency() { return player.mdb.inhalation},
             pay(amt) { player.mdb.inhalation = this.currency().sub(amt) },
-            effect(x) {return getBuyableAmount(this.layer, this.id).div(10).add(1).mul(Decimal.pow(1.05, getBuyableAmount(this.layer, this.id)))},
+            effect(x) {return Decimal.pow(1.2, getBuyableAmount(this.layer, this.id))},
             unlocked() { return true },
             cost(x) { return this.costGrowth().pow(x || getBuyableAmount(this.layer, this.id)).mul(this.costBase()) },
             canAfford() { return this.currency().gte(this.cost()) },
@@ -332,16 +341,16 @@ addLayer("mdb", {
                 return "Inhalation 2:2"
             },
             display() {
-                return "Reduces circulation req by /" + format(tmp[this.layer].buyables[this.id].effect) + ".\n\
+                return "Reduces circulation req by /1.2<br>Currently: /" + format(tmp[this.layer].buyables[this.id].effect) + ".\n\
                     Cost: " + format(tmp[this.layer].buyables[this.id].cost) + " Inhalation\n\
-                    Penalty: " + formatSimple(getBuyableAmount(this.layer, this.id).div(5).add(0.2)) + " Temp Miasma"
+                    Penalty: 0.1 Miasma Per Purchase"
             },
             buy(mult) {
-                player.mse.tempMiasma = player.mse.tempMiasma.add(getBuyableAmount(this.layer, this.id).div(5).add(0.2))
-                layers.mse.resetCheck()
                 if (mult != true) {
                     let buyonecost = new Decimal(this.costGrowth()).pow(getBuyableAmount(this.layer, this.id)).mul(this.costBase())
                     this.pay(buyonecost)
+                    player.mse.miasma = player.mse.miasma.add(0.1)
+                    layers.mse.resetCheck()
 
                     setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
                 } else {
@@ -349,6 +358,8 @@ addLayer("mdb", {
                     if (max.gt(this.purchaseLimit().sub(getBuyableAmount(this.layer, this.id)))) { max = this.purchaseLimit().sub(getBuyableAmount(this.layer, this.id)) }
                     let cost = Decimal.sumGeometricSeries(max, this.costBase(), this.costGrowth(), getBuyableAmount(this.layer, this.id))
                     this.pay(cost)
+                    player.mse.miasma = player.mse.miasma.add(max.mul(0.1))
+                    layers.mse.resetCheck()
 
                     setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(max))
                 }
@@ -369,16 +380,16 @@ addLayer("mdb", {
                 return "Inhalation 2:3"
             },
             display() {
-                return "Boosts concentration cap by +" + formatWhole(tmp[this.layer].buyables[this.id].effect.sub(1)) + ".\n\
+                return "Boosts concentration cap by +1<br>Currently: +" + formatWhole(tmp[this.layer].buyables[this.id].effect.sub(1)) + ".\n\
                     Cost: " + format(tmp[this.layer].buyables[this.id].cost) + " Inhalation\n\
-                    Penalty: " + formatSimple(getBuyableAmount(this.layer, this.id).add(1)) + " Temp Miasma"
+                    Penalty: 0.2 Miasma Per Purchase"
             },
             buy(mult) {
-                player.mse.tempMiasma = player.mse.tempMiasma.add(getBuyableAmount(this.layer, this.id).add(1))
-                layers.mse.resetCheck()
                 if (mult != true) {
                     let buyonecost = new Decimal(this.costGrowth()).pow(getBuyableAmount(this.layer, this.id)).mul(this.costBase())
                     this.pay(buyonecost)
+                    player.mse.miasma = player.mse.miasma.add(0.2)
+                    layers.mse.resetCheck()
 
                     setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
                 } else {
@@ -386,6 +397,8 @@ addLayer("mdb", {
                     if (max.gt(this.purchaseLimit().sub(getBuyableAmount(this.layer, this.id)))) { max = this.purchaseLimit().sub(getBuyableAmount(this.layer, this.id)) }
                     let cost = Decimal.sumGeometricSeries(max, this.costBase(), this.costGrowth(), getBuyableAmount(this.layer, this.id))
                     this.pay(cost)
+                    player.mse.miasma = player.mse.miasma.add(max.mul(0.2))
+                    layers.mse.resetCheck()
 
                     setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(max))
                 }
@@ -394,11 +407,11 @@ addLayer("mdb", {
         },
         21: {
             costBase() { return new Decimal(4) },
-            costGrowth() { return new Decimal(1.5) },
+            costGrowth() { return new Decimal(2) },
             purchaseLimit() { return new Decimal(250) },
             currency() { return player.mdb.exhalation},
             pay(amt) { player.mdb.exhalation = this.currency().sub(amt) },
-            effect(x) {return getBuyableAmount(this.layer, this.id).div(4).add(1).mul(Decimal.pow(1.08, getBuyableAmount(this.layer, this.id)))},
+            effect(x) {return Decimal.pow(1.4, getBuyableAmount(this.layer, this.id))},
             unlocked() { return true },
             cost(x) { return this.costGrowth().pow(x || getBuyableAmount(this.layer, this.id)).mul(this.costBase()) },
             canAfford() { return this.currency().gte(this.cost()) },
@@ -406,16 +419,16 @@ addLayer("mdb", {
                 return "Exhalation 1:1"
             },
             display() {
-                return "Multiplies exhalation gain by x" + format(tmp[this.layer].buyables[this.id].effect) + ".\n\
+                return "Multiply exhalation gain by x1.4<br>Currently x" + format(tmp[this.layer].buyables[this.id].effect) + ".\n\
                     Cost: " + format(tmp[this.layer].buyables[this.id].cost) + " Exhalation\n\
-                    Penalty: " + formatSimple(getBuyableAmount(this.layer, this.id).div(10).add(0.1)) + " Temp Miasma"
+                    Penalty: 0.1 Miasma Per Purchase"
             },
             buy(mult) {
-                player.mse.tempMiasma = player.mse.tempMiasma.add(getBuyableAmount(this.layer, this.id).div(10).add(0.1))
-                layers.mse.resetCheck()
                 if (mult != true) {
                     let buyonecost = new Decimal(this.costGrowth()).pow(getBuyableAmount(this.layer, this.id)).mul(this.costBase())
                     this.pay(buyonecost)
+                    player.mse.miasma = player.mse.miasma.add(0.1)
+                    layers.mse.resetCheck()
 
                     setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
                 } else {
@@ -423,6 +436,8 @@ addLayer("mdb", {
                     if (max.gt(this.purchaseLimit().sub(getBuyableAmount(this.layer, this.id)))) { max = this.purchaseLimit().sub(getBuyableAmount(this.layer, this.id)) }
                     let cost = Decimal.sumGeometricSeries(max, this.costBase(), this.costGrowth(), getBuyableAmount(this.layer, this.id))
                     this.pay(cost)
+                    player.mse.miasma = player.mse.miasma.add(max.mul(0.1))
+                    layers.mse.resetCheck()
 
                     setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(max))
                 }
@@ -443,16 +458,16 @@ addLayer("mdb", {
                 return "Exhalation 1:2"
             },
             display() {
-                return "Multiplies inhalation gain by x" + format(tmp[this.layer].buyables[this.id].effect) + ".\n\
+                return "Multiplies inhalation gain by x1.2<br>Currenly: x" + format(tmp[this.layer].buyables[this.id].effect) + ".\n\
                     Cost: " + format(tmp[this.layer].buyables[this.id].cost) + " Exhalation\n\
-                    Penalty: " + formatSimple(getBuyableAmount(this.layer, this.id).div(5).add(0.2)) + " Temp Miasma"
+                    Penalty: 0.1 Miasma Per Purchase"
             },
             buy(mult) {
-                player.mse.tempMiasma = player.mse.tempMiasma.add(getBuyableAmount(this.layer, this.id).div(5).add(0.2))
-                layers.mse.resetCheck()
                 if (mult != true) {
                     let buyonecost = new Decimal(this.costGrowth()).pow(getBuyableAmount(this.layer, this.id)).mul(this.costBase())
                     this.pay(buyonecost)
+                    player.mse.miasma = player.mse.miasma.add(0.1)
+                    layers.mse.resetCheck()
 
                     setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
                 } else {
@@ -460,6 +475,8 @@ addLayer("mdb", {
                     if (max.gt(this.purchaseLimit().sub(getBuyableAmount(this.layer, this.id)))) { max = this.purchaseLimit().sub(getBuyableAmount(this.layer, this.id)) }
                     let cost = Decimal.sumGeometricSeries(max, this.costBase(), this.costGrowth(), getBuyableAmount(this.layer, this.id))
                     this.pay(cost)
+                    player.mse.miasma = player.mse.miasma.add(max.mul(0.1))
+                    layers.mse.resetCheck()
 
                     setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(max))
                 }
@@ -480,16 +497,16 @@ addLayer("mdb", {
                 return "Exhalation 1:3"
             },
             display() {
-                return "Reduce breath currency decay by /" + format(tmp[this.layer].buyables[this.id].effect) + ".\n\
+                return "Reduce breath currency decay by +/0.02<br>Currently: /" + format(tmp[this.layer].buyables[this.id].effect) + ".\n\
                     Cost: " + format(tmp[this.layer].buyables[this.id].cost) + " Exhalation\n\
-                    Penalty: " + formatSimple(getBuyableAmount(this.layer, this.id).add(1)) + " Temp Miasma"
+                    Penalty: 0.2 Miasma Per Purchase"
             },
             buy(mult) {
-                player.mse.tempMiasma = player.mse.tempMiasma.add(getBuyableAmount(this.layer, this.id).add(1))
-                layers.mse.resetCheck()
                 if (mult != true) {
                     let buyonecost = new Decimal(this.costGrowth()).pow(getBuyableAmount(this.layer, this.id)).mul(this.costBase())
                     this.pay(buyonecost)
+                    player.mse.miasma = player.mse.miasma.add(0.2)
+                    layers.mse.resetCheck()
 
                     setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
                 } else {
@@ -497,6 +514,8 @@ addLayer("mdb", {
                     if (max.gt(this.purchaseLimit().sub(getBuyableAmount(this.layer, this.id)))) { max = this.purchaseLimit().sub(getBuyableAmount(this.layer, this.id)) }
                     let cost = Decimal.sumGeometricSeries(max, this.costBase(), this.costGrowth(), getBuyableAmount(this.layer, this.id))
                     this.pay(cost)
+                    player.mse.miasma = player.mse.miasma.add(max.mul(0.2))
+                    layers.mse.resetCheck()
 
                     setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(max))
                 }
@@ -504,12 +523,12 @@ addLayer("mdb", {
             style: { width: '225px', height: '150px', backgroundColor: '#421', color: 'white'}
         },
         24: {
-            costBase() { return new Decimal(3) },
-            costGrowth() { return new Decimal(1.4) },
+            costBase() { return new Decimal(5) },
+            costGrowth() { return new Decimal(2.2) },
             purchaseLimit() { return new Decimal(250) },
             currency() { return player.mdb.exhalation},
             pay(amt) { player.mdb.exhalation = this.currency().sub(amt) },
-            effect(x) {return getBuyableAmount(this.layer, this.id).div(15).add(1).mul(Decimal.pow(1.04, getBuyableAmount(this.layer, this.id)))},
+            effect(x) {return Decimal.pow(1.2, getBuyableAmount(this.layer, this.id))},
             unlocked() { return true },
             cost(x) { return this.costGrowth().pow(x || getBuyableAmount(this.layer, this.id)).mul(this.costBase()) },
             canAfford() { return this.currency().gte(this.cost()) },
@@ -517,16 +536,16 @@ addLayer("mdb", {
                 return "Exhalation 2:1"
             },
             display() {
-                return "Boosts ki gain by x" + format(tmp[this.layer].buyables[this.id].effect) + ".\n\
+                return "Boosts ki gain by x1.2<br>Currently: x" + format(tmp[this.layer].buyables[this.id].effect) + ".\n\
                     Cost: " + format(tmp[this.layer].buyables[this.id].cost) + " Exhalation\n\
-                    Penalty: " + formatSimple(getBuyableAmount(this.layer, this.id).div(10).add(0.1)) + " Temp Miasma"
+                    Penalty: 0.1 Miasma Per Purchase"
             },
             buy(mult) {
-                player.mse.tempMiasma = player.mse.tempMiasma.add(getBuyableAmount(this.layer, this.id).div(10).add(0.1))
-                layers.mse.resetCheck()
                 if (mult != true) {
                     let buyonecost = new Decimal(this.costGrowth()).pow(getBuyableAmount(this.layer, this.id)).mul(this.costBase())
                     this.pay(buyonecost)
+                    player.mse.miasma = player.mse.miasma.add(0.1)
+                    layers.mse.resetCheck()
 
                     setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
                 } else {
@@ -534,6 +553,8 @@ addLayer("mdb", {
                     if (max.gt(this.purchaseLimit().sub(getBuyableAmount(this.layer, this.id)))) { max = this.purchaseLimit().sub(getBuyableAmount(this.layer, this.id)) }
                     let cost = Decimal.sumGeometricSeries(max, this.costBase(), this.costGrowth(), getBuyableAmount(this.layer, this.id))
                     this.pay(cost)
+                    player.mse.miasma = player.mse.miasma.add(max.mul(0.1))
+                    layers.mse.resetCheck()
 
                     setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(max))
                 }
@@ -541,12 +562,12 @@ addLayer("mdb", {
             style: { width: '225px', height: '150px', backgroundColor: '#421', color: 'white'}
         },
         25: {
-            costBase() { return new Decimal(20) },
-            costGrowth() { return new Decimal(2.5) },
+            costBase() { return new Decimal(15) },
+            costGrowth() { return new Decimal(3) },
             purchaseLimit() { return new Decimal(100) },
             currency() { return player.mdb.exhalation},
             pay(amt) { player.mdb.exhalation = this.currency().sub(amt) },
-            effect(x) {return getBuyableAmount(this.layer, this.id).div(10).add(1).mul(Decimal.pow(1.05, getBuyableAmount(this.layer, this.id)))},
+            effect(x) {return Decimal.pow(1.2, getBuyableAmount(this.layer, this.id))},
             unlocked() { return true },
             cost(x) { return this.costGrowth().pow(x || getBuyableAmount(this.layer, this.id)).mul(this.costBase()) },
             canAfford() { return this.currency().gte(this.cost()) },
@@ -554,16 +575,16 @@ addLayer("mdb", {
                 return "Exhalation 2:2"
             },
             display() {
-                return "Boosts circulation speed by x" + format(tmp[this.layer].buyables[this.id].effect) + ".\n\
+                return "Boosts circulation speed by x1.2<br>Currently: x" + format(tmp[this.layer].buyables[this.id].effect) + ".\n\
                     Cost: " + format(tmp[this.layer].buyables[this.id].cost) + " Exhalation\n\
-                    Penalty: " + formatSimple(getBuyableAmount(this.layer, this.id).div(5).add(0.2)) + " Temp Miasma"
+                    Penalty: 0.1 Miasma Per Purchase"
             },
             buy(mult) {
-                player.mse.tempMiasma = player.mse.tempMiasma.add(getBuyableAmount(this.layer, this.id).div(5).add(0.2))
-                layers.mse.resetCheck()
                 if (mult != true) {
                     let buyonecost = new Decimal(this.costGrowth()).pow(getBuyableAmount(this.layer, this.id)).mul(this.costBase())
                     this.pay(buyonecost)
+                    player.mse.miasma = player.mse.miasma.add(0.1)
+                    layers.mse.resetCheck()
 
                     setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
                 } else {
@@ -571,6 +592,8 @@ addLayer("mdb", {
                     if (max.gt(this.purchaseLimit().sub(getBuyableAmount(this.layer, this.id)))) { max = this.purchaseLimit().sub(getBuyableAmount(this.layer, this.id)) }
                     let cost = Decimal.sumGeometricSeries(max, this.costBase(), this.costGrowth(), getBuyableAmount(this.layer, this.id))
                     this.pay(cost)
+                    player.mse.miasma = player.mse.miasma.add(max.mul(0.1))
+                    layers.mse.resetCheck()
 
                     setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(max))
                 }
@@ -578,12 +601,12 @@ addLayer("mdb", {
             style: { width: '225px', height: '150px', backgroundColor: '#421', color: 'white'}
         },
         26: {
-            costBase() { return new Decimal(400) },
-            costGrowth() { return new Decimal(8) },
-            purchaseLimit() { return new Decimal(50) },
+            costBase() { return new Decimal(250) },
+            costGrowth() { return new Decimal(5) },
+            purchaseLimit() { return new Decimal(100) },
             currency() { return player.mdb.exhalation},
             pay(amt) { player.mdb.exhalation = this.currency().sub(amt) },
-            effect(x) {return getBuyableAmount(this.layer, this.id).div(10).add(1).mul(Decimal.pow(1.05, getBuyableAmount(this.layer, this.id)))},
+            effect(x) {return Decimal.pow(1.2, getBuyableAmount(this.layer, this.id))},
             unlocked() { return true },
             cost(x) { return this.costGrowth().pow(x || getBuyableAmount(this.layer, this.id)).mul(this.costBase()) },
             canAfford() { return this.currency().gte(this.cost()) },
@@ -591,16 +614,16 @@ addLayer("mdb", {
                 return "Exhalation 2:3"
             },
             display() {
-                return "Boosts flow gain by x" + format(tmp[this.layer].buyables[this.id].effect) + ".\n\
+                return "Boosts flow gain by x1.2<br>Currently: x" + format(tmp[this.layer].buyables[this.id].effect) + ".\n\
                     Cost: " + format(tmp[this.layer].buyables[this.id].cost) + " Exhalation\n\
-                    Penalty: " + formatSimple(getBuyableAmount(this.layer, this.id).add(1)) + " Temp Miasma"
+                    Penalty: 0.2 Miasma Per Purchase"
             },
             buy(mult) {
-                player.mse.tempMiasma = player.mse.tempMiasma.add(getBuyableAmount(this.layer, this.id).add(1))
-                layers.mse.resetCheck()
                 if (mult != true) {
                     let buyonecost = new Decimal(this.costGrowth()).pow(getBuyableAmount(this.layer, this.id)).mul(this.costBase())
                     this.pay(buyonecost)
+                    player.mse.miasma = player.mse.miasma.add(0.2)
+                    layers.mse.resetCheck()
 
                     setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
                 } else {
@@ -608,6 +631,8 @@ addLayer("mdb", {
                     if (max.gt(this.purchaseLimit().sub(getBuyableAmount(this.layer, this.id)))) { max = this.purchaseLimit().sub(getBuyableAmount(this.layer, this.id)) }
                     let cost = Decimal.sumGeometricSeries(max, this.costBase(), this.costGrowth(), getBuyableAmount(this.layer, this.id))
                     this.pay(cost)
+                    player.mse.miasma = player.mse.miasma.add(max.mul(0.2))
+                    layers.mse.resetCheck()
 
                     setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(max))
                 }
