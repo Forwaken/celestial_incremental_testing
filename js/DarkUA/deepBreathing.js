@@ -39,6 +39,7 @@ addLayer("mdb", {
         player.mdb.inhalationGain = player.mdb.inhalationGain.mul(buyableEffect("mse", "db1"))
         player.mdb.inhalationGain = player.mdb.inhalationGain.mul(buyableEffect("mse", "db3"))
         player.mdb.inhalationGain = player.mdb.inhalationGain.mul(buyableEffect("mse", "db7"))
+        if (hasMilestone("mci", 17)) player.mdb.inhalationGain = player.mdb.inhalationGain.mul(player.mci.flowEffects[6])
             
         player.mdb.inhalationGain = player.mdb.inhalationGain.pow(buyableEffect("mdb", 13))
 
@@ -50,6 +51,7 @@ addLayer("mdb", {
         player.mdb.exhalationGain = player.mdb.exhalationGain.mul(buyableEffect("mse", "db2"))
         player.mdb.exhalationGain = player.mdb.exhalationGain.mul(buyableEffect("mse", "db4"))
         player.mdb.exhalationGain = player.mdb.exhalationGain.mul(buyableEffect("mse", "db7"))
+        if (hasMilestone("mci", 17)) player.mdb.exhalationGain = player.mdb.exhalationGain.mul(player.mci.flowEffects[6])
             
         player.mdb.exhalationGain = player.mdb.exhalationGain.pow(buyableEffect("mdb", 13))
 
@@ -215,7 +217,7 @@ addLayer("mdb", {
             purchaseLimit() { return new Decimal(100) },
             currency() { return player.mdb.inhalation},
             pay(amt) { player.mdb.inhalation = this.currency().sub(amt) },
-            effect(x) {return getBuyableAmount(this.layer, this.id).div(5).add(1).mul(Decimal.pow(1.03, getBuyableAmount(this.layer, this.id)))},
+            effect(x) {return Decimal.pow(1.2, getBuyableAmount(this.layer, this.id))},
             unlocked() { return true },
             cost(x) { return this.costGrowth().pow(x || getBuyableAmount(this.layer, this.id)).mul(this.costBase()) },
             canAfford() { return this.currency().gte(this.cost()) },
@@ -262,7 +264,7 @@ addLayer("mdb", {
                 return "Inhalation 1:3"
             },
             display() {
-                return "Raise breath currency gain by ^" + format(tmp[this.layer].buyables[this.id].effect) + ".\n\
+                return "Raise breath currency gain by +^0.02<br>Currently ^" + format(tmp[this.layer].buyables[this.id].effect) + ".\n\
                     Cost: " + format(tmp[this.layer].buyables[this.id].cost) + " Inhalation\n\
                     Penalty: 0.2 Miasma Per Purchase"
             },
@@ -450,7 +452,7 @@ addLayer("mdb", {
             purchaseLimit() { return new Decimal(100) },
             currency() { return player.mdb.exhalation},
             pay(amt) { player.mdb.exhalation = this.currency().sub(amt) },
-            effect(x) {return getBuyableAmount(this.layer, this.id).div(5).add(1).mul(Decimal.pow(1.03, getBuyableAmount(this.layer, this.id)))},
+            effect(x) {return Decimal.pow(1.2, getBuyableAmount(this.layer, this.id))},
             unlocked() { return true },
             cost(x) { return this.costGrowth().pow(x || getBuyableAmount(this.layer, this.id)).mul(this.costBase()) },
             canAfford() { return this.currency().gte(this.cost()) },

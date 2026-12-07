@@ -26,6 +26,9 @@ addLayer("mci", {
             3: new Decimal(0),
             4: new Decimal(0),
             5: new Decimal(0),
+            6: new Decimal(0),
+            7: new Decimal(0),
+            8: new Decimal(0),
         },
         flowEffects2: {
             0: new Decimal(1),
@@ -34,6 +37,9 @@ addLayer("mci", {
             3: new Decimal(0),
             4: new Decimal(0),
             5: new Decimal(0),
+            6: new Decimal(0),
+            7: new Decimal(0),
+            8: new Decimal(0),
         },
     }},
     automate() {},
@@ -114,6 +120,15 @@ addLayer("mci", {
         
         player.mci.flowEffects[5] = effFlow.add(1).log(5).div(50).add(1) // Meridian req based on flow
         player.mci.flowEffects2[5] = Decimal.div(1, effFlow.add(1).log(10).pow(0.7).div(100).add(1)) // Universe reset req based on flow
+
+        player.mci.flowEffects[6] = effFlow.pow(0.2).div(10).add(1) // Breath currencies based on flow
+        player.mci.flowEffects2[6] = effFlow.add(1).pow(1.5) // Reduce pent requirement based on flow
+
+        player.mci.flowEffects[7] = effFlow.pow(0.15).div(10).add(1) // Cleanse based on flow
+        player.mci.flowEffects2[7] = effFlow.add(1).pow(1.2) // Boost fun points based on flow
+
+        player.mci.flowEffects[8] = Decimal.pow(1.05, effFlow.add(1).log(5)) // Source/Miasmic Energy based on flow
+        player.mci.flowEffects2[8] = Decimal.pow(1.1, effFlow.add(1).log(5)) // SMA/ES based on flow
     },
     clickables: {
         1: {
@@ -197,6 +212,36 @@ addLayer("mci", {
             requirementDescription: "3,125 Flow",
             effectDescription() { return "Reduce meridian requirement based on flow<br>Currently: /" + format(player.mci.flowEffects[5]) + "." },
             done() { return player.mci.flow.gte(3125) },
+            style() {
+                let look = {width: "275px", height: "50px", color: "white", fontSize: "13px", lineHeight: "1", border: "0", borderRadius: "0px"}
+                if (hasMilestone("mci", this.id)) {look.backgroundColor = "#1a3b0f"} else {look.backgroundColor = "#361e1e"}
+                return look
+            },
+        },
+        17: {
+            requirementDescription: "15,625 Flow",
+            effectDescription() { return "Boost breath currencies based on flow<br>Currently: x" + format(player.mci.flowEffects[6]) + "." },
+            done() { return player.mci.flow.gte(15625) },
+            style() {
+                let look = {width: "275px", height: "50px", color: "white", fontSize: "13px", lineHeight: "1", border: "0", borderRadius: "0px"}
+                if (hasMilestone("mci", this.id)) {look.backgroundColor = "#1a3b0f"} else {look.backgroundColor = "#361e1e"}
+                return look
+            },
+        },
+        18: {
+            requirementDescription: "78,125 Flow",
+            effectDescription() { return "Boost cleanse based on flow<br>Currently: x" + format(player.mci.flowEffects[7]) + "." },
+            done() { return player.mci.flow.gte(78125) },
+            style() {
+                let look = {width: "275px", height: "50px", color: "white", fontSize: "13px", lineHeight: "1", border: "0", borderRadius: "0px"}
+                if (hasMilestone("mci", this.id)) {look.backgroundColor = "#1a3b0f"} else {look.backgroundColor = "#361e1e"}
+                return look
+            },
+        },
+        19: {
+            requirementDescription: "390,625 Flow",
+            effectDescription() { return "Boost source/miasmic energy based on flow<br>Currently: x" + format(player.mci.flowEffects[8]) + "." },
+            done() { return player.mci.flow.gte(390625) },
             style() {
                 let look = {width: "275px", height: "50px", color: "white", fontSize: "13px", lineHeight: "1", border: "0", borderRadius: "0px"}
                 if (hasMilestone("mci", this.id)) {look.backgroundColor = "#1a3b0f"} else {look.backgroundColor = "#361e1e"}
@@ -326,9 +371,52 @@ addLayer("mci", {
                         return look
                     }],
                 ], {borderBottom: "3px solid #446346"}],
-            ], {height: "470px", background: "#00000088"}],
-            ["style-column", [], {width: "700px", height: "24px", background: "#1b271b", borderTop: "3px solid #446346", borderRadius: "0 0 17px 17px"}],
+                ["style-row", [
+                    ["titleless-milestone", 17],
+                    ["style-column", [
+                        ["raw-html", "15,625", {color: "white", fontSize: "24px", fontFamily: "monospace"}],
+                    ], {backgroundColor: "#253626", borderLeft: "3px solid #446346", borderRight: "3px solid #446346", borderRadius: "0px", width: "124px", height: "50px"}],
+                    ["style-column", [
+                        ["raw-html", () => {return "Reduce pent requirement based on flow<br>Currently: /" + format(player.mci.flowEffects2[6]) + "."}, {color: "white", fontSize: "13px"}],
+                    ], () => {
+                        let look = {width: "275px", height: "50px", padding: "0 5px", lineHeight: "0.8"}
+                        hasMilestone("mci", 17) ? look.background = "#1a3b0f" : look.background = "#361e1e"
+                        return look
+                    }],
+                ], {borderBottom: "3px solid #446346"}],
+                ["style-row", [
+                    ["titleless-milestone", 18],
+                    ["style-column", [
+                        ["raw-html", "78,125", {color: "white", fontSize: "24px", fontFamily: "monospace"}],
+                    ], {backgroundColor: "#253626", borderLeft: "3px solid #446346", borderRight: "3px solid #446346", borderRadius: "0px", width: "124px", height: "50px"}],
+                    ["style-column", [
+                        ["raw-html", () => {return "Boost fun points based on flow<br>Currently: x" + format(player.mci.flowEffects2[7]) + "."}, {color: "white", fontSize: "13px"}],
+                    ], () => {
+                        let look = {width: "275px", height: "50px", padding: "0 5px", lineHeight: "0.8"}
+                        hasMilestone("mci", 18) ? look.background = "#1a3b0f" : look.background = "#361e1e"
+                        return look
+                    }],
+                ], {borderBottom: "3px solid #446346"}],
+                ["row", [
+                    ["titleless-milestone", 19],
+                    ["style-column", [
+                        ["raw-html", "390,625", {color: "white", fontSize: "24px", fontFamily: "monospace"}],
+                    ], {backgroundColor: "#253626", borderLeft: "3px solid #446346", borderRight: "3px solid #446346", borderRadius: "0px", width: "124px", height: "50px"}],
+                    ["style-column", [
+                        ["raw-html", () => {
+                            if (player.pet.legPetTimers[0].active) return "Boost eclipse shards based on flow<br>Currently: x" + format(player.mci.flowEffects2[8]) + "."
+                            return "Boost starmetal alloy based on flow<br>Currently: x" + format(player.mci.flowEffects2[8]) + "."
+                        }, {color: "white", fontSize: "13px"}],
+                    ], () => {
+                        let look = {width: "275px", height: "50px", padding: "0 5px", lineHeight: "0.8"}
+                        hasMilestone("mci", 19) ? look.background = "#1a3b0f" : look.background = "#361e1e"
+                        return look
+                    }],
+                ]],
+            ], {height: "473px", background: "#00000088"}],
+            ["style-column", [], {width: "700px", height: "22px", background: "#1b271b", borderTop: "3px solid #446346", borderRadius: "0 0 17px 17px"}],
         ], {width: "700px", height: "700px", border: "3px solid #446346", borderRadius: "20px", borderTopLeftRadius: "350px 150px", borderTopRightRadius: "350px 150px"}],
+        ["blank", "25px"],
     ],
     layerShown() { return hasUpgrade("mcu", 11) },
     deactivated() { return !player.sma.inStarmetalChallenge},

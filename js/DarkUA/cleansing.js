@@ -7,6 +7,10 @@ addLayer("mcl", {
     startData() { return {
         unlocked: true,
 
+        cleanse: new Decimal(0),
+        cleanseGain: new Decimal(0),
+        highestCleanse: new Decimal(0),
+        cleanseEffect: new Decimal(0),
     }},
     automate() {},
     nodeStyle() {
@@ -22,6 +26,11 @@ addLayer("mcl", {
     color: "#994c00",
     update(delta) {
         let onepersec = new Decimal(1)
+
+        player.mcl.cleanseGain = Decimal.pow(1.2, player.mme.meridianTotal.sub(10).max(0)).sub(1)
+        if (hasMilestone("mci", 18)) player.mcl.cleanseGain = player.mcl.cleanseGain.mul(player.mci.flowEffects[7])
+
+        player.mcl.cleanseEffect = player.mcl.highestCleanse.add(1).log(10)
     },
     tabFormat: [
         ["layer-proxy", ["mse", [
@@ -33,6 +42,16 @@ addLayer("mcl", {
                 ["bar", "miasmaBar"],
             ]],
         ]]],
+        ["blank", "25px"],
+        ["row", [
+            ["raw-html", () => {return "You have <h3>" + formatSimple(player.mcl.cleanse) + "</h3> cleanse"}, {color: "white", fontSize: "24px", fontFamily: "monospace"}],
+            ["raw-html", () => {return "(+" + formatSimple(player.mcl.cleanseGain) + ")" }, () => {
+                let look = {color: "white", fontSize: "24px", fontFamily: "monospace", marginLeft: "10px"}
+                player.mcl.cleanseGain.gte(0) ? look.color = "white" : look.color = "gray"
+                return look
+            }],
+        ]],
+        ["raw-html", () => {return "Boosts miasma cap by +" + formatSimple(player.mcl.cleanseEffect)}, {color: "white", fontSize: "20px", fontFamily: "monospace"}],
         ["blank", "25px"],
     ],
     layerShown() { return hasUpgrade("mcu", 26) ? true : 'ghost' },

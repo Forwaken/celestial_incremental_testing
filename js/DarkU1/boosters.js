@@ -77,8 +77,8 @@
         if (hasUpgrade("dv", 12)) player.db.boosterEffect = player.db.boosterEffect.pow(player.dgr.grassEclipseEffect);
         player.db.boosterEffect = player.db.boosterEffect.pow(buyableEffect("dt", 12))
 
-        if (player.pet.legPetTimers[0].active) player.db.boosterEffect2 = Decimal.pow(1.1, player.db.boosters.sub(100).max(0))
-        else player.db.boosterEffect2 = Decimal.pow(1.2, player.db.boosters.sub(100).max(0))
+        if (player.pet.legPetTimers[0].active) player.db.boosterEffect2 = Decimal.pow(1.1, player.db.boosters.sub(99).max(0))
+        else player.db.boosterEffect2 = Decimal.pow(1.2, player.db.boosters.sub(99).max(0))
 
         if (player.pet.legPetTimers[0].active && player.db.boosters.gt(player.db.bestBoosters)) { 
             player.db.bestBoosters = player.db.boosters

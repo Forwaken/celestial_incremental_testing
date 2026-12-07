@@ -10,10 +10,10 @@ const MERIDIANS = {
         effectDisplay() {
             let eff = this.effect()
             if (!player.pet.legPetTimers[0].active) {
-                return "x" + formatSimple(eff[0]) + " Source Energy<small> [Next: x" + formatSimple(Decimal.pow(1.5, player.mme.meridian[0].level.add(player.mme.meridian[0].gain))) + "]</small>" +
+                return "x" + formatSimple(eff[0]) + " Source/Miasmic Energy<small> [Next: x" + formatSimple(Decimal.pow(1.5, player.mme.meridian[0].level.add(player.mme.meridian[0].gain))) + "]</small>" +
                     "<br>x" + formatSimple(eff[1]) + " SMA<small> [Next: x" + formatSimple(Decimal.pow(1.2, player.mme.meridian[0].level.add(player.mme.meridian[0].gain))) + "]</small>"
             } else {
-                return "x" + formatSimple(eff[0]) + " Source Energy<small> [Next: x" + formatSimple(Decimal.pow(1.5, player.mme.meridian[0].level.add(player.mme.meridian[0].gain))) + "]</small>" +
+                return "x" + formatSimple(eff[0]) + " Source/Miasmic Energy<small> [Next: x" + formatSimple(Decimal.pow(1.5, player.mme.meridian[0].level.add(player.mme.meridian[0].gain))) + "]</small>" +
                     "<br>x" + formatSimple(eff[1]) + " ES<small> [Next: x" + formatSimple(Decimal.pow(1.2, player.mme.meridian[0].level.add(player.mme.meridian[0].gain))) + "]</small>"
             }
         },

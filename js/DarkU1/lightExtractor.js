@@ -135,6 +135,7 @@
         if (hasMilestone("prj", 104)) player.le.starmetalAlloyToGetTrue = player.le.starmetalAlloyToGetTrue.mul(player.sma.starmetalExitTime.min(21600).div(600).add(1).pow(0.5));
         player.le.starmetalAlloyToGetTrue = player.le.starmetalAlloyToGetTrue.mul(player.le.evolutionBoost)
         player.le.starmetalAlloyToGetTrue = player.le.starmetalAlloyToGetTrue.mul(player.mme.meridian[0].effect[1])
+        if (hasMilestone("mci", 19)) player.le.starmetalAlloyToGetTrue = player.le.starmetalAlloyToGetTrue.mul(player.mci.flowEffects2[8])
 
         player.le.starmetalAlloyValue = new Decimal(1)
         player.le.starmetalAlloyValue = player.le.starmetalAlloyValue.mul(buyableEffect("ep1", 15))
@@ -167,6 +168,7 @@
         player.le.eclipseShardsToGetTrue = player.le.eclipseShardsToGetTrue.mul(buyableEffect("sp", 43))
         player.le.eclipseShardsToGetTrue = player.le.eclipseShardsToGetTrue.mul(player.le.evolutionBoost)
         player.le.eclipseShardsToGetTrue = player.le.eclipseShardsToGetTrue.mul(player.mme.meridian[0].effect[1])
+        if (hasMilestone("mci", 19)) player.le.eclipseShardsToGetTrue = player.le.eclipseShardsToGetTrue.mul(player.mci.flowEffects2[8])
 
         player.le.eclipseShardsValue = new Decimal(5)
         player.le.eclipseShardsValue = player.le.eclipseShardsValue.mul(buyableEffect("le", 11))

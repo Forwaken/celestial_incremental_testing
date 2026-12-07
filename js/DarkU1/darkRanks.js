@@ -79,6 +79,7 @@
         player.dr.tetrDiv = player.dr.tetrDiv.mul(player.mme.meridian[2].effect[1])
 
         player.dr.pentDiv = new Decimal(1)
+        if (hasMilestone("mci", 17)) player.dr.pentDiv = player.dr.pentDiv.mul(player.mci.flowEffects2[6])
 
         //Rank and Tier effects/costs
         let pointExponent = player.du.points
