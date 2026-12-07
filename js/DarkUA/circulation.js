@@ -7,7 +7,6 @@ addLayer("mci", {
     startData() { return {
         unlocked: true,
 
-        circAmt: new Decimal(0),
         circCurrent: new Decimal(0),
         circSpeed: new Decimal(1),
         circMax: new Decimal(5),
@@ -19,6 +18,7 @@ addLayer("mci", {
 
         flow: new Decimal(0),
         flowGain: new Decimal(1),
+        highestFlow: new Decimal(0),
         flowEffects: {
             0: new Decimal(1),
             1: new Decimal(1),
@@ -59,15 +59,17 @@ addLayer("mci", {
 
         // Flow Gain
         player.mci.flowGain = new Decimal(1)
-        if (hasMilestone("mci", 13)) player.mci.flowGain = player.mci.flowGain.mul(player.mci.flowEffects[2])
+        if (hasMilestone("mci", 15)) player.mci.flowGain = player.mci.flowGain.mul(player.mci.flowEffects[4])
         if (hasUpgrade("mcu", 17)) player.mci.flowGain = player.mci.flowGain.mul(upgradeEffect("mcu", 17))
         if (getBuyableAmount("mse", "gen3").gt(0)) player.mci.flowGain = player.mci.flowGain.mul(1.3)
         player.mci.flowGain = player.mci.flowGain.mul(buyableEffect("mse", "ci3"))
         player.mci.flowGain = player.mci.flowGain.mul(buyableEffect("mse", "ci6"))
         player.mci.flowGain = player.mci.flowGain.mul(buyableEffect("mdb", 26))
+        player.mci.flowGain = player.mci.flowGain.mul(buyableEffect("mci", 13))
 
         // Concentrating
-        player.mci.concentrateCap = new Decimal(50)
+        player.mci.concentrateCap = new Decimal(30)
+        if (hasUpgrade("mcu", 15)) player.mci.concentrateCap = player.mci.concentrateCap.add(10)
         player.mci.concentrateCap = player.mci.concentrateCap.add(buyableEffect("mdb", 16).sub(1))
 
         let concentrateChange = player.mci.concentrateBuff.div(200).max(0.05).mul("-1")
@@ -77,7 +79,8 @@ addLayer("mci", {
 
         // Circulation Speed
         player.mci.circSpeed = new Decimal(1)
-        if (hasUpgrade("mcu", 12)) player.mci.circSpeed = player.mci.circSpeed.mul(upgradeEffect("mcu", 12))
+        if (hasUpgrade("mcu", 14)) player.mci.circSpeed = player.mci.circSpeed.mul(upgradeEffect("mcu", 14))
+        player.mci.circSpeed = player.mci.circSpeed.mul(buyableEffect("mci", 12))
         if (player.mcu.mantraSelected[1] == 1) player.mci.circSpeed = player.mci.circSpeed.mul(player.mcu.mantraEffects[21])
         if (getBuyableAmount("mse", "gen3").gt(0)) player.mci.circSpeed = player.mci.circSpeed.mul(1.3)
         player.mci.circSpeed = player.mci.circSpeed.mul(buyableEffect("mse", "ci1"))
@@ -90,12 +93,12 @@ addLayer("mci", {
         circDiv = circDiv.mul(buyableEffect("mse", "ci5"))
         circDiv = circDiv.mul(buyableEffect("mdb", 15))
 
-        player.mci.circMax = new Decimal(5).add(player.mci.circAmt.div(10)).div(circDiv)
+        player.mci.circMax = new Decimal(5).add(player.mci.flow.div(10)).div(circDiv)
         if (player.mci.circCurrent.gte(player.mci.circMax)) {
-            let mult = Decimal.affordArithmeticSeries(player.mci.circCurrent, Decimal.div(5, circDiv), Decimal.div(0.1, circDiv), player.mci.circAmt).floor().max(1)
-            player.mci.circCurrent = player.mci.circCurrent.sub(Decimal.sumArithmeticSeries(mult, Decimal.div(5, circDiv), Decimal.div(0.1, circDiv), player.mci.circAmt)).max(0)
-            player.mci.circAmt = player.mci.circAmt.add(mult)
+            let mult = Decimal.affordArithmeticSeries(player.mci.circCurrent, Decimal.div(5, circDiv), Decimal.div(0.1, circDiv), player.mci.flow).floor().max(1)
+            player.mci.circCurrent = player.mci.circCurrent.sub(Decimal.sumArithmeticSeries(mult, Decimal.div(5, circDiv), Decimal.div(0.1, circDiv), player.mci.flow)).max(0)
             player.mci.flow = player.mci.flow.add(player.mci.flowGain.mul(mult))
+            if (player.mci.flow.gt(player.mci.highestFlow)) player.mci.highestFlow = player.mci.flow
 
             let start = (Math.random() * 70) + 5
             player.mci.concentrateLow = start
@@ -110,13 +113,13 @@ addLayer("mci", {
         player.mci.flowEffects[1] = Decimal.pow(1.2, player.mci.milestones.length) // Ki based on milestones
         player.mci.flowEffects2[1] = Decimal.pow(1.3, player.mci.milestones.length) // D1 tickspeed based on milestones
 
-        player.mci.flowEffects[2] = effFlow.pow(0.3).div(10).add(1) // Flow based on flow
-        player.mci.flowEffects2[2] = effFlow.add(1).log(10).pow(0.7).div(100).min(0.3).add(1) // Dark grass softcap exponent based on flow
+        // 3rd milestones don't have regular effects
 
-        player.mci.flowEffects[3] = effFlow.add(1).log(5).div(50).add(1) // Mantra power based on flow
+        player.mci.flowEffects[3] = player.mci.highestFlow.add(1).log(5).pow(0.7).mul(10).floor().div(10).add(1).pow(buyableEffect("mse", "mia5")) // Miasma cap based on highest flow
         player.mci.flowEffects2[3] = effFlow.add(1).log(2).div(5).add(1) // Prestige effect based on flow
 
-        player.mci.flowEffects[4] = player.mci.flow.add(1).log(5).pow(0.7).mul(10).floor().div(10).add(1).pow(buyableEffect("mse", "mia5")) // Miasma cap based on flow
+        player.mci.flowEffects[4] = effFlow.pow(0.3).div(10).add(1) // Flow based on flow
+        player.mci.flowEffects2[4] = effFlow.add(1).log(10).pow(0.7).div(100).min(0.3).add(1) // Dark grass softcap exponent based on flow
         
         player.mci.flowEffects[5] = effFlow.add(1).log(5).div(50).add(1) // Meridian req based on flow
         player.mci.flowEffects2[5] = Decimal.div(1, effFlow.add(1).log(10).pow(0.7).div(100).add(1)) // Universe reset req based on flow
@@ -137,25 +140,130 @@ addLayer("mci", {
             canClick: true,
             onClick() {
                 let effectiveness = 2
-                if (hasUpgrade("mcu", 14)) effectiveness *= 2
+                if (hasUpgrade("mcu", 15)) effectiveness *= 2
                 if (player.mcu.mantraSelected[1] == 2) effectiveness *= player.mcu.mantraEffects[22].toNumber()
                 effectiveness = effectiveness *= buyableEffect("mse", "ci2").toNumber()
                 let currPercent = player.mci.circCurrent.div(player.mci.circMax).mul(100)
                 if (currPercent.gte(player.mci.concentrateLow) && currPercent.lte(player.mci.concentrateHigh)) {
                     player.mci.concentrateBuff = player.mci.concentrateBuff.add(effectiveness).min(player.mci.concentrateCap)
                     player.mci.circCurrent = new Decimal(0)
-                    player.mci.circAmt = player.mci.circAmt.add(1)
                     player.mci.flow = player.mci.flow.add(player.mci.flowGain)
+                    if (player.mci.flow.gt(player.mci.highestFlow)) player.mci.highestFlow = player.mci.flow
 
                     let start = (Math.random() * 70) + 5
                     player.mci.concentrateLow = start
                     player.mci.concentrateHigh = start + 20
                 } else {
-                    player.mci.concentrateBuff = player.mci.concentrateBuff.sub(effectiveness/5).max(1)
+                    player.mci.concentrateBuff = player.mci.concentrateBuff.sub(effectiveness/5).max(0)
                 }
             },
             style: {width: "600px", minHeight: "103px", paddingTop: "10px", background: "#253626", color: "white", lineHeight: "1", border: "3px solid #446346", borderRadius: "0", borderTopLeftRadius: "297px 97px", borderTopRightRadius: "297px 97px"},
         },
+    },
+    buyables: {
+        11: {
+            costBase() { return new Decimal(5) },
+            costGrowth() { return new Decimal(1.5) },
+            purchaseLimit() { return new Decimal(250) },
+            currency() { return player.mci.flow},
+            pay(amt) { player.mci.flow = this.currency().sub(amt) },
+            effect(x) {return Decimal.pow(1.1, getBuyableAmount(this.layer, this.id))},
+            unlocked() { return hasMilestone("mci", 13) },
+            cost(x) { return this.costGrowth().pow(x || getBuyableAmount(this.layer, this.id)).mul(this.costBase()) },
+            canAfford() { return this.currency().gte(this.cost()) },
+            title() {
+                return "Ki Flow"
+            },
+            display() {
+                return "Multiply ki gain by x1.1<br>Currently: x" + format(tmp[this.layer].buyables[this.id].effect) + ".\n\
+                    Cost: " + format(tmp[this.layer].buyables[this.id].cost) + " Flow"
+            },
+            buy(mult) {
+                if (mult != true) {
+                    let buyonecost = new Decimal(this.costGrowth()).pow(getBuyableAmount(this.layer, this.id)).mul(this.costBase())
+                    this.pay(buyonecost)
+
+                    setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
+                } else {
+                    let max = Decimal.affordGeometricSeries(this.currency(), this.costBase(), this.costGrowth(), getBuyableAmount(this.layer, this.id))
+                    if (max.gt(this.purchaseLimit().sub(getBuyableAmount(this.layer, this.id)))) { max = this.purchaseLimit().sub(getBuyableAmount(this.layer, this.id)) }
+                    let cost = Decimal.sumGeometricSeries(max, this.costBase(), this.costGrowth(), getBuyableAmount(this.layer, this.id))
+                    this.pay(cost)
+
+                    setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(max))
+                }
+            },
+            style: { width: '229px', height: '150px', backgroundColor: '#253626', color: 'white'}
+        },
+        12: {
+            costBase() { return new Decimal(10) },
+            costGrowth() { return new Decimal(1.8) },
+            purchaseLimit() { return new Decimal(250) },
+            currency() { return player.mci.flow},
+            pay(amt) { player.mci.flow = this.currency().sub(amt) },
+            effect(x) {return Decimal.pow(1.1, getBuyableAmount(this.layer, this.id))},
+            unlocked() { return hasMilestone("mci", 13) },
+            cost(x) { return this.costGrowth().pow(x || getBuyableAmount(this.layer, this.id)).mul(this.costBase()) },
+            canAfford() { return this.currency().gte(this.cost()) },
+            title() {
+                return "Circulating Flow"
+            },
+            display() {
+                return "Multiplies circulation speed by x1.1<br>Currently: x" + format(tmp[this.layer].buyables[this.id].effect) + ".\n\
+                    Cost: " + format(tmp[this.layer].buyables[this.id].cost) + " Flow"
+            },
+            buy(mult) {
+                if (mult != true) {
+                    let buyonecost = new Decimal(this.costGrowth()).pow(getBuyableAmount(this.layer, this.id)).mul(this.costBase())
+                    this.pay(buyonecost)
+
+                    setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
+                } else {
+                    let max = Decimal.affordGeometricSeries(this.currency(), this.costBase(), this.costGrowth(), getBuyableAmount(this.layer, this.id))
+                    if (max.gt(this.purchaseLimit().sub(getBuyableAmount(this.layer, this.id)))) { max = this.purchaseLimit().sub(getBuyableAmount(this.layer, this.id)) }
+                    let cost = Decimal.sumGeometricSeries(max, this.costBase(), this.costGrowth(), getBuyableAmount(this.layer, this.id))
+                    this.pay(cost)
+
+                    setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(max))
+                }
+            },
+            style: { width: '230px', height: '150px', backgroundColor: '#253626', color: 'white'}
+        },
+        13: {
+            costBase() { return new Decimal(15) },
+            costGrowth() { return new Decimal(2) },
+            purchaseLimit() { return new Decimal(250) },
+            currency() { return player.mci.flow},
+            pay(amt) { player.mci.flow = this.currency().sub(amt) },
+            effect(x) {return Decimal.pow(1.1, getBuyableAmount(this.layer, this.id))},
+            unlocked() { return hasMilestone("mci", 13) },
+            cost(x) { return this.costGrowth().pow(x || getBuyableAmount(this.layer, this.id)).mul(this.costBase()) },
+            canAfford() { return this.currency().gte(this.cost()) },
+            title() {
+                return "Flowing Flow"
+            },
+            display() {
+                return "Multiplies flow gain by x1.1<br>Currently: x" + format(tmp[this.layer].buyables[this.id].effect) + ".\n\
+                    Cost: " + format(tmp[this.layer].buyables[this.id].cost) + " Flow"
+            },
+            buy(mult) {
+                if (mult != true) {
+                    let buyonecost = new Decimal(this.costGrowth()).pow(getBuyableAmount(this.layer, this.id)).mul(this.costBase())
+                    this.pay(buyonecost)
+
+                    setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
+                } else {
+                    let max = Decimal.affordGeometricSeries(this.currency(), this.costBase(), this.costGrowth(), getBuyableAmount(this.layer, this.id))
+                    if (max.gt(this.purchaseLimit().sub(getBuyableAmount(this.layer, this.id)))) { max = this.purchaseLimit().sub(getBuyableAmount(this.layer, this.id)) }
+                    let cost = Decimal.sumGeometricSeries(max, this.costBase(), this.costGrowth(), getBuyableAmount(this.layer, this.id))
+                    this.pay(cost)
+
+                    setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(max))
+                }
+            },
+            style: { width: '229px', height: '150px', backgroundColor: '#253626', color: 'white'}
+        },
+
     },
     milestones: {
         11: {
@@ -180,7 +288,7 @@ addLayer("mci", {
         },
         13: {
             requirementDescription: "25 Flow",
-            effectDescription() { return "Boost flow gain based on flow<br>Currently: x" + format(player.mci.flowEffects[2]) + "." },
+            effectDescription() { return "Unlock flow buyables." },
             done() { return player.mci.flow.gte(25) },
             style() {
                 let look = {width: "275px", height: "50px", color: "white", fontSize: "13px", lineHeight: "1", border: "0", borderRadius: "0px"}
@@ -190,7 +298,7 @@ addLayer("mci", {
         },
         14: {
             requirementDescription: "125 Flow",
-            effectDescription() { return "Boost mantra power based on flow<br>Currently: ^" + format(player.mci.flowEffects[3]) + "." },
+            effectDescription() { return "Boost miasma cap based on highest flow<br><small>[Ignores concentration]</small><br>Currently: +" + formatSimple(player.mci.flowEffects[3].sub(1)) + "." },
             done() { return player.mci.flow.gte(125) },
             style() {
                 let look = {width: "275px", height: "50px", color: "white", fontSize: "13px", lineHeight: "1", border: "0", borderRadius: "0px"}
@@ -200,7 +308,7 @@ addLayer("mci", {
         },
         15: {
             requirementDescription: "625 Flow",
-            effectDescription() { return "Boost miasma cap based on flow<br><small>[Ignoring concentration]</small><br>Currently: +" + formatSimple(player.mci.flowEffects[4].sub(1)) + "." },
+            effectDescription() { return "Boost flow gain based on flow<br>Currently: x" + format(player.mci.flowEffects[4]) + "." },
             done() { return player.mci.flow.gte(625) },
             style() {
                 let look = {width: "275px", height: "50px", color: "white", fontSize: "13px", lineHeight: "1", border: "0", borderRadius: "0px"}
@@ -322,10 +430,7 @@ addLayer("mci", {
                         ["raw-html", "25", {color: "white", fontSize: "24px", fontFamily: "monospace"}],
                     ], {backgroundColor: "#253626", borderLeft: "3px solid #446346", borderRight: "3px solid #446346", borderRadius: "0px", width: "124px", height: "50px"}],
                     ["style-column", [
-                        ["raw-html", () => {
-                            if (player.mci.flowEffects2[2].gte(1.3)) return "Increase dark grass softcap exponent based on flow<br>Currently: +" + format(player.mci.flowEffects2[2].sub(1)) + ". <small style='color:red'>[HARDCAPPED]</small>"
-                            return "Increase dark grass softcap exponent based on flow<br>Currently: +" + format(player.mci.flowEffects2[2].sub(1)) + "."
-                        }, {color: "white", fontSize: "13px"}],
+                        ["raw-html", () => {return "Unlock 3 new dark grass buyables."}, {color: "white", fontSize: "13px"}],
                     ], () => {
                         let look = {width: "275px", height: "50px", padding: "0 5px", lineHeight: "0.8"}
                         hasMilestone("mci", 13) ? look.background = "#1a3b0f" : look.background = "#361e1e"
@@ -351,7 +456,10 @@ addLayer("mci", {
                         ["raw-html", "625", {color: "white", fontSize: "24px", fontFamily: "monospace"}],
                     ], {backgroundColor: "#253626", borderLeft: "3px solid #446346", borderRight: "3px solid #446346", borderRadius: "0px", width: "124px", height: "50px"}],
                     ["style-column", [
-                        ["raw-html", () => {return "Unlock 3 new dark grass buyables."}, {color: "white", fontSize: "13px"}],
+                        ["raw-html", () => {
+                            if (player.mci.flowEffects2[4].gte(1.3)) return "Increase dark grass softcap exponent based on flow<br>Currently: +" + format(player.mci.flowEffects2[4].sub(1)) + ". <small style='color:red'>[HARDCAPPED]</small>"
+                            return "Increase dark grass softcap exponent based on flow<br>Currently: +" + format(player.mci.flowEffects2[4].sub(1)) + "."
+                        }, {color: "white", fontSize: "13px"}],
                     ], () => {
                         let look = {width: "275px", height: "50px", padding: "0 5px", lineHeight: "0.8"}
                         hasMilestone("mci", 15) ? look.background = "#1a3b0f" : look.background = "#361e1e"
@@ -414,8 +522,11 @@ addLayer("mci", {
                     }],
                 ]],
             ], {height: "473px", background: "#00000088"}],
+            ["style-row", [
+                ["dark-buyable", 11], ["dark-buyable", 12], ["dark-buyable", 13],
+            ], () => {return hasMilestone("mci", 13) ? {borderTop: "3px solid #446346"} : {}}],
             ["style-column", [], {width: "700px", height: "22px", background: "#1b271b", borderTop: "3px solid #446346", borderRadius: "0 0 17px 17px"}],
-        ], {width: "700px", height: "700px", border: "3px solid #446346", borderRadius: "20px", borderTopLeftRadius: "350px 150px", borderTopRightRadius: "350px 150px"}],
+        ], {width: "700px", border: "3px solid #446346", borderRadius: "20px", borderTopLeftRadius: "350px 150px", borderTopRightRadius: "350px 150px"}],
         ["blank", "25px"],
     ],
     layerShown() { return hasUpgrade("mcu", 11) },

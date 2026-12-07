@@ -43,13 +43,12 @@ addLayer("mcu", {
         let onepersec = new Decimal(1)
 
         let mantraPower = new Decimal(1)
-        if (hasMilestone("mci", 14)) mantraPower = mantraPower.mul(player.mci.flowEffects[3])
 
         player.mcu.mantraEffects[11] = player.mse.ki.add(1).log(10).add(1).pow(mantraPower)
         player.mcu.mantraEffects[12] = player.mse.miasma.add(player.mse.tempMiasma).add(1).log(2).add(1).pow(mantraPower)
         player.mcu.mantraEffects[13] = player.mme.meridianTotal.pow(0.7).div(5).add(1).pow(mantraPower).sub(1)
         player.mcu.mantraEffects[21] = player.mci.flow.add(1).log(10).div(2).add(1).pow(mantraPower)
-        player.mcu.mantraEffects[22] = player.mci.circAmt.add(1).log(2).div(5).add(1).pow(mantraPower)
+        player.mcu.mantraEffects[22] = player.mci.flow.add(1).log(10).div(5).add(1).pow(mantraPower)
         player.mcu.mantraEffects[31] = player.mme.meridianTotal.pow(0.7).div(20).add(1).pow(mantraPower)
         player.mcu.mantraEffects[32] = player.mme.meridianTotal.pow(0.7).div(15).add(1).pow(mantraPower)
         player.mcu.mantraEffects[41] = player.mdb.exhalation.add(1).log(2).div(10).add(1).pow(mantraPower)
@@ -109,7 +108,7 @@ addLayer("mcu", {
             },
         },
         22: {
-            title() { return "<h3>Mantra 2:2</h3><hr style='width:200px;border:1px solid white'><small>Boost Concentration gain based on Circulations</small><br>Currently: x" + formatSimple(player.mcu.mantraEffects[22]) },
+            title() { return "<h3>Mantra 2:2</h3><hr style='width:200px;border:1px solid white'><small>Boost Concentration gain based on Flow</small><br>Currently: x" + formatSimple(player.mcu.mantraEffects[22]) },
             canClick() { return player.mcu.mantraSelected[1] != 2},
             unlocked() { return true },
             onClick() {
@@ -196,8 +195,8 @@ addLayer("mcu", {
         },
         12: {
             fullDisplay() {
-                return "<h3>Concentrated Gains</h3><br>" +
-                    "Boost circulation speed based on concentration<br>" + 
+                return "<h3>Cultivating</h3><br>" +
+                    "Boost ki by x" + formatSimple(buyableEffect("mse", "ki3").add(0.2), 2) + " per cultivation upgrade<br>" +
                     "Currently: x" + formatSimple(upgradeEffect(this.layer, this.id), 2) + "<br><br>" +
                     "Cost: " + formatShortWhole(tmp[this.layer].upgrades[this.id].cost) + " Ki<br>" +
                     "Penalty: +0.5 Miasma"
@@ -207,7 +206,7 @@ addLayer("mcu", {
             onPurchase() {player.mse.miasma = player.mse.miasma.add(0.5);layers.mse.resetCheck()},
             currencyLocation() { return player.mse },
             currencyInternalName: "ki",
-            effect() {return player.mci.concentrateBuff.div(50).mul(buyableEffect("mse", "ci7")).add(1)},
+            effect() {return Decimal.pow(buyableEffect("mse", "ki3").add(0.2), player.mcu.upgrades.length)},
             style() {
                 let look = {width: "130px", borderRadius: "15px", color: "white", border: "2px solid #735307", margin: "2px"}
                 hasUpgrade(this.layer, this.id) ? look.backgroundColor = "#1a3b0f" : !canAffordUpgrade(this.layer, this.id) ? look.backgroundColor =  "#361e1e" : look.backgroundColor = "black"
@@ -241,8 +240,9 @@ addLayer("mcu", {
         },
         14: {
             fullDisplay() {
-                return "<h3>Better Concentration</h3><br>" +
-                    "Double concentration gain<br><br>" +
+                return "<h3>Concentrated Gains</h3><br>" +
+                    "Boost circulation speed based on concentration<br>" + 
+                    "Currently: x" + formatSimple(upgradeEffect(this.layer, this.id), 2) + "<br><br>" +
                     "Cost: " + formatShortWhole(tmp[this.layer].upgrades[this.id].cost) + " Ki<br>" +
                     "Penalty: +1 Miasma"
             },
@@ -251,6 +251,7 @@ addLayer("mcu", {
             onPurchase() {player.mse.miasma = player.mse.miasma.add(1);layers.mse.resetCheck()},
             currencyLocation() { return player.mse },
             currencyInternalName: "ki",
+            effect() {return player.mci.concentrateBuff.div(30).mul(buyableEffect("mse", "ci7")).add(1)},
             style() {
                 let look = {width: "130px", borderRadius: "15px", color: "white", border: "2px solid #735307", margin: "2px"}
                 hasUpgrade(this.layer, this.id) ? look.backgroundColor = "#1a3b0f" : !canAffordUpgrade(this.layer, this.id) ? look.backgroundColor =  "#361e1e" : look.backgroundColor = "black"
@@ -259,9 +260,8 @@ addLayer("mcu", {
         },
         15: {
             fullDisplay() {
-                return "<h3>Cultivating</h3><br>" +
-                    "Boost ki by x" + formatSimple(buyableEffect("mse", "ki3").add(0.2), 2) + " per cultivation upgrade<br>" +
-                    "Currently: x" + formatSimple(upgradeEffect(this.layer, this.id), 2) + "<br><br>" +
+                return "<h3>Better Concentration</h3><br>" +
+                    "Increase concentration cap by +10 and double concentration gain<br><br>" +
                     "Cost: " + formatShortWhole(tmp[this.layer].upgrades[this.id].cost) + " Ki<br>" +
                     "Penalty: +2 Miasma"
             },
@@ -270,7 +270,6 @@ addLayer("mcu", {
             onPurchase() {player.mse.miasma = player.mse.miasma.add(2);layers.mse.resetCheck()},
             currencyLocation() { return player.mse },
             currencyInternalName: "ki",
-            effect() {return Decimal.pow(buyableEffect("mse", "ki3").add(0.2), player.mcu.upgrades.length)},
             style() {
                 let look = {width: "130px", borderRadius: "15px", color: "white", border: "2px solid #735307", margin: "2px"}
                 hasUpgrade(this.layer, this.id) ? look.backgroundColor = "#1a3b0f" : !canAffordUpgrade(this.layer, this.id) ? look.backgroundColor =  "#361e1e" : look.backgroundColor = "black"

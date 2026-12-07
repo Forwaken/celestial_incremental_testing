@@ -48,9 +48,10 @@ addLayer("mse", {
 
         if (hasMilestone("mci", 11)) player.mse.kiPerSec = player.mse.kiPerSec.mul(player.mci.flowEffects[0])
         if (hasMilestone("mci", 12)) player.mse.kiPerSec = player.mse.kiPerSec.mul(player.mci.flowEffects[1])
+        player.mse.kiPerSec = player.mse.kiPerSec.mul(buyableEffect("mci", 11))
         if (player.mcu.mantraSelected[0] == 1) player.mse.kiPerSec = player.mse.kiPerSec.mul(player.mcu.mantraEffects[11])
         if (player.mcu.mantraSelected[0] == 2) player.mse.kiPerSec = player.mse.kiPerSec.mul(player.mcu.mantraEffects[12])
-        if (hasUpgrade("mcu", 15)) player.mse.kiPerSec = player.mse.kiPerSec.mul(upgradeEffect("mcu", 15))
+        if (hasUpgrade("mcu", 12)) player.mse.kiPerSec = player.mse.kiPerSec.mul(upgradeEffect("mcu", 12))
         if (getBuyableAmount("mse", "gen1").gt(0)) player.mse.kiPerSec = player.mse.kiPerSec.mul(2)
         player.mse.kiPerSec = player.mse.kiPerSec.mul(buyableEffect("mse", "ki2"))
         player.mse.kiPerSec = player.mse.kiPerSec.mul(player.mme.meridian[1].effect[0])
@@ -90,7 +91,7 @@ addLayer("mse", {
         if (getBuyableAmount("mse", "gen101").gt(0)) player.mse.miasmaCap = player.mse.miasmaCap.add(3)
         player.mse.miasmaCap = player.mse.miasmaCap.add(buyableEffect("mse", "mia1").sub(1))
         player.mse.miasmaCap = player.mse.miasmaCap.add(buyableEffect("mse", "mia3").sub(1))
-        if (hasMilestone("mci", 15)) player.mse.miasmaCap = player.mse.miasmaCap.add(player.mci.flowEffects[4].sub(1))
+        if (hasMilestone("mci", 14)) player.mse.miasmaCap = player.mse.miasmaCap.add(player.mci.flowEffects[3].sub(1))
         player.mse.miasmaCap = player.mse.miasmaCap.add(player.mcl.cleanseEffect)
         player.mse.miasmaCap = player.mse.miasmaCap.mul(buyableEffect("mse", "mia2"))
         player.mse.miasmaCap = player.mse.miasmaCap.mul(buyableEffect("mse", "mia4"))
@@ -142,7 +143,6 @@ addLayer("mse", {
             player.mcu.mantraSelected = [0, 0, 0, 0, 0]
             
             // Circulation
-            player.mci.circAmt = new Decimal(0)
             player.mci.circCurrent = new Decimal(0)
             player.mci.circSpeed = new Decimal(1)
             player.mci.circMax = new Decimal(5)
@@ -153,12 +153,17 @@ addLayer("mse", {
             
             player.mci.flow = new Decimal(0)
             player.mci.flowGain = new Decimal(0)
+            player.mci.highestFlow = new Decimal(0)
             for (let i in player.mci.flowEffects) {
                 player.mci.flowEffects[i] = new Decimal(1)
                 player.mci.flowEffects2[i] = new Decimal(1)
             }
 
             player.mci.milestones.splice(0, player.mci.milestones.length)
+
+            for (let i in player.mci.buyables) {
+                player.mci.buyables[i] = new Decimal(0)
+            }
 
             // Meridian
             for (let i = 0; i < 21; i++) {
@@ -459,7 +464,7 @@ addLayer("mse", {
             branches: ["mia3"],
             display() {
                 return "<div class='innerContainer' style='width:106px;height:50px;border-bottom:1px solid white'>\
-                    Boost flow's 5th milestone by +^0.2\
+                    Boost flow's 4th milestone by +^0.2\
                     <div style='width:1px;height:calc(100% - 3px);background:white;margin-top:3px'></div><h3 style='padding:2px;margin:2px'>" + formatShortWhole(getBuyableAmount(this.layer, this.id)) + "<hr style='width:20px'>" + formatShortWhole(this.purchaseLimit()) + "</h3></div><div class='innerContainer' style='width:106px;height:30px;border-bottom:1px solid white'><span>\
                     Currently: ^" + formatSimple(tmp[this.layer].buyables[this.id].effect) + "<br>" +
                     "Next: ^" + formatSimple(getBuyableAmount(this.layer, this.id).div(5).add(1.2)) + "\n\

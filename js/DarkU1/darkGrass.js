@@ -57,7 +57,7 @@
         if (hasMilestone("mci", 11)) player.dgr.grassSoftcapStart = player.dgr.grassSoftcapStart.mul(player.mci.flowEffects2[0])
 
         player.dgr.grassSoftcap = new Decimal(0.2)
-        if (hasMilestone("mci", 13)) player.dgr.grassSoftcap = player.dgr.grassSoftcap.add(player.mci.flowEffects2[2].sub(1))
+        if (hasMilestone("mci", 15)) player.dgr.grassSoftcap = player.dgr.grassSoftcap.add(player.mci.flowEffects2[2].sub(1))
         player.dgr.grassSoftcap = player.dgr.grassSoftcap.add(buyableEffect("rp", 14).sub(1))
 
         // MAX GRASS
@@ -475,7 +475,7 @@
             effect(x) {
                 return Decimal.pow(25, getBuyableAmount(this.layer, this.id))
             },
-            unlocked() { return hasMilestone("mci", 15) },
+            unlocked() { return hasMilestone("mci", 13) },
             cost(x) { return this.costGrowth().pow(x || getBuyableAmount(this.layer, this.id)).mul(this.costBase()) },
             canAfford() { return this.currency().gte(this.cost()) },
             title() {
@@ -511,7 +511,7 @@
             effect(x) {
                 return getBuyableAmount(this.layer, this.id).div(50).add(1)
             },
-            unlocked() { return hasMilestone("mci", 15) },
+            unlocked() { return hasMilestone("mci", 13) },
             cost(x) { return this.costGrowth().pow(x || getBuyableAmount(this.layer, this.id)).mul(this.costBase()) },
             canAfford() { return this.currency().gte(this.cost())},
             title() {
@@ -547,9 +547,9 @@
             effect(x) {
                 return Decimal.pow(3, getBuyableAmount(this.layer, this.id))
             },
-            unlocked() { return getBuyableAmount(this.layer, this.id).gt(0) || hasMilestone("mci", 15) },
+            unlocked() { return getBuyableAmount(this.layer, this.id).gt(0) || hasMilestone("mci", 13) },
             cost(x) { return this.costGrowth().pow(x || getBuyableAmount(this.layer, this.id)).mul(this.costBase()) },
-            canAfford() { return this.currency().gte(this.cost()) && hasMilestone("mci", 15)},
+            canAfford() { return this.currency().gte(this.cost()) && hasMilestone("mci", 13)},
             title() {
                 return "Super Grassjump Req. Reducer"
             },
