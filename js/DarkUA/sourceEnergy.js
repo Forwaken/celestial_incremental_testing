@@ -622,8 +622,8 @@ addLayer("mse", {
             }
         },
         "mie2": {
-            costBase() { return new Decimal(25) },
-            costGrowth() { return new Decimal(25) },
+            costBase() { return new Decimal(50) },
+            costGrowth() { return new Decimal(50) },
             purchaseLimit() { return new Decimal(5) },
             currency() { return player.mse.miasmicEnergy},
             pay(amt) { player.mse.miasmicEnergy = this.currency().sub(amt) },
@@ -772,7 +772,7 @@ addLayer("mse", {
             pay(amt) { player.mse.sourceEnergy = this.currency().sub(amt) },
             effect(x) {return getBuyableAmount(this.layer, this.id)},
             unlocked: true,
-            cost(x) { return new Decimal(10) },
+            cost(x) { return new Decimal(5) },
             canAfford() { return this.currency().gte(this.cost()) && Decimal.gt(player.mse.buyables["gen2"], 0)},
             branches: ["gen2"],
             display() {
@@ -798,7 +798,7 @@ addLayer("mse", {
             pay(amt) { player.mse.sourceEnergy = this.currency().sub(amt) },
             effect(x) {return getBuyableAmount(this.layer, this.id)},
             unlocked: true,
-            cost(x) { return new Decimal(25) },
+            cost(x) { return new Decimal(20) },
             canAfford() { return this.currency().gte(this.cost()) && Decimal.gt(player.mse.buyables["gen3"], 0)},
             branches: ["gen3"],
             display() {
@@ -1233,8 +1233,8 @@ addLayer("mse", {
             }
         },
         "se2": {
-            costBase() { return new Decimal(25) },
-            costGrowth() { return new Decimal(25) },
+            costBase() { return new Decimal(50) },
+            costGrowth() { return new Decimal(50) },
             purchaseLimit() { return new Decimal(5) },
             currency() { return player.mse.sourceEnergy},
             pay(amt) { player.mse.sourceEnergy = this.currency().sub(amt) },
@@ -1387,7 +1387,7 @@ addLayer("mse", {
             }
         },
         "ci1": {
-            costBase() { return new Decimal(5) },
+            costBase() { return new Decimal(3) },
             costGrowth() { return new Decimal(1.3) },
             purchaseLimit() { return new Decimal(10) },
             currency() { return player.mse.sourceEnergy},
@@ -1429,7 +1429,7 @@ addLayer("mse", {
             }
         },
         "ci2": {
-            costBase() { return new Decimal(25) },
+            costBase() { return new Decimal(20) },
             costGrowth() { return new Decimal(2) },
             purchaseLimit() { return new Decimal(5) },
             currency() { return player.mse.sourceEnergy},
@@ -1471,7 +1471,7 @@ addLayer("mse", {
             }
         },
         "ci3": {
-            costBase() { return new Decimal(15) },
+            costBase() { return new Decimal(10) },
             costGrowth() { return new Decimal(1.5) },
             purchaseLimit() { return new Decimal(10) },
             currency() { return player.mse.sourceEnergy},
@@ -1555,7 +1555,7 @@ addLayer("mse", {
             }
         },
         "ci5": {
-            costBase() { return new Decimal(100) },
+            costBase() { return new Decimal(75) },
             costGrowth() { return new Decimal(2) },
             purchaseLimit() { return new Decimal(5) },
             currency() { return player.mse.sourceEnergy},
@@ -1597,7 +1597,7 @@ addLayer("mse", {
             }
         },
         "ci6": {
-            costBase() { return new Decimal(200) },
+            costBase() { return new Decimal(150) },
             costGrowth() { return new Decimal(5) },
             purchaseLimit() { return new Decimal(10) },
             currency() { return player.mse.sourceEnergy},
