@@ -48,7 +48,7 @@ addLayer("mcu", {
         player.mcu.mantraEffects[12] = player.mse.miasma.add(player.mse.tempMiasma).add(1).log(2).add(1).pow(mantraPower)
         player.mcu.mantraEffects[13] = player.mme.meridianTotal.pow(0.7).div(5).add(1).pow(mantraPower).sub(1)
         player.mcu.mantraEffects[21] = player.mci.flow.add(1).log(10).div(2).add(1).pow(mantraPower)
-        player.mcu.mantraEffects[22] = player.mci.flow.add(1).log(10).div(5).add(1).pow(mantraPower)
+        player.mcu.mantraEffects[22] = player.mci.flow.add(1).log(5).add(1).pow(mantraPower)
         player.mcu.mantraEffects[31] = player.mme.meridianTotal.pow(0.7).div(20).add(1).pow(mantraPower)
         player.mcu.mantraEffects[32] = player.mme.meridianTotal.pow(0.7).div(15).add(1).pow(mantraPower)
         player.mcu.mantraEffects[41] = player.mdb.exhalation.add(1).log(2).div(10).add(1).pow(mantraPower)
@@ -108,7 +108,7 @@ addLayer("mcu", {
             },
         },
         22: {
-            title() { return "<h3>Mantra 2:2</h3><hr style='width:200px;border:1px solid white'><small>Boost Concentration gain based on Flow</small><br>Currently: x" + formatSimple(player.mcu.mantraEffects[22]) },
+            title() { return "<h3>Mantra 2:2</h3><hr style='width:200px;border:1px solid white'><small>Boost Concentration cap based on Flow</small><br>Currently: +" + formatSimple(player.mcu.mantraEffects[22].sub(1)) },
             canClick() { return player.mcu.mantraSelected[1] != 2},
             unlocked() { return true },
             onClick() {
@@ -307,7 +307,7 @@ addLayer("mcu", {
             onPurchase() {player.mse.miasma = player.mse.miasma.add(3);layers.mse.resetCheck()},
             currencyLocation() { return player.mse },
             currencyInternalName: "ki",
-            effect() {return player.mme.meridianTotal.div(4).mul(buyableEffect("mse", "ci8")).add(1)},
+            effect() {return player.mme.meridianTotal.div(5).mul(buyableEffect("mse", "ci8")).add(1.5)},
             style() {
                 let look = {width: "130px", borderRadius: "15px", color: "white", border: "2px solid #735307", margin: "2px"}
                 hasUpgrade(this.layer, this.id) ? look.backgroundColor = "#1a3b0f" : !canAffordUpgrade(this.layer, this.id) ? look.backgroundColor =  "#361e1e" : look.backgroundColor = "black"

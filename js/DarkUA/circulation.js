@@ -42,7 +42,12 @@ addLayer("mci", {
             8: new Decimal(0),
         },
     }},
-    automate() {},
+    automate() {
+        let amt = player.mse.buyables["ci9"]
+        if (amt.gte(1)) buyBuyable("mci", 11)
+        if (amt.gte(2)) buyBuyable("mci", 12)
+        if (amt.gte(3)) buyBuyable("mci", 13)
+    },
     nodeStyle() {
         return {
             background: "radial-gradient(#a3f0a9, #9ae3a0, #89c98e)",
@@ -70,6 +75,7 @@ addLayer("mci", {
         // Concentrating
         player.mci.concentrateCap = new Decimal(30)
         if (hasUpgrade("mcu", 15)) player.mci.concentrateCap = player.mci.concentrateCap.add(10)
+        if (player.mcu.mantraSelected[1] == 2) player.mci.concentrateCap = player.mci.concentrateCap.add(player.mcu.mantraEffects[22].sub(1))
         player.mci.concentrateCap = player.mci.concentrateCap.add(buyableEffect("mdb", 16).sub(1))
 
         let concentrateChange = player.mci.concentrateBuff.div(200).max(0.05).mul("-1")
@@ -118,16 +124,16 @@ addLayer("mci", {
         player.mci.flowEffects[3] = player.mci.highestFlow.add(1).log(5).pow(0.7).mul(10).floor().div(10).add(1).pow(buyableEffect("mse", "mia5")) // Miasma cap based on highest flow
         player.mci.flowEffects2[3] = effFlow.add(1).log(2).div(5).add(1) // Prestige effect based on flow
 
-        player.mci.flowEffects[4] = effFlow.pow(0.3).div(10).add(1) // Flow based on flow
+        player.mci.flowEffects[4] = effFlow.div(25).pow(0.3).div(10).add(1) // Flow based on flow
         player.mci.flowEffects2[4] = effFlow.add(1).log(10).pow(0.7).div(100).min(0.3).add(1) // Dark grass softcap exponent based on flow
         
         player.mci.flowEffects[5] = effFlow.add(1).log(5).div(50).add(1) // Meridian req based on flow
         player.mci.flowEffects2[5] = Decimal.div(1, effFlow.add(1).log(10).pow(0.7).div(100).add(1)) // Universe reset req based on flow
 
-        player.mci.flowEffects[6] = effFlow.pow(0.2).div(10).add(1) // Breath currencies based on flow
+        player.mci.flowEffects[6] = effFlow.div(625).pow(0.25).div(10).add(1) // Breath currencies based on flow
         player.mci.flowEffects2[6] = effFlow.add(1).pow(1.5) // Reduce pent requirement based on flow
 
-        player.mci.flowEffects[7] = effFlow.pow(0.15).div(10).add(1) // Cleanse based on flow
+        player.mci.flowEffects[7] = effFlow.div(3125).pow(0.2).div(10).add(1) // Cleanse based on flow
         player.mci.flowEffects2[7] = effFlow.add(1).pow(1.2) // Boost fun points based on flow
 
         player.mci.flowEffects[8] = Decimal.pow(1.05, effFlow.add(1).log(5)) // Source/Miasmic Energy based on flow
@@ -141,7 +147,6 @@ addLayer("mci", {
             onClick() {
                 let effectiveness = 2
                 if (hasUpgrade("mcu", 15)) effectiveness *= 2
-                if (player.mcu.mantraSelected[1] == 2) effectiveness *= player.mcu.mantraEffects[22].toNumber()
                 effectiveness = effectiveness *= buyableEffect("mse", "ci2").toNumber()
                 let currPercent = player.mci.circCurrent.div(player.mci.circMax).mul(100)
                 if (currPercent.gte(player.mci.concentrateLow) && currPercent.lte(player.mci.concentrateHigh)) {
@@ -179,7 +184,7 @@ addLayer("mci", {
                     Cost: " + format(tmp[this.layer].buyables[this.id].cost) + " Flow"
             },
             buy(mult) {
-                if (mult != true) {
+                if (mult != true && player.mse.buyables["ci9"].lt(1)) {
                     let buyonecost = new Decimal(this.costGrowth()).pow(getBuyableAmount(this.layer, this.id)).mul(this.costBase())
                     this.pay(buyonecost)
 
@@ -188,7 +193,7 @@ addLayer("mci", {
                     let max = Decimal.affordGeometricSeries(this.currency(), this.costBase(), this.costGrowth(), getBuyableAmount(this.layer, this.id))
                     if (max.gt(this.purchaseLimit().sub(getBuyableAmount(this.layer, this.id)))) { max = this.purchaseLimit().sub(getBuyableAmount(this.layer, this.id)) }
                     let cost = Decimal.sumGeometricSeries(max, this.costBase(), this.costGrowth(), getBuyableAmount(this.layer, this.id))
-                    this.pay(cost)
+                    if (player.mse.buyables["ci9"].lt(1)) this.pay(cost)
 
                     setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(max))
                 }
@@ -213,7 +218,7 @@ addLayer("mci", {
                     Cost: " + format(tmp[this.layer].buyables[this.id].cost) + " Flow"
             },
             buy(mult) {
-                if (mult != true) {
+                if (mult != true && player.mse.buyables["ci9"].lt(2)) {
                     let buyonecost = new Decimal(this.costGrowth()).pow(getBuyableAmount(this.layer, this.id)).mul(this.costBase())
                     this.pay(buyonecost)
 
@@ -222,7 +227,7 @@ addLayer("mci", {
                     let max = Decimal.affordGeometricSeries(this.currency(), this.costBase(), this.costGrowth(), getBuyableAmount(this.layer, this.id))
                     if (max.gt(this.purchaseLimit().sub(getBuyableAmount(this.layer, this.id)))) { max = this.purchaseLimit().sub(getBuyableAmount(this.layer, this.id)) }
                     let cost = Decimal.sumGeometricSeries(max, this.costBase(), this.costGrowth(), getBuyableAmount(this.layer, this.id))
-                    this.pay(cost)
+                    if (player.mse.buyables["ci9"].lt(2)) this.pay(cost)
 
                     setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(max))
                 }
@@ -247,7 +252,7 @@ addLayer("mci", {
                     Cost: " + format(tmp[this.layer].buyables[this.id].cost) + " Flow"
             },
             buy(mult) {
-                if (mult != true) {
+                if (mult != true && player.mse.buyables["ci9"].lt(3)) {
                     let buyonecost = new Decimal(this.costGrowth()).pow(getBuyableAmount(this.layer, this.id)).mul(this.costBase())
                     this.pay(buyonecost)
 
@@ -256,7 +261,7 @@ addLayer("mci", {
                     let max = Decimal.affordGeometricSeries(this.currency(), this.costBase(), this.costGrowth(), getBuyableAmount(this.layer, this.id))
                     if (max.gt(this.purchaseLimit().sub(getBuyableAmount(this.layer, this.id)))) { max = this.purchaseLimit().sub(getBuyableAmount(this.layer, this.id)) }
                     let cost = Decimal.sumGeometricSeries(max, this.costBase(), this.costGrowth(), getBuyableAmount(this.layer, this.id))
-                    this.pay(cost)
+                    if (player.mse.buyables["ci9"].lt(3)) this.pay(cost)
 
                     setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(max))
                 }

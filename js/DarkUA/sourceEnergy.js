@@ -72,7 +72,7 @@ addLayer("mse", {
         if (player.sma.inStarmetalChallenge && player.dotf.miasmata) player.mse.ki = player.mse.ki.add(player.mse.kiPerSec.mul(delta))
         if (player.mse.ki.gt(player.mse.highestKi)) player.mse.highestKi = player.mse.ki
 
-        player.mse.sourceEnergyGain = player.mse.highestKi.add(1).log(1000).pow(buyableEffect("mse", "se3"))
+        player.mse.sourceEnergyGain = player.mse.highestKi.add(1).log(1000).pow(1.5).pow(buyableEffect("mse", "se3"))
         if (getBuyableAmount("mse", "gen2").gt(0)) player.mse.miasmicEnergyGain = player.mse.miasmicEnergyGain.mul(1.5)
         player.mse.sourceEnergyGain = player.mse.sourceEnergyGain.mul(buyableEffect("mse", "se1"))
         player.mse.sourceEnergyGain = player.mse.sourceEnergyGain.mul(buyableEffect("mse", "se2"))
@@ -617,7 +617,7 @@ addLayer("mse", {
             },
             style() {
                 let look = {position: "absolute", left: "1880px", top: "2020px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #8b3437", outline: "3px solid #bd4f52", borderRadius: "20px"}
-                getBuyableAmount(this.layer, this.id).gte(this.purchaseLimit()) ? look.backgroundColor = "#1a3b0f" : !this.canAfford() ? look.backgroundColor =  "#361e1e" : look.backgroundColor = "#290f10"
+                getBuyableAmount(this.layer, this.id).gte(this.purchaseLimit()) ? look.backgroundColor = "#1a3b0f" : !this.canAfford() ? look.backgroundColor =  "#361e1e" : look.backgroundColor = "#1b0a0b"
                 return look
             }
         },
@@ -664,7 +664,7 @@ addLayer("mse", {
             },
             style() {
                 let look = {position: "absolute", left: "1880px", top: "1880px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #8b3437", outline: "3px solid #bd4f52", borderRadius: "20px"}
-                getBuyableAmount(this.layer, this.id).gte(this.purchaseLimit()) ? look.backgroundColor = "#1a3b0f" : !this.canAfford() ? look.backgroundColor =  "#361e1e" : look.backgroundColor = "#290f10"
+                getBuyableAmount(this.layer, this.id).gte(this.purchaseLimit()) ? look.backgroundColor = "#1a3b0f" : !this.canAfford() ? look.backgroundColor =  "#361e1e" : look.backgroundColor = "#1b0a0b"
                 return look
             }
         },
@@ -708,7 +708,7 @@ addLayer("mse", {
             },
             style() {
                 let look = {position: "absolute", left: "1880px", top: "1740px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #8b3437", outline: "3px solid #bd4f52", borderRadius: "20px"}
-                getBuyableAmount(this.layer, this.id).gte(this.purchaseLimit()) ? look.backgroundColor = "#1a3b0f" : !this.canAfford() ? look.backgroundColor =  "#361e1e" : look.backgroundColor = "#290f10"
+                getBuyableAmount(this.layer, this.id).gte(this.purchaseLimit()) ? look.backgroundColor = "#1a3b0f" : !this.canAfford() ? look.backgroundColor =  "#361e1e" : look.backgroundColor = "#1b0a0b"
                 return look
             }
         },
@@ -1429,7 +1429,7 @@ addLayer("mse", {
             }
         },
         "ci2": {
-            costBase() { return new Decimal(15) },
+            costBase() { return new Decimal(25) },
             costGrowth() { return new Decimal(2) },
             purchaseLimit() { return new Decimal(5) },
             currency() { return player.mse.sourceEnergy},
@@ -1471,7 +1471,7 @@ addLayer("mse", {
             }
         },
         "ci3": {
-            costBase() { return new Decimal(10) },
+            costBase() { return new Decimal(15) },
             costGrowth() { return new Decimal(1.5) },
             purchaseLimit() { return new Decimal(10) },
             currency() { return player.mse.sourceEnergy},
@@ -1513,7 +1513,7 @@ addLayer("mse", {
             }
         },
         "ci4": {
-            costBase() { return new Decimal(75) },
+            costBase() { return new Decimal(50) },
             costGrowth() { return new Decimal(3) },
             purchaseLimit() { return new Decimal(10) },
             currency() { return player.mse.sourceEnergy},
@@ -1555,7 +1555,7 @@ addLayer("mse", {
             }
         },
         "ci5": {
-            costBase() { return new Decimal(25) },
+            costBase() { return new Decimal(100) },
             costGrowth() { return new Decimal(2) },
             purchaseLimit() { return new Decimal(5) },
             currency() { return player.mse.sourceEnergy},
@@ -1597,7 +1597,7 @@ addLayer("mse", {
             }
         },
         "ci6": {
-            costBase() { return new Decimal(50) },
+            costBase() { return new Decimal(200) },
             costGrowth() { return new Decimal(5) },
             purchaseLimit() { return new Decimal(10) },
             currency() { return player.mse.sourceEnergy},
@@ -1719,6 +1719,48 @@ addLayer("mse", {
             style() {
                 let look = {position: "absolute", left: "3700px", top: "2300px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #446346", outline: "3px solid #5ab28c", borderRadius: "20px"}
                 getBuyableAmount(this.layer, this.id).gte(this.purchaseLimit()) ? look.backgroundColor = "#1a3b0f" : !this.canAfford() ? look.backgroundColor =  "#361e1e" : look.backgroundColor = "#0d130e"
+                return look
+            }
+        },
+        "ci9": {
+            costBase() { return new Decimal(5000) },
+            costGrowth() { return new Decimal(2) },
+            purchaseLimit() { return new Decimal(3) },
+            currency() { return player.mse.sourceEnergy},
+            pay(amt) { player.mse.sourceEnergy = this.currency().sub(amt) },
+            effect(x) {return getBuyableAmount(this.layer, this.id).add(1)},
+            unlocked() { return true },
+            cost(x) { return this.costGrowth().pow(x || getBuyableAmount(this.layer, this.id)).mul(this.costBase()) },
+            canAfford() { return this.currency().gte(this.cost()) && Decimal.gt(player.mse.buyables["ci8"], 0)},
+            branches: ["ci8"],
+            display() {
+                return "<div class='innerContainer' style='width:106px;height:50px;border-bottom:1px solid white'>\
+                    Automate a flow buyable\
+                    <div style='width:1px;height:calc(100% - 3px);background:white;margin-top:3px'></div><h3 style='padding:2px;margin:2px'>" + formatShortWhole(getBuyableAmount(this.layer, this.id)) + "<hr style='width:20px'>" + formatShortWhole(this.purchaseLimit()) + "</h3></div><div class='innerContainer' style='width:106px;height:30px;border-bottom:1px solid white'><span>\
+                    Currently: +" + formatSimple(tmp[this.layer].buyables[this.id].effect.sub(1)) + "<br>" +
+                    "Next: +" + formatSimple(getBuyableAmount(this.layer, this.id).add(1)) + "\n\
+                    </span></div><div class='innerContainer' style='width:106px;height:30px'>\
+                    Cost: " + formatSimple(tmp[this.layer].buyables[this.id].cost) + "<br>Source Energy\
+                    </div>"
+            },
+            buy(mult) {
+                if (mult != true) {
+                    let buyonecost = new Decimal(this.costGrowth()).pow(getBuyableAmount(this.layer, this.id)).mul(this.costBase())
+                    this.pay(buyonecost)
+
+                    setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
+                } else {
+                    let max = Decimal.affordGeometricSeries(this.currency(), this.costBase(), this.costGrowth(), getBuyableAmount(this.layer, this.id))
+                    if (max.gt(this.purchaseLimit().sub(getBuyableAmount(this.layer, this.id)))) { max = this.purchaseLimit().sub(getBuyableAmount(this.layer, this.id)) }
+                    let cost = Decimal.sumGeometricSeries(max, this.costBase(), this.costGrowth(), getBuyableAmount(this.layer, this.id))
+                    this.pay(cost)
+
+                    setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(max))
+                }
+            },
+            style() {
+                let look = {position: "absolute", left: "3700px", top: "2440px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #888", outline: "3px solid #5ab28c", borderRadius: "20px"}
+                getBuyableAmount(this.layer, this.id).gte(this.purchaseLimit()) ? look.backgroundColor = "#1a3b0f" : !this.canAfford() ? look.backgroundColor =  "#361e1e" : look.backgroundColor = "#333"
                 return look
             }
         },
@@ -2804,7 +2846,7 @@ addLayer("mse", {
                 ["buyable", "ki1"], ["buyable", "ki2"], ["buyable", "ki3"], ["buyable", "ki4"], ["buyable", "ki5"], ["buyable", "ki6"], ["buyable", "ki7"],
                 ["buyable", "auto1"], ["buyable", "auto2"],
                 ["buyable", "se1"], ["buyable", "se2"], ["buyable", "se3"], ["buyable", "se4"],
-                ["buyable", "ci1"], ["buyable", "ci2"], ["buyable", "ci3"], ["buyable", "ci4"], ["buyable", "ci5"], ["buyable", "ci6"], ["buyable", "ci7"], ["buyable", "ci8"],
+                ["buyable", "ci1"], ["buyable", "ci2"], ["buyable", "ci3"], ["buyable", "ci4"], ["buyable", "ci5"], ["buyable", "ci6"], ["buyable", "ci7"], ["buyable", "ci8"], ["buyable", "ci9"],
                 ["buyable", "me1"], ["buyable", "me2"], ["buyable", "me3"], ["buyable", "me4"], ["buyable", "me5"],
                 ["buyable", "mea1"], ["buyable", "mea2"], ["buyable", "meb1"], ["buyable", "meb2"],
                 ["buyable", "mec1"], ["buyable", "mec2"], ["buyable", "med1"], ["buyable", "med2"],
