@@ -72,8 +72,9 @@ addLayer("mse", {
         if (player.sma.inStarmetalChallenge && player.dotf.miasmata) player.mse.ki = player.mse.ki.add(player.mse.kiPerSec.mul(delta))
         if (player.mse.ki.gt(player.mse.highestKi)) player.mse.highestKi = player.mse.ki
 
+        // ENERGY GAINS (MAKE SURE TO UPDATE IN RESET CHECK ALSO)
         player.mse.sourceEnergyGain = player.mse.highestKi.add(1).log(1000).pow(1.5).pow(buyableEffect("mse", "se3"))
-        if (getBuyableAmount("mse", "gen2").gt(0)) player.mse.miasmicEnergyGain = player.mse.miasmicEnergyGain.mul(1.5)
+        if (getBuyableAmount("mse", "gen2").gt(0)) player.mse.sourceEnergyGain = player.mse.sourceEnergyGain.mul(1.5)
         player.mse.sourceEnergyGain = player.mse.sourceEnergyGain.mul(buyableEffect("mse", "se1"))
         player.mse.sourceEnergyGain = player.mse.sourceEnergyGain.mul(buyableEffect("mse", "se2"))
         //player.mse.sourceEnergyGain = player.mse.sourceEnergyGain.mul(player.mme.meridianEffect)
@@ -81,9 +82,9 @@ addLayer("mse", {
         if (hasMilestone("mci", 19)) player.mse.sourceEnergyGain = player.mse.sourceEnergyGain.mul(player.mci.flowEffects[8])
 
         player.mse.miasmicEnergyGain = player.mse.miasma.div(5).pow(buyableEffect("mse", "mie3"))
+        if (getBuyableAmount("mse", "gen102").gt(0)) player.mse.miasmicEnergyGain = player.mse.miasmicEnergyGain.mul(1.5)
         player.mse.miasmicEnergyGain = player.mse.miasmicEnergyGain.mul(buyableEffect("mse", "mie1"))
         player.mse.miasmicEnergyGain = player.mse.miasmicEnergyGain.mul(buyableEffect("mse", "mie2"))
-        if (getBuyableAmount("mse", "gen102").gt(0)) player.mse.miasmicEnergyGain = player.mse.miasmicEnergyGain.mul(1.5)
         player.mse.miasmicEnergyGain = player.mse.miasmicEnergyGain.mul(Decimal.pow(1.5, player.mme.meridian[0].level))
         if (hasMilestone("mci", 19)) player.mse.miasmicEnergyGain = player.mse.miasmicEnergyGain.mul(player.mci.flowEffects[8])
 
@@ -109,13 +110,15 @@ addLayer("mse", {
 
             if (player.mse.miasma.gte(5)) {
                 // Re-Calc Source Energy Gain
-                player.mse.sourceEnergyGain = player.mse.highestKi.add(1).log(1000).pow(buyableEffect("mse", "se3"))
+                player.mse.sourceEnergyGain = player.mse.highestKi.add(1).log(1000).pow(1.5).pow(buyableEffect("mse", "se3"))
+                if (getBuyableAmount("mse", "gen2").gt(0)) player.mse.sourceEnergyGain = player.mse.sourceEnergyGain.mul(1.5)
                 player.mse.sourceEnergyGain = player.mse.sourceEnergyGain.mul(buyableEffect("mse", "se1"))
                 player.mse.sourceEnergyGain = player.mse.sourceEnergyGain.mul(buyableEffect("mse", "se2"))
                 player.mse.sourceEnergyGain = player.mse.sourceEnergyGain.mul(Decimal.pow(1.5, player.mme.meridian[0].level))
                 if (hasMilestone("mci", 19)) player.mse.sourceEnergyGain = player.mse.sourceEnergyGain.mul(player.mci.flowEffects[8])
 
                 player.mse.miasmicEnergyGain = player.mse.miasma.div(5).pow(buyableEffect("mse", "mie3"))
+                if (getBuyableAmount("mse", "gen102").gt(0)) player.mse.miasmicEnergyGain = player.mse.miasmicEnergyGain.mul(1.5)
                 player.mse.miasmicEnergyGain = player.mse.miasmicEnergyGain.mul(buyableEffect("mse", "mie1"))
                 player.mse.miasmicEnergyGain = player.mse.miasmicEnergyGain.mul(buyableEffect("mse", "mie2"))
                 player.mse.miasmicEnergyGain = player.mse.miasmicEnergyGain.mul(Decimal.pow(1.5, player.mme.meridian[0].level))
