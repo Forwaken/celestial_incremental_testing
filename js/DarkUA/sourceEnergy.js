@@ -255,7 +255,7 @@ addLayer("mse", {
                     setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
             },
             style() {
-                let look = {position: "absolute", left: "1160px", top: "660px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #8b3437", outline: "3px solid #bd4f52", borderRadius: "20px"}
+                let look = {position: "absolute", left: "1160px", top: "1160px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #8b3437", outline: "3px solid #bd4f52", borderRadius: "20px"}
                 getBuyableAmount(this.layer, this.id).gte(1) ? look.backgroundColor = "#1a3b0f" : !this.canAfford() ? look.backgroundColor =  "#361e1e" : look.backgroundColor = "#290f10"
                 return look
             }
@@ -281,7 +281,7 @@ addLayer("mse", {
                     setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
             },
             style() {
-                let look = {position: "absolute", left: "880px", top: "660px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #8b3437", outline: "3px solid #bd4f52", borderRadius: "20px"}
+                let look = {position: "absolute", left: "880px", top: "1160px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #8b3437", outline: "3px solid #bd4f52", borderRadius: "20px"}
                 getBuyableAmount(this.layer, this.id).gte(1) ? look.backgroundColor = "#1a3b0f" : !this.canAfford() ? look.backgroundColor =  "#361e1e" : look.backgroundColor = "#290f10"
                 return look
             }
@@ -323,7 +323,7 @@ addLayer("mse", {
                 }
             },
             style() {
-                let look = {position: "absolute", left: "1160px", top: "520px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #602424", outline: "3px solid #bd4f52", borderRadius: "20px"}
+                let look = {position: "absolute", left: "1160px", top: "1020px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #602424", outline: "3px solid #bd4f52", borderRadius: "20px"}
                 getBuyableAmount(this.layer, this.id).gte(this.purchaseLimit()) ? look.backgroundColor = "#1a3b0f" : !this.canAfford() ? look.backgroundColor =  "#361e1e" : look.backgroundColor = "#130707"
                 return look
             }
@@ -365,7 +365,7 @@ addLayer("mse", {
                 }
             },
             style() {
-                let look = {position: "absolute", left: "1160px", top: "380px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #602424", outline: "3px solid #bd4f52", borderRadius: "20px"}
+                let look = {position: "absolute", left: "1160px", top: "880px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #602424", outline: "3px solid #bd4f52", borderRadius: "20px"}
                 getBuyableAmount(this.layer, this.id).gte(this.purchaseLimit()) ? look.backgroundColor = "#1a3b0f" : !this.canAfford() ? look.backgroundColor =  "#361e1e" : look.backgroundColor = "#130707"
                 return look
             }
@@ -407,7 +407,7 @@ addLayer("mse", {
                 }
             },
             style() {
-                let look = {position: "absolute", left: "1300px", top: "380px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #602424", outline: "3px solid #bd4f52", borderRadius: "20px"}
+                let look = {position: "absolute", left: "1300px", top: "880px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #602424", outline: "3px solid #bd4f52", borderRadius: "20px"}
                 getBuyableAmount(this.layer, this.id).gte(this.purchaseLimit()) ? look.backgroundColor = "#1a3b0f" : !this.canAfford() ? look.backgroundColor =  "#361e1e" : look.backgroundColor = "#130707"
                 return look
             }
@@ -449,7 +449,7 @@ addLayer("mse", {
                 }
             },
             style() {
-                let look = {position: "absolute", left: "1160px", top: "240px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #602424", outline: "3px solid #bd4f52", borderRadius: "20px"}
+                let look = {position: "absolute", left: "1160px", top: "740px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #602424", outline: "3px solid #bd4f52", borderRadius: "20px"}
                 getBuyableAmount(this.layer, this.id).gte(this.purchaseLimit()) ? look.backgroundColor = "#1a3b0f" : !this.canAfford() ? look.backgroundColor =  "#361e1e" : look.backgroundColor = "#130707"
                 return look
             }
@@ -491,7 +491,7 @@ addLayer("mse", {
                 }
             },
             style() {
-                let look = {position: "absolute", left: "1300px", top: "240px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #602424", outline: "3px solid #bd4f52", borderRadius: "20px"}
+                let look = {position: "absolute", left: "1300px", top: "740px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #602424", outline: "3px solid #bd4f52", borderRadius: "20px"}
                 getBuyableAmount(this.layer, this.id).gte(this.purchaseLimit()) ? look.backgroundColor = "#1a3b0f" : !this.canAfford() ? look.backgroundColor =  "#361e1e" : look.backgroundColor = "#130707"
                 return look
             }
@@ -533,7 +533,7 @@ addLayer("mse", {
                 }
             },
             style() {
-                let look = {position: "absolute", left: "1160px", top: "100px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #602424", outline: "3px solid #bd4f52", borderRadius: "20px"}
+                let look = {position: "absolute", left: "1160px", top: "600px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #602424", outline: "3px solid #bd4f52", borderRadius: "20px"}
                 getBuyableAmount(this.layer, this.id).gte(this.purchaseLimit()) ? look.backgroundColor = "#1a3b0f" : !this.canAfford() ? look.backgroundColor =  "#361e1e" : look.backgroundColor = "#130707"
                 return look
             }
@@ -575,7 +575,7 @@ addLayer("mse", {
                 }
             },
             style() {
-                let look = {position: "absolute", left: "1300px", top: "100px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #602424", outline: "3px solid #bd4f52", borderRadius: "20px"}
+                let look = {position: "absolute", left: "1300px", top: "600px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #602424", outline: "3px solid #bd4f52", borderRadius: "20px"}
                 getBuyableAmount(this.layer, this.id).gte(this.purchaseLimit()) ? look.backgroundColor = "#1a3b0f" : !this.canAfford() ? look.backgroundColor =  "#361e1e" : look.backgroundColor = "#130707"
                 return look
             }
@@ -619,7 +619,7 @@ addLayer("mse", {
                 }
             },
             style() {
-                let look = {position: "absolute", left: "880px", top: "520px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #8b3437", outline: "3px solid #bd4f52", borderRadius: "20px"}
+                let look = {position: "absolute", left: "880px", top: "1020px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #8b3437", outline: "3px solid #bd4f52", borderRadius: "20px"}
                 getBuyableAmount(this.layer, this.id).gte(this.purchaseLimit()) ? look.backgroundColor = "#1a3b0f" : !this.canAfford() ? look.backgroundColor =  "#361e1e" : look.backgroundColor = "#1b0a0b"
                 return look
             }
@@ -666,7 +666,7 @@ addLayer("mse", {
                 }
             },
             style() {
-                let look = {position: "absolute", left: "880px", top: "380px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #8b3437", outline: "3px solid #bd4f52", borderRadius: "20px"}
+                let look = {position: "absolute", left: "880px", top: "880px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #8b3437", outline: "3px solid #bd4f52", borderRadius: "20px"}
                 getBuyableAmount(this.layer, this.id).gte(this.purchaseLimit()) ? look.backgroundColor = "#1a3b0f" : !this.canAfford() ? look.backgroundColor =  "#361e1e" : look.backgroundColor = "#1b0a0b"
                 return look
             }
@@ -710,7 +710,7 @@ addLayer("mse", {
                 }
             },
             style() {
-                let look = {position: "absolute", left: "880px", top: "240px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #8b3437", outline: "3px solid #bd4f52", borderRadius: "20px"}
+                let look = {position: "absolute", left: "880px", top: "740px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #8b3437", outline: "3px solid #bd4f52", borderRadius: "20px"}
                 getBuyableAmount(this.layer, this.id).gte(this.purchaseLimit()) ? look.backgroundColor = "#1a3b0f" : !this.canAfford() ? look.backgroundColor =  "#361e1e" : look.backgroundColor = "#1b0a0b"
                 return look
             }
@@ -738,7 +738,7 @@ addLayer("mse", {
                     setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
             },
             style() {
-                let look = {position: "absolute", left: "1720px", top: "660px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #436968", outline: "3px solid #5ab28c", borderRadius: "20px"}
+                let look = {position: "absolute", left: "1720px", top: "1160px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #436968", outline: "3px solid #5ab28c", borderRadius: "20px"}
                 getBuyableAmount(this.layer, this.id).gte(1) ? look.backgroundColor = "#1a3b0f" : !this.canAfford() ? look.backgroundColor =  "#361e1e" : look.backgroundColor = "#1b2a29"
                 return look
             }
@@ -764,7 +764,7 @@ addLayer("mse", {
                     setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
             },
             style() {
-                let look = {position: "absolute", left: "2000px", top: "660px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #436968", outline: "3px solid #5ab28c", borderRadius: "20px"}
+                let look = {position: "absolute", left: "2000px", top: "1160px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #436968", outline: "3px solid #5ab28c", borderRadius: "20px"}
                 getBuyableAmount(this.layer, this.id).gte(1) ? look.backgroundColor = "#1a3b0f" : !this.canAfford() ? look.backgroundColor =  "#361e1e" : look.backgroundColor = "#1b2a29"
                 return look
             }
@@ -790,7 +790,7 @@ addLayer("mse", {
                     setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
             },
             style() {
-                let look = {position: "absolute", left: "2140px", top: "800px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #436968", outline: "3px solid #5ab28c", borderRadius: "20px"}
+                let look = {position: "absolute", left: "2140px", top: "1300px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #436968", outline: "3px solid #5ab28c", borderRadius: "20px"}
                 getBuyableAmount(this.layer, this.id).gte(1) ? look.backgroundColor = "#1a3b0f" : !this.canAfford() ? look.backgroundColor =  "#361e1e" : look.backgroundColor = "#1b2a29"
                 return look
             }
@@ -816,7 +816,7 @@ addLayer("mse", {
                     setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
             },
             style() {
-                let look = {position: "absolute", left: "2140px", top: "1080px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #436968", outline: "3px solid #5ab28c", borderRadius: "20px"}
+                let look = {position: "absolute", left: "2140px", top: "1580px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #436968", outline: "3px solid #5ab28c", borderRadius: "20px"}
                 getBuyableAmount(this.layer, this.id).gte(1) ? look.backgroundColor = "#1a3b0f" : !this.canAfford() ? look.backgroundColor =  "#361e1e" : look.backgroundColor = "#1b2a29"
                 return look
             }
@@ -842,7 +842,7 @@ addLayer("mse", {
                     setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
             },
             style() {
-                let look = {position: "absolute", left: "2000px", top: "1220px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #436968", outline: "3px solid #5ab28c", borderRadius: "20px"}
+                let look = {position: "absolute", left: "2000px", top: "1720px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #436968", outline: "3px solid #5ab28c", borderRadius: "20px"}
                 getBuyableAmount(this.layer, this.id).gte(1) ? look.backgroundColor = "#1a3b0f" : !this.canAfford() ? look.backgroundColor =  "#361e1e" : look.backgroundColor = "#1b2a29"
                 return look
             }
@@ -868,7 +868,7 @@ addLayer("mse", {
                     setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
             },
             style() {
-                let look = {position: "absolute", left: "1720px", top: "1220px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #436968", outline: "3px solid #5ab28c", borderRadius: "20px"}
+                let look = {position: "absolute", left: "1720px", top: "1720px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #436968", outline: "3px solid #5ab28c", borderRadius: "20px"}
                 getBuyableAmount(this.layer, this.id).gte(1) ? look.backgroundColor = "#1a3b0f" : !this.canAfford() ? look.backgroundColor =  "#361e1e" : look.backgroundColor = "#1b2a29"
                 return look
             }
@@ -894,7 +894,7 @@ addLayer("mse", {
                     setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
             },
             style() {
-                let look = {position: "absolute", left: "1580px", top: "940px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #436968", outline: "3px solid #5ab28c", borderRadius: "20px"}
+                let look = {position: "absolute", left: "1580px", top: "1440px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #436968", outline: "3px solid #5ab28c", borderRadius: "20px"}
                 getBuyableAmount(this.layer, this.id).gte(1) ? look.backgroundColor = "#1a3b0f" : !this.canAfford() ? look.backgroundColor =  "#361e1e" : look.backgroundColor = "#1b2a29"
                 return look
             }
@@ -936,7 +936,7 @@ addLayer("mse", {
                 }
             },
             style() {
-                let look = {position: "absolute", left: "1720px", top: "520px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #436968", outline: "3px solid #5ab28c", borderRadius: "20px"}
+                let look = {position: "absolute", left: "1720px", top: "1020px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #436968", outline: "3px solid #5ab28c", borderRadius: "20px"}
                 getBuyableAmount(this.layer, this.id).gte(this.purchaseLimit()) ? look.backgroundColor = "#1a3b0f" : !this.canAfford() ? look.backgroundColor =  "#361e1e" : look.backgroundColor = "#1b2a29"
                 return look
             }
@@ -978,7 +978,7 @@ addLayer("mse", {
                 }
             },
             style() {
-                let look = {position: "absolute", left: "1720px", top: "380px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #436968", outline: "3px solid #5ab28c", borderRadius: "20px"}
+                let look = {position: "absolute", left: "1720px", top: "880px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #436968", outline: "3px solid #5ab28c", borderRadius: "20px"}
                 getBuyableAmount(this.layer, this.id).gte(this.purchaseLimit()) ? look.backgroundColor = "#1a3b0f" : !this.canAfford() ? look.backgroundColor =  "#361e1e" : look.backgroundColor = "#1b2a29"
                 return look
             }
@@ -1020,7 +1020,7 @@ addLayer("mse", {
                 }
             },
             style() {
-                let look = {position: "absolute", left: "1580px", top: "380px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #436968", outline: "3px solid #5ab28c", borderRadius: "20px"}
+                let look = {position: "absolute", left: "1580px", top: "880px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #436968", outline: "3px solid #5ab28c", borderRadius: "20px"}
                 getBuyableAmount(this.layer, this.id).gte(this.purchaseLimit()) ? look.backgroundColor = "#1a3b0f" : !this.canAfford() ? look.backgroundColor =  "#361e1e" : look.backgroundColor = "#1b2a29"
                 return look
             }
@@ -1062,7 +1062,7 @@ addLayer("mse", {
                 }
             },
             style() {
-                let look = {position: "absolute", left: "1720px", top: "240px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #436968", outline: "3px solid #5ab28c", borderRadius: "20px"}
+                let look = {position: "absolute", left: "1720px", top: "740px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #436968", outline: "3px solid #5ab28c", borderRadius: "20px"}
                 getBuyableAmount(this.layer, this.id).gte(this.purchaseLimit()) ? look.backgroundColor = "#1a3b0f" : !this.canAfford() ? look.backgroundColor =  "#361e1e" : look.backgroundColor = "#1b2a29"
                 return look
             }
@@ -1104,7 +1104,7 @@ addLayer("mse", {
                 }
             },
             style() {
-                let look = {position: "absolute", left: "1580px", top: "240px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #436968", outline: "3px solid #5ab28c", borderRadius: "20px"}
+                let look = {position: "absolute", left: "1580px", top: "740px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #436968", outline: "3px solid #5ab28c", borderRadius: "20px"}
                 getBuyableAmount(this.layer, this.id).gte(this.purchaseLimit()) ? look.backgroundColor = "#1a3b0f" : !this.canAfford() ? look.backgroundColor =  "#361e1e" : look.backgroundColor = "#1b2a29"
                 return look
             }
@@ -1146,7 +1146,7 @@ addLayer("mse", {
                 }
             },
             style() {
-                let look = {position: "absolute", left: "1720px", top: "100px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #436968", outline: "3px solid #5ab28c", borderRadius: "20px"}
+                let look = {position: "absolute", left: "1720px", top: "600px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #436968", outline: "3px solid #5ab28c", borderRadius: "20px"}
                 getBuyableAmount(this.layer, this.id).gte(this.purchaseLimit()) ? look.backgroundColor = "#1a3b0f" : !this.canAfford() ? look.backgroundColor =  "#361e1e" : look.backgroundColor = "#1b2a29"
                 return look
             }
@@ -1188,7 +1188,7 @@ addLayer("mse", {
                 }
             },
             style() {
-                let look = {position: "absolute", left: "1580px", top: "100px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #436968", outline: "3px solid #5ab28c", borderRadius: "20px"}
+                let look = {position: "absolute", left: "1580px", top: "600px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #436968", outline: "3px solid #5ab28c", borderRadius: "20px"}
                 getBuyableAmount(this.layer, this.id).gte(this.purchaseLimit()) ? look.backgroundColor = "#1a3b0f" : !this.canAfford() ? look.backgroundColor =  "#361e1e" : look.backgroundColor = "#1b2a29"
                 return look
             }
@@ -1230,7 +1230,7 @@ addLayer("mse", {
                 }
             },
             style() {
-                let look = {position: "absolute", left: "2000px", top: "520px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #2d5946", outline: "3px solid #5ab28c", borderRadius: "20px"}
+                let look = {position: "absolute", left: "2000px", top: "1020px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #2d5946", outline: "3px solid #5ab28c", borderRadius: "20px"}
                 getBuyableAmount(this.layer, this.id).gte(this.purchaseLimit()) ? look.backgroundColor = "#1a3b0f" : !this.canAfford() ? look.backgroundColor =  "#361e1e" : look.backgroundColor = "#12231c"
                 return look
             }
@@ -1274,7 +1274,7 @@ addLayer("mse", {
                 }
             },
             style() {
-                let look = {position: "absolute", left: "2000px", top: "380px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #2d5946", outline: "3px solid #5ab28c", borderRadius: "20px"}
+                let look = {position: "absolute", left: "2000px", top: "880px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #2d5946", outline: "3px solid #5ab28c", borderRadius: "20px"}
                 getBuyableAmount(this.layer, this.id).gte(this.purchaseLimit()) ? look.backgroundColor = "#1a3b0f" : !this.canAfford() ? look.backgroundColor =  "#361e1e" : look.backgroundColor = "#12231c"
                 return look
             }
@@ -1316,7 +1316,7 @@ addLayer("mse", {
                 }
             },
             style() {
-                let look = {position: "absolute", left: "2000px", top: "240px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #2d5946", outline: "3px solid #5ab28c", borderRadius: "20px"}
+                let look = {position: "absolute", left: "2000px", top: "740px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #2d5946", outline: "3px solid #5ab28c", borderRadius: "20px"}
                 getBuyableAmount(this.layer, this.id).gte(this.purchaseLimit()) ? look.backgroundColor = "#1a3b0f" : !this.canAfford() ? look.backgroundColor =  "#361e1e" : look.backgroundColor = "#12231c"
                 return look
             }
@@ -1358,7 +1358,7 @@ addLayer("mse", {
                 }
             },
             style() {
-                let look = {position: "absolute", left: "1860px", top: "380px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #888", outline: "3px solid #5ab28c", borderRadius: "20px"}
+                let look = {position: "absolute", left: "1860px", top: "880px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #888", outline: "3px solid #5ab28c", borderRadius: "20px"}
                 getBuyableAmount(this.layer, this.id).gte(this.purchaseLimit()) ? look.backgroundColor = "#1a3b0f" : !this.canAfford() ? look.backgroundColor =  "#361e1e" : look.backgroundColor = "#333"
                 return look
             }
@@ -1384,7 +1384,7 @@ addLayer("mse", {
                     setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
             },
             style() {
-                let look = {position: "absolute", left: "1860px", top: "240px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #888", outline: "3px solid #5ab28c", borderRadius: "20px"}
+                let look = {position: "absolute", left: "1860px", top: "740px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #888", outline: "3px solid #5ab28c", borderRadius: "20px"}
                 getBuyableAmount(this.layer, this.id).gte(1) ? look.backgroundColor = "#1a3b0f" : !this.canAfford() ? look.backgroundColor =  "#361e1e" : look.backgroundColor = "#333"
                 return look
             }
@@ -1426,7 +1426,7 @@ addLayer("mse", {
                 }
             },
             style() {
-                let look = {position: "absolute", left: "2280px", top: "800px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #446346", outline: "3px solid #5ab28c", borderRadius: "20px"}
+                let look = {position: "absolute", left: "2280px", top: "1300px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #446346", outline: "3px solid #5ab28c", borderRadius: "20px"}
                 getBuyableAmount(this.layer, this.id).gte(this.purchaseLimit()) ? look.backgroundColor = "#1a3b0f" : !this.canAfford() ? look.backgroundColor =  "#361e1e" : look.backgroundColor = "#0d130e"
                 return look
             }
@@ -1468,7 +1468,7 @@ addLayer("mse", {
                 }
             },
             style() {
-                let look = {position: "absolute", left: "2420px", top: "660px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #446346", outline: "3px solid #5ab28c", borderRadius: "20px"}
+                let look = {position: "absolute", left: "2420px", top: "1160px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #446346", outline: "3px solid #5ab28c", borderRadius: "20px"}
                 getBuyableAmount(this.layer, this.id).gte(this.purchaseLimit()) ? look.backgroundColor = "#1a3b0f" : !this.canAfford() ? look.backgroundColor =  "#361e1e" : look.backgroundColor = "#0d130e"
                 return look
             }
@@ -1510,7 +1510,7 @@ addLayer("mse", {
                 }
             },
             style() {
-                let look = {position: "absolute", left: "2420px", top: "800px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #446346", outline: "3px solid #5ab28c", borderRadius: "20px"}
+                let look = {position: "absolute", left: "2420px", top: "1300px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #446346", outline: "3px solid #5ab28c", borderRadius: "20px"}
                 getBuyableAmount(this.layer, this.id).gte(this.purchaseLimit()) ? look.backgroundColor = "#1a3b0f" : !this.canAfford() ? look.backgroundColor =  "#361e1e" : look.backgroundColor = "#0d130e"
                 return look
             }
@@ -1552,7 +1552,7 @@ addLayer("mse", {
                 }
             },
             style() {
-                let look = {position: "absolute", left: "2420px", top: "520px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #888", outline: "3px solid #5ab28c", borderRadius: "20px"}
+                let look = {position: "absolute", left: "2420px", top: "1020px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #888", outline: "3px solid #5ab28c", borderRadius: "20px"}
                 getBuyableAmount(this.layer, this.id).gte(this.purchaseLimit()) ? look.backgroundColor = "#1a3b0f" : !this.canAfford() ? look.backgroundColor =  "#361e1e" : look.backgroundColor = "#333"
                 return look
             }
@@ -1594,7 +1594,7 @@ addLayer("mse", {
                 }
             },
             style() {
-                let look = {position: "absolute", left: "2560px", top: "660px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #446346", outline: "3px solid #5ab28c", borderRadius: "20px"}
+                let look = {position: "absolute", left: "2560px", top: "1160px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #446346", outline: "3px solid #5ab28c", borderRadius: "20px"}
                 getBuyableAmount(this.layer, this.id).gte(this.purchaseLimit()) ? look.backgroundColor = "#1a3b0f" : !this.canAfford() ? look.backgroundColor =  "#361e1e" : look.backgroundColor = "#0d130e"
                 return look
             }
@@ -1636,7 +1636,7 @@ addLayer("mse", {
                 }
             },
             style() {
-                let look = {position: "absolute", left: "2560px", top: "800px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #446346", outline: "3px solid #5ab28c", borderRadius: "20px"}
+                let look = {position: "absolute", left: "2560px", top: "1300px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #446346", outline: "3px solid #5ab28c", borderRadius: "20px"}
                 getBuyableAmount(this.layer, this.id).gte(this.purchaseLimit()) ? look.backgroundColor = "#1a3b0f" : !this.canAfford() ? look.backgroundColor =  "#361e1e" : look.backgroundColor = "#0d130e"
                 return look
             }
@@ -1678,7 +1678,7 @@ addLayer("mse", {
                 }
             },
             style() {
-                let look = {position: "absolute", left: "2700px", top: "660px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #446346", outline: "3px solid #5ab28c", borderRadius: "20px"}
+                let look = {position: "absolute", left: "2700px", top: "1160px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #446346", outline: "3px solid #5ab28c", borderRadius: "20px"}
                 getBuyableAmount(this.layer, this.id).gte(this.purchaseLimit()) ? look.backgroundColor = "#1a3b0f" : !this.canAfford() ? look.backgroundColor =  "#361e1e" : look.backgroundColor = "#0d130e"
                 return look
             }
@@ -1720,7 +1720,7 @@ addLayer("mse", {
                 }
             },
             style() {
-                let look = {position: "absolute", left: "2700px", top: "800px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #446346", outline: "3px solid #5ab28c", borderRadius: "20px"}
+                let look = {position: "absolute", left: "2700px", top: "1300px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #446346", outline: "3px solid #5ab28c", borderRadius: "20px"}
                 getBuyableAmount(this.layer, this.id).gte(this.purchaseLimit()) ? look.backgroundColor = "#1a3b0f" : !this.canAfford() ? look.backgroundColor =  "#361e1e" : look.backgroundColor = "#0d130e"
                 return look
             }
@@ -1762,7 +1762,7 @@ addLayer("mse", {
                 }
             },
             style() {
-                let look = {position: "absolute", left: "2700px", top: "940px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #888", outline: "3px solid #5ab28c", borderRadius: "20px"}
+                let look = {position: "absolute", left: "2700px", top: "1440px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #888", outline: "3px solid #5ab28c", borderRadius: "20px"}
                 getBuyableAmount(this.layer, this.id).gte(this.purchaseLimit()) ? look.backgroundColor = "#1a3b0f" : !this.canAfford() ? look.backgroundColor =  "#361e1e" : look.backgroundColor = "#333"
                 return look
             }
@@ -1804,7 +1804,7 @@ addLayer("mse", {
                 }
             },
             style() {
-                let look = {position: "absolute", left: "2280px", top: "1080px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #4c2c5e", outline: "3px solid #5ab28c", borderRadius: "20px"}
+                let look = {position: "absolute", left: "2280px", top: "1580px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #4c2c5e", outline: "3px solid #5ab28c", borderRadius: "20px"}
                 getBuyableAmount(this.layer, this.id).gte(this.purchaseLimit()) ? look.backgroundColor = "#1a3b0f" : !this.canAfford() ? look.backgroundColor =  "#361e1e" : look.backgroundColor = "#171e24"
                 return look
             }
@@ -1846,7 +1846,7 @@ addLayer("mse", {
                 }
             },
             style() {
-                let look = {position: "absolute", left: "2420px", top: "940px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #4c2c5e", outline: "3px solid #5ab28c", borderRadius: "20px"}
+                let look = {position: "absolute", left: "2420px", top: "1440px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #4c2c5e", outline: "3px solid #5ab28c", borderRadius: "20px"}
                 getBuyableAmount(this.layer, this.id).gte(this.purchaseLimit()) ? look.backgroundColor = "#1a3b0f" : !this.canAfford() ? look.backgroundColor =  "#361e1e" : look.backgroundColor = "#171e24"
                 return look
             }
@@ -1888,7 +1888,7 @@ addLayer("mse", {
                 }
             },
             style() {
-                let look = {position: "absolute", left: "2420px", top: "1080px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #4c2c5e", outline: "3px solid #5ab28c", borderRadius: "20px"}
+                let look = {position: "absolute", left: "2420px", top: "1580px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #4c2c5e", outline: "3px solid #5ab28c", borderRadius: "20px"}
                 getBuyableAmount(this.layer, this.id).gte(this.purchaseLimit()) ? look.backgroundColor = "#1a3b0f" : !this.canAfford() ? look.backgroundColor =  "#361e1e" : look.backgroundColor = "#171e24"
                 return look
             }
@@ -1930,7 +1930,7 @@ addLayer("mse", {
                 }
             },
             style() {
-                let look = {position: "absolute", left: "2560px", top: "1080px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #4c2c5e", outline: "3px solid #5ab28c", borderRadius: "20px"}
+                let look = {position: "absolute", left: "2560px", top: "1580px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #4c2c5e", outline: "3px solid #5ab28c", borderRadius: "20px"}
                 getBuyableAmount(this.layer, this.id).gte(this.purchaseLimit()) ? look.backgroundColor = "#1a3b0f" : !this.canAfford() ? look.backgroundColor =  "#361e1e" : look.backgroundColor = "#171e24"
                 return look
             }
@@ -1972,7 +1972,7 @@ addLayer("mse", {
                 }
             },
             style() {
-                let look = {position: "absolute", left: "2700px", top: "1080px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #4c2c5e", outline: "3px solid #5ab28c", borderRadius: "20px"}
+                let look = {position: "absolute", left: "2700px", top: "1580px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #4c2c5e", outline: "3px solid #5ab28c", borderRadius: "20px"}
                 getBuyableAmount(this.layer, this.id).gte(this.purchaseLimit()) ? look.backgroundColor = "#1a3b0f" : !this.canAfford() ? look.backgroundColor =  "#361e1e" : look.backgroundColor = "#171e24"
                 return look
             }
@@ -2014,7 +2014,7 @@ addLayer("mse", {
                 }
             },
             style() {
-                let look = {position: "absolute", left: "2420px", top: "1220px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #4c2c5e", outline: "3px solid #5ab28c", borderRadius: "20px"}
+                let look = {position: "absolute", left: "2420px", top: "1720px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #4c2c5e", outline: "3px solid #5ab28c", borderRadius: "20px"}
                 getBuyableAmount(this.layer, this.id).gte(this.purchaseLimit()) ? look.backgroundColor = "#1a3b0f" : !this.canAfford() ? look.backgroundColor =  "#361e1e" : look.backgroundColor = "#171e24"
                 return look
             }
@@ -2056,7 +2056,7 @@ addLayer("mse", {
                 }
             },
             style() {
-                let look = {position: "absolute", left: "2280px", top: "1220px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #888", outline: "3px solid #5ab28c", borderRadius: "20px"}
+                let look = {position: "absolute", left: "2280px", top: "1720px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #888", outline: "3px solid #5ab28c", borderRadius: "20px"}
                 getBuyableAmount(this.layer, this.id).gte(this.purchaseLimit()) ? look.backgroundColor = "#1a3b0f" : !this.canAfford() ? look.backgroundColor =  "#361e1e" : look.backgroundColor = "#333"
                 return look
             }
@@ -2098,7 +2098,7 @@ addLayer("mse", {
                 }
             },
             style() {
-                let look = {position: "absolute", left: "2420px", top: "1360px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #4c2c5e", outline: "3px solid #5ab28c", borderRadius: "20px"}
+                let look = {position: "absolute", left: "2420px", top: "1860px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #4c2c5e", outline: "3px solid #5ab28c", borderRadius: "20px"}
                 getBuyableAmount(this.layer, this.id).gte(this.purchaseLimit()) ? look.backgroundColor = "#1a3b0f" : !this.canAfford() ? look.backgroundColor =  "#361e1e" : look.backgroundColor = "#171e24"
                 return look
             }
@@ -2140,7 +2140,7 @@ addLayer("mse", {
                 }
             },
             style() {
-                let look = {position: "absolute", left: "2280px", top: "1360px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #888", outline: "3px solid #5ab28c", borderRadius: "20px"}
+                let look = {position: "absolute", left: "2280px", top: "1860px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #888", outline: "3px solid #5ab28c", borderRadius: "20px"}
                 getBuyableAmount(this.layer, this.id).gte(this.purchaseLimit()) ? look.backgroundColor = "#1a3b0f" : !this.canAfford() ? look.backgroundColor =  "#361e1e" : look.backgroundColor = "#333"
                 return look
             }
@@ -2182,7 +2182,7 @@ addLayer("mse", {
                 }
             },
             style() {
-                let look = {position: "absolute", left: "2420px", top: "1500px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #4c2c5e", outline: "3px solid #5ab28c", borderRadius: "20px"}
+                let look = {position: "absolute", left: "2420px", top: "2000px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #4c2c5e", outline: "3px solid #5ab28c", borderRadius: "20px"}
                 getBuyableAmount(this.layer, this.id).gte(this.purchaseLimit()) ? look.backgroundColor = "#1a3b0f" : !this.canAfford() ? look.backgroundColor =  "#361e1e" : look.backgroundColor = "#171e24"
                 return look
             }
@@ -2224,7 +2224,7 @@ addLayer("mse", {
                 }
             },
             style() {
-                let look = {position: "absolute", left: "2280px", top: "1500px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #888", outline: "3px solid #5ab28c", borderRadius: "20px"}
+                let look = {position: "absolute", left: "2280px", top: "2000px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #888", outline: "3px solid #5ab28c", borderRadius: "20px"}
                 getBuyableAmount(this.layer, this.id).gte(this.purchaseLimit()) ? look.backgroundColor = "#1a3b0f" : !this.canAfford() ? look.backgroundColor =  "#361e1e" : look.backgroundColor = "#333"
                 return look
             }
@@ -2266,7 +2266,7 @@ addLayer("mse", {
                 }
             },
             style() {
-                let look = {position: "absolute", left: "2420px", top: "1640px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #4c2c5e", outline: "3px solid #5ab28c", borderRadius: "20px"}
+                let look = {position: "absolute", left: "2420px", top: "2140px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #4c2c5e", outline: "3px solid #5ab28c", borderRadius: "20px"}
                 getBuyableAmount(this.layer, this.id).gte(this.purchaseLimit()) ? look.backgroundColor = "#1a3b0f" : !this.canAfford() ? look.backgroundColor =  "#361e1e" : look.backgroundColor = "#171e24"
                 return look
             }
@@ -2308,7 +2308,7 @@ addLayer("mse", {
                 }
             },
             style() {
-                let look = {position: "absolute", left: "2280px", top: "1640px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #888", outline: "3px solid #5ab28c", borderRadius: "20px"}
+                let look = {position: "absolute", left: "2280px", top: "2140px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #888", outline: "3px solid #5ab28c", borderRadius: "20px"}
                 getBuyableAmount(this.layer, this.id).gte(this.purchaseLimit()) ? look.backgroundColor = "#1a3b0f" : !this.canAfford() ? look.backgroundColor =  "#361e1e" : look.backgroundColor = "#333"
                 return look
             }
@@ -2350,7 +2350,7 @@ addLayer("mse", {
                 }
             },
             style() {
-                let look = {position: "absolute", left: "2560px", top: "1220px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #4c2c5e", outline: "3px solid #5ab28c", borderRadius: "20px"}
+                let look = {position: "absolute", left: "2560px", top: "1720px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #4c2c5e", outline: "3px solid #5ab28c", borderRadius: "20px"}
                 getBuyableAmount(this.layer, this.id).gte(this.purchaseLimit()) ? look.backgroundColor = "#1a3b0f" : !this.canAfford() ? look.backgroundColor =  "#361e1e" : look.backgroundColor = "#171e24"
                 return look
             }
@@ -2392,7 +2392,7 @@ addLayer("mse", {
                 }
             },
             style() {
-                let look = {position: "absolute", left: "2700px", top: "1220px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #888", outline: "3px solid #5ab28c", borderRadius: "20px"}
+                let look = {position: "absolute", left: "2700px", top: "1720px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #888", outline: "3px solid #5ab28c", borderRadius: "20px"}
                 getBuyableAmount(this.layer, this.id).gte(this.purchaseLimit()) ? look.backgroundColor = "#1a3b0f" : !this.canAfford() ? look.backgroundColor =  "#361e1e" : look.backgroundColor = "#333"
                 return look
             }
@@ -2434,7 +2434,7 @@ addLayer("mse", {
                 }
             },
             style() {
-                let look = {position: "absolute", left: "2560px", top: "1360px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #4c2c5e", outline: "3px solid #5ab28c", borderRadius: "20px"}
+                let look = {position: "absolute", left: "2560px", top: "1860px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #4c2c5e", outline: "3px solid #5ab28c", borderRadius: "20px"}
                 getBuyableAmount(this.layer, this.id).gte(this.purchaseLimit()) ? look.backgroundColor = "#1a3b0f" : !this.canAfford() ? look.backgroundColor =  "#361e1e" : look.backgroundColor = "#171e24"
                 return look
             }
@@ -2476,7 +2476,7 @@ addLayer("mse", {
                 }
             },
             style() {
-                let look = {position: "absolute", left: "2700px", top: "1360px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #888", outline: "3px solid #5ab28c", borderRadius: "20px"}
+                let look = {position: "absolute", left: "2700px", top: "1860px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #888", outline: "3px solid #5ab28c", borderRadius: "20px"}
                 getBuyableAmount(this.layer, this.id).gte(this.purchaseLimit()) ? look.backgroundColor = "#1a3b0f" : !this.canAfford() ? look.backgroundColor =  "#361e1e" : look.backgroundColor = "#333"
                 return look
             }
@@ -2518,7 +2518,7 @@ addLayer("mse", {
                 }
             },
             style() {
-                let look = {position: "absolute", left: "1860px", top: "1360px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #555566", outline: "3px solid #5ab28c", borderRadius: "20px"}
+                let look = {position: "absolute", left: "1860px", top: "1860px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #555566", outline: "3px solid #5ab28c", borderRadius: "20px"}
                 getBuyableAmount(this.layer, this.id).gte(this.purchaseLimit()) ? look.backgroundColor = "#1a3b0f" : !this.canAfford() ? look.backgroundColor =  "#361e1e" : look.backgroundColor = "#19191e"
                 return look
             }
@@ -2560,7 +2560,7 @@ addLayer("mse", {
                 }
             },
             style() {
-                let look = {position: "absolute", left: "2140px", top: "1360px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #555566", outline: "3px solid #5ab28c", borderRadius: "20px"}
+                let look = {position: "absolute", left: "2140px", top: "1860px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #555566", outline: "3px solid #5ab28c", borderRadius: "20px"}
                 getBuyableAmount(this.layer, this.id).gte(this.purchaseLimit()) ? look.backgroundColor = "#1a3b0f" : !this.canAfford() ? look.backgroundColor =  "#361e1e" : look.backgroundColor = "#19191e"
                 return look
             }
@@ -2602,7 +2602,7 @@ addLayer("mse", {
                 }
             },
             style() {
-                let look = {position: "absolute", left: "1860px", top: "1500px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #555566", outline: "3px solid #5ab28c", borderRadius: "20px"}
+                let look = {position: "absolute", left: "1860px", top: "2000px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #555566", outline: "3px solid #5ab28c", borderRadius: "20px"}
                 getBuyableAmount(this.layer, this.id).gte(this.purchaseLimit()) ? look.backgroundColor = "#1a3b0f" : !this.canAfford() ? look.backgroundColor =  "#361e1e" : look.backgroundColor = "#19191e"
                 return look
             }
@@ -2644,7 +2644,7 @@ addLayer("mse", {
                 }
             },
             style() {
-                let look = {position: "absolute", left: "2140px", top: "1500px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #555566", outline: "3px solid #5ab28c", borderRadius: "20px"}
+                let look = {position: "absolute", left: "2140px", top: "2000px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #555566", outline: "3px solid #5ab28c", borderRadius: "20px"}
                 getBuyableAmount(this.layer, this.id).gte(this.purchaseLimit()) ? look.backgroundColor = "#1a3b0f" : !this.canAfford() ? look.backgroundColor =  "#361e1e" : look.backgroundColor = "#19191e"
                 return look
             }
@@ -2686,7 +2686,7 @@ addLayer("mse", {
                 }
             },
             style() {
-                let look = {position: "absolute", left: "2000px", top: "1360px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #555566", outline: "3px solid #5ab28c", borderRadius: "20px"}
+                let look = {position: "absolute", left: "2000px", top: "1860px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #555566", outline: "3px solid #5ab28c", borderRadius: "20px"}
                 getBuyableAmount(this.layer, this.id).gte(this.purchaseLimit()) ? look.backgroundColor = "#1a3b0f" : !this.canAfford() ? look.backgroundColor =  "#361e1e" : look.backgroundColor = "#19191e"
                 return look
             }
@@ -2728,7 +2728,7 @@ addLayer("mse", {
                 }
             },
             style() {
-                let look = {position: "absolute", left: "2000px", top: "1500px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #555566", outline: "3px solid #5ab28c", borderRadius: "20px"}
+                let look = {position: "absolute", left: "2000px", top: "2000px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #555566", outline: "3px solid #5ab28c", borderRadius: "20px"}
                 getBuyableAmount(this.layer, this.id).gte(this.purchaseLimit()) ? look.backgroundColor = "#1a3b0f" : !this.canAfford() ? look.backgroundColor =  "#361e1e" : look.backgroundColor = "#19191e"
                 return look
             }
@@ -2770,7 +2770,7 @@ addLayer("mse", {
                 }
             },
             style() {
-                let look = {position: "absolute", left: "2000px", top: "1640px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #555566", outline: "3px solid #5ab28c", borderRadius: "20px"}
+                let look = {position: "absolute", left: "2000px", top: "2140px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #555566", outline: "3px solid #5ab28c", borderRadius: "20px"}
                 getBuyableAmount(this.layer, this.id).gte(this.purchaseLimit()) ? look.backgroundColor = "#1a3b0f" : !this.canAfford() ? look.backgroundColor =  "#361e1e" : look.backgroundColor = "#19191e"
                 return look
             }
@@ -2855,7 +2855,7 @@ addLayer("mse", {
                 ["buyable", "mec1"], ["buyable", "mec2"], ["buyable", "med1"], ["buyable", "med2"],
                 ["buyable", "mez1"], ["buyable", "mez2"], ["buyable", "mey1"], ["buyable", "mey2"],
                 ["buyable", "db1"], ["buyable", "db2"], ["buyable", "db3"], ["buyable", "db4"], ["buyable", "db5"], ["buyable", "db6"], ["buyable", "db7"],
-            ], () => {return {position: "relative", background: "no-repeat 0% 0% / 49.8% 100% repeating-linear-gradient(45deg, #D2878922 0 15px, #D2878933 0 30px), no-repeat 50% 0% / 0.4% 100% linear-gradient(#5ab28c88), no-repeat 100% 0% / 49.8% 100% repeating-linear-gradient(135deg, #87d2d022 0 15px, #87d2d033 0 30px)", width: "3000px", height: "2000px", zoom: player.mse.zoom}}],
+            ], () => {return {position: "relative", background: "no-repeat 0% 0% / 49.8% 100% repeating-linear-gradient(45deg, #D2878922 0 15px, #D2878933 0 30px), no-repeat 50% 0% / 0.4% 100% linear-gradient(#5ab28c88), no-repeat 100% 0% / 49.8% 100% repeating-linear-gradient(135deg, #87d2d022 0 15px, #87d2d033 0 30px)", width: "3000px", height: "3000px", zoom: player.mse.zoom}}],
         ], {border: "3px solid #5ab28c", width: "800px", height: "700px", flexFlow: "column", marginTop: "-3px"}],
         ["style-row", [
             ["style-row", [["raw-html", "Zoom<br>Multiplier", {color: "white", fontSize: "16px", fontFamily: "monospace"}]], {width: "100px", height: "37px", lineHeight: "1", borderLeft: "3px solid #5ab28c"}],
