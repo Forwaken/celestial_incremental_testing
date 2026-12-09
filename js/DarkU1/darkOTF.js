@@ -86,7 +86,7 @@ addLayer("dotf", {
                 ], {backgroundColor: "#361010", borderRadius: "10px 10px 0px 0px", width: "250px", height: "50px"}],
                 ["style-column", [
                     ["raw-html", "☯", {color: "white", fontSize: "128px", fontWeight: "100", lineHeight: "1", fontFamily: "monospace"}],
-                    ["raw-html", "A land now decayed.<br><small>[NOT IMPLEMENTED YET]</small>", {color: "white", fontSize: "16px", fontFamily: "monospace"}],
+                    ["raw-html", "A land now decayed.", {color: "white", fontSize: "16px", fontFamily: "monospace"}],
                 ], {background: "linear-gradient(0deg, #111 -100%, #361010 100%)", borderBottom: "3px solid #4d1d1d", borderTop: "3px solid #4d1d1d", width: "250px", height: "169px"}],
                 ["clickable", 12],
             ], () => {return layers.po.clickables[12].unlocked() ? {backgroundColor: "#361010", border: "3px solid #4d1d1d", borderRadius: "13px", width: "250px", height: "300px", margin: "4px"} : {display: "none !important"}}],

@@ -47,7 +47,7 @@ addLayer("mdb", {
         player.mdb.exhalationGain = player.mdb.exhalationGain.mul(buyableEffect("mdb", 12))
         player.mdb.exhalationGain = player.mdb.exhalationGain.mul(buyableEffect("mdb", 21))
         if (getBuyableAmount("mse", "gen5")) player.mdb.exhalationGain = player.mdb.exhalationGain.mul(1.5)
-        if (player.mcu.mantraSelected[3] == 2) player.mdb.exhalationGain = player.mdb.exhalationGain.mul(player.mcu.mantraEffects[42])
+        if (player.mcu.mantraSelected[3] == 1) player.mdb.exhalationGain = player.mdb.exhalationGain.mul(player.mcu.mantraEffects[41])
         player.mdb.exhalationGain = player.mdb.exhalationGain.mul(buyableEffect("mse", "db2"))
         player.mdb.exhalationGain = player.mdb.exhalationGain.mul(buyableEffect("mse", "db4"))
         player.mdb.exhalationGain = player.mdb.exhalationGain.mul(buyableEffect("mse", "db7"))
@@ -56,9 +56,10 @@ addLayer("mdb", {
         player.mdb.exhalationGain = player.mdb.exhalationGain.pow(buyableEffect("mdb", 13))
 
         player.mdb.decayRate = new Decimal(0.9)
-        player.mdb.decayRate = player.mdb.decayRate.mul(buyableEffect("mdb", 23))
+        player.mdb.decayRate = player.mdb.decayRate.div(buyableEffect("mdb", 23))
+        if (player.mcu.mantraSelected[3] == 2) player.mdb.decayRate = player.mdb.decayRate.div(player.mcu.mantraEffects[42])
         if (hasUpgrade("mcu", 24)) player.mdb.decayRate = player.mdb.decayRate.div(1.1)
-        player.mdb.decayRate = player.mdb.decayRate.mul(buyableEffect("mse", "db4"))
+        player.mdb.decayRate = player.mdb.decayRate.div(buyableEffect("mse", "db4"))
 
         player.mdb.breathCap = new Decimal(10)
         player.mdb.breathCap = player.mdb.breathCap.div(buyableEffect("mse", "db3"))

@@ -51,8 +51,8 @@ addLayer("mcu", {
         player.mcu.mantraEffects[22] = player.mci.flow.add(1).log(5).add(1).pow(mantraPower)
         player.mcu.mantraEffects[31] = player.mme.meridianTotal.pow(0.7).div(20).add(1).pow(mantraPower)
         player.mcu.mantraEffects[32] = player.mme.meridianTotal.pow(0.7).div(15).add(1).pow(mantraPower)
-        player.mcu.mantraEffects[41] = player.mdb.exhalation.add(1).log(2).div(10).add(1).pow(mantraPower)
-        player.mcu.mantraEffects[42] = player.mdb.inhalation.add(1).log(2).div(10).add(1).pow(mantraPower)
+        player.mcu.mantraEffects[41] = player.mdb.exhalation.mul(player.mdb.exhalation).add(1).log(10).div(10).add(1).pow(mantraPower)
+        player.mcu.mantraEffects[42] = player.mdb.exhalation.mul(player.mdb.exhalation).add(1).log(10).div(150).add(1).pow(mantraPower)
     },
     clickables: {
         11: {
@@ -148,7 +148,7 @@ addLayer("mcu", {
             },
         },
         41: {
-            title() { return "<h3>Mantra 3:1</h3><hr style='width:200px;border:1px solid white'><small>Boost inhalation gain based on exhalation</small><br>Currently: x" + formatSimple(player.mcu.mantraEffects[41], 2) },
+            title() { return "<h3>Mantra 3:1</h3><hr style='width:200px;border:1px solid white'><small>Boost breath currencies based on breath currencies</small><br>Currently: x" + formatSimple(player.mcu.mantraEffects[41], 2) },
             canClick() { return player.mcu.mantraSelected[3] != 1},
             unlocked() { return hasUpgrade("mcu", 23) },
             onClick() {
@@ -161,7 +161,7 @@ addLayer("mcu", {
             },
         },
         42: {
-            title() { return "<h3>Mantra 3:1</h3><hr style='width:200px;border:1px solid white'><small>Boost exhalation gain based on inhalation</small><br>Currently: x" + formatSimple(player.mcu.mantraEffects[42], 2) },
+            title() { return "<h3>Mantra 3:2</h3><hr style='width:200px;border:1px solid white'><small>Reduce breath currency decay based on breath currencies</small><br>Currently: -" + formatSimple(player.mcu.mantraEffects[42].sub(1).mul(100)) + "%" },
             canClick() { return player.mcu.mantraSelected[3] != 2},
             unlocked() { return hasUpgrade("mcu", 23) },
             onClick() {

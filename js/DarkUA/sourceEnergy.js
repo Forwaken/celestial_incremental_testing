@@ -2023,8 +2023,8 @@ addLayer("mse", {
             costBase() { return new Decimal(50) },
             costGrowth() { return new Decimal(10) },
             purchaseLimit() { return new Decimal(99) },
-            currency() { return player.mse.sourceEnergy},
-            pay(amt) { player.mse.sourceEnergy = this.currency().sub(amt) },
+            currency() { return player.mse.miasmicEnergy},
+            pay(amt) { player.mse.miasmicEnergy = this.currency().sub(amt) },
             effect(x) {return getBuyableAmount(this.layer, this.id).add(1)},
             unlocked() { return true },
             cost(x) { return this.costGrowth().pow(x || getBuyableAmount(this.layer, this.id)).mul(this.costBase()) },
@@ -2037,7 +2037,7 @@ addLayer("mse", {
                     Currently: x" + formatSimple(Decimal.pow(player.mme.baseCap, tmp[this.layer].buyables[this.id].effect.sub(1))) + "<br>" +
                     "Next: x" + formatSimple(Decimal.pow(player.mme.baseCap, getBuyableAmount(this.layer, this.id).add(1))) + "\n\
                     </span></div><div class='innerContainer' style='width:106px;height:30px'>\
-                    Cost: " + formatSimple(tmp[this.layer].buyables[this.id].cost) + "<br>Source Energy\
+                    Cost: " + formatSimple(tmp[this.layer].buyables[this.id].cost) + "<br>Miasmic Energy\
                     </div>"
             },
             buy(mult) {
@@ -2056,7 +2056,7 @@ addLayer("mse", {
                 }
             },
             style() {
-                let look = {position: "absolute", left: "2280px", top: "1720px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #888", outline: "3px solid #5ab28c", borderRadius: "20px"}
+                let look = {width: '120px', height: '120px', lineHeight: "0.9", color: "white", marginBottom: "20px", padding: "0", border: "4px solid #888", outline: "3px solid #bd4f52", borderRadius: "20px"}
                 getBuyableAmount(this.layer, this.id).gte(this.purchaseLimit()) ? look.backgroundColor = "#1a3b0f" : !this.canAfford() ? look.backgroundColor =  "#361e1e" : look.backgroundColor = "#333"
                 return look
             }
@@ -2107,8 +2107,8 @@ addLayer("mse", {
             costBase() { return new Decimal(100) },
             costGrowth() { return new Decimal(11) },
             purchaseLimit() { return new Decimal(99) },
-            currency() { return player.mse.sourceEnergy},
-            pay(amt) { player.mse.sourceEnergy = this.currency().sub(amt) },
+            currency() { return player.mse.miasmicEnergy},
+            pay(amt) { player.mse.miasmicEnergy = this.currency().sub(amt) },
             effect(x) {return getBuyableAmount(this.layer, this.id).add(1)},
             unlocked() { return true },
             cost(x) { return this.costGrowth().pow(x || getBuyableAmount(this.layer, this.id)).mul(this.costBase()) },
@@ -2121,7 +2121,7 @@ addLayer("mse", {
                     Currently: x" + formatSimple(Decimal.pow(player.mme.baseCap, tmp[this.layer].buyables[this.id].effect.sub(1))) + "<br>" +
                     "Next: x" + formatSimple(Decimal.pow(player.mme.baseCap, getBuyableAmount(this.layer, this.id).add(1))) + "\n\
                     </span></div><div class='innerContainer' style='width:106px;height:30px'>\
-                    Cost: " + formatSimple(tmp[this.layer].buyables[this.id].cost) + "<br>Source Energy\
+                    Cost: " + formatSimple(tmp[this.layer].buyables[this.id].cost) + "<br>Miasmic Energy\
                     </div>"
             },
             buy(mult) {
@@ -2140,7 +2140,7 @@ addLayer("mse", {
                 }
             },
             style() {
-                let look = {position: "absolute", left: "2280px", top: "1860px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #888", outline: "3px solid #5ab28c", borderRadius: "20px"}
+                let look = {width: '120px', height: '120px', lineHeight: "0.9", color: "white", marginBottom: "20px", padding: "0", border: "4px solid #888", outline: "3px solid #bd4f52", borderRadius: "20px"}
                 getBuyableAmount(this.layer, this.id).gte(this.purchaseLimit()) ? look.backgroundColor = "#1a3b0f" : !this.canAfford() ? look.backgroundColor =  "#361e1e" : look.backgroundColor = "#333"
                 return look
             }
@@ -2191,8 +2191,8 @@ addLayer("mse", {
             costBase() { return new Decimal(150) },
             costGrowth() { return new Decimal(12) },
             purchaseLimit() { return new Decimal(99) },
-            currency() { return player.mse.sourceEnergy},
-            pay(amt) { player.mse.sourceEnergy = this.currency().sub(amt) },
+            currency() { return player.mse.miasmicEnergy},
+            pay(amt) { player.mse.miasmicEnergy = this.currency().sub(amt) },
             effect(x) {return getBuyableAmount(this.layer, this.id).add(1)},
             unlocked() { return true },
             cost(x) { return this.costGrowth().pow(x || getBuyableAmount(this.layer, this.id)).mul(this.costBase()) },
@@ -2205,7 +2205,7 @@ addLayer("mse", {
                     Currently: x" + formatSimple(Decimal.pow(player.mme.baseCap, tmp[this.layer].buyables[this.id].effect.sub(1))) + "<br>" +
                     "Next: x" + formatSimple(Decimal.pow(player.mme.baseCap, getBuyableAmount(this.layer, this.id).add(1))) + "\n\
                     </span></div><div class='innerContainer' style='width:106px;height:30px'>\
-                    Cost: " + formatSimple(tmp[this.layer].buyables[this.id].cost) + "<br>Source Energy\
+                    Cost: " + formatSimple(tmp[this.layer].buyables[this.id].cost) + "<br>Miasmic Energy\
                     </div>"
             },
             buy(mult) {
@@ -2224,7 +2224,7 @@ addLayer("mse", {
                 }
             },
             style() {
-                let look = {position: "absolute", left: "2280px", top: "2000px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #888", outline: "3px solid #5ab28c", borderRadius: "20px"}
+                let look = {width: '120px', height: '120px', lineHeight: "0.9", color: "white", marginBottom: "20px", padding: "0", border: "4px solid #888", outline: "3px solid #bd4f52", borderRadius: "20px"}
                 getBuyableAmount(this.layer, this.id).gte(this.purchaseLimit()) ? look.backgroundColor = "#1a3b0f" : !this.canAfford() ? look.backgroundColor =  "#361e1e" : look.backgroundColor = "#333"
                 return look
             }
@@ -2275,8 +2275,8 @@ addLayer("mse", {
             costBase() { return new Decimal(250) },
             costGrowth() { return new Decimal(13) },
             purchaseLimit() { return new Decimal(99) },
-            currency() { return player.mse.sourceEnergy},
-            pay(amt) { player.mse.sourceEnergy = this.currency().sub(amt) },
+            currency() { return player.mse.miasmicEnergy},
+            pay(amt) { player.mse.miasmicEnergy = this.currency().sub(amt) },
             effect(x) {return getBuyableAmount(this.layer, this.id).add(1)},
             unlocked() { return true },
             cost(x) { return this.costGrowth().pow(x || getBuyableAmount(this.layer, this.id)).mul(this.costBase()) },
@@ -2289,7 +2289,7 @@ addLayer("mse", {
                     Currently: x" + formatSimple(Decimal.pow(player.mme.baseCap, tmp[this.layer].buyables[this.id].effect.sub(1))) + "<br>" +
                     "Next: x" + formatSimple(Decimal.pow(player.mme.baseCap, getBuyableAmount(this.layer, this.id).add(1))) + "\n\
                     </span></div><div class='innerContainer' style='width:106px;height:30px'>\
-                    Cost: " + formatSimple(tmp[this.layer].buyables[this.id].cost) + "<br>Source Energy\
+                    Cost: " + formatSimple(tmp[this.layer].buyables[this.id].cost) + "<br>Miasmic Energy\
                     </div>"
             },
             buy(mult) {
@@ -2308,7 +2308,7 @@ addLayer("mse", {
                 }
             },
             style() {
-                let look = {position: "absolute", left: "2280px", top: "2140px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #888", outline: "3px solid #5ab28c", borderRadius: "20px"}
+                let look = {width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #888", outline: "3px solid #bd4f52", borderRadius: "20px"}
                 getBuyableAmount(this.layer, this.id).gte(this.purchaseLimit()) ? look.backgroundColor = "#1a3b0f" : !this.canAfford() ? look.backgroundColor =  "#361e1e" : look.backgroundColor = "#333"
                 return look
             }
@@ -2359,8 +2359,8 @@ addLayer("mse", {
             costBase() { return new Decimal(500) },
             costGrowth() { return new Decimal(500) },
             purchaseLimit() { return new Decimal(99) },
-            currency() { return player.mse.sourceEnergy},
-            pay(amt) { player.mse.sourceEnergy = this.currency().sub(amt) },
+            currency() { return player.mse.miasmicEnergy},
+            pay(amt) { player.mse.miasmicEnergy = this.currency().sub(amt) },
             effect(x) {return getBuyableAmount(this.layer, this.id).add(1)},
             unlocked() { return true },
             cost(x) { return this.costGrowth().pow(x || getBuyableAmount(this.layer, this.id)).mul(this.costBase()) },
@@ -2373,7 +2373,7 @@ addLayer("mse", {
                     Currently: x" + formatSimple(Decimal.pow(player.mme.baseCap, tmp[this.layer].buyables[this.id].effect.sub(1))) + "<br>" +
                     "Next: x" + formatSimple(Decimal.pow(player.mme.baseCap, getBuyableAmount(this.layer, this.id).add(1))) + "\n\
                     </span></div><div class='innerContainer' style='width:106px;height:30px'>\
-                    Cost: " + formatSimple(tmp[this.layer].buyables[this.id].cost) + "<br>Source Energy\
+                    Cost: " + formatSimple(tmp[this.layer].buyables[this.id].cost) + "<br>Miasmic Energy\
                     </div>"
             },
             buy(mult) {
@@ -2392,7 +2392,7 @@ addLayer("mse", {
                 }
             },
             style() {
-                let look = {position: "absolute", left: "2700px", top: "1720px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #888", outline: "3px solid #5ab28c", borderRadius: "20px"}
+                let look = {width: '120px', height: '120px', lineHeight: "0.9", color: "white", marginBottom: "20px", padding: "0", border: "4px solid #888", outline: "3px solid #bd4f52", borderRadius: "20px"}
                 getBuyableAmount(this.layer, this.id).gte(this.purchaseLimit()) ? look.backgroundColor = "#1a3b0f" : !this.canAfford() ? look.backgroundColor =  "#361e1e" : look.backgroundColor = "#333"
                 return look
             }
@@ -2443,8 +2443,8 @@ addLayer("mse", {
             costBase() { return new Decimal(1000) },
             costGrowth() { return new Decimal(1000) },
             purchaseLimit() { return new Decimal(99) },
-            currency() { return player.mse.sourceEnergy},
-            pay(amt) { player.mse.sourceEnergy = this.currency().sub(amt) },
+            currency() { return player.mse.miasmicEnergy},
+            pay(amt) { player.mse.miasmicEnergy = this.currency().sub(amt) },
             effect(x) {return getBuyableAmount(this.layer, this.id).add(1)},
             unlocked() { return true },
             cost(x) { return this.costGrowth().pow(x || getBuyableAmount(this.layer, this.id)).mul(this.costBase()) },
@@ -2457,7 +2457,7 @@ addLayer("mse", {
                     Currently: x" + formatSimple(Decimal.pow(player.mme.baseCap, tmp[this.layer].buyables[this.id].effect.sub(1))) + "<br>" +
                     "Next: x" + formatSimple(Decimal.pow(player.mme.baseCap, getBuyableAmount(this.layer, this.id).add(1))) + "\n\
                     </span></div><div class='innerContainer' style='width:106px;height:30px'>\
-                    Cost: " + formatSimple(tmp[this.layer].buyables[this.id].cost) + "<br>Source Energy\
+                    Cost: " + formatSimple(tmp[this.layer].buyables[this.id].cost) + "<br>Miasmic Energy\
                     </div>"
             },
             buy(mult) {
@@ -2476,7 +2476,7 @@ addLayer("mse", {
                 }
             },
             style() {
-                let look = {position: "absolute", left: "2700px", top: "1860px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #888", outline: "3px solid #5ab28c", borderRadius: "20px"}
+                let look = {width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #888", outline: "3px solid #bd4f52", borderRadius: "20px"}
                 getBuyableAmount(this.layer, this.id).gte(this.purchaseLimit()) ? look.backgroundColor = "#1a3b0f" : !this.canAfford() ? look.backgroundColor =  "#361e1e" : look.backgroundColor = "#333"
                 return look
             }
@@ -2851,9 +2851,14 @@ addLayer("mse", {
                 ["buyable", "se1"], ["buyable", "se2"], ["buyable", "se3"], ["buyable", "se4"],
                 ["buyable", "ci1"], ["buyable", "ci2"], ["buyable", "ci3"], ["buyable", "ci4"], ["buyable", "ci5"], ["buyable", "ci6"], ["buyable", "ci7"], ["buyable", "ci8"], ["buyable", "ci9"],
                 ["buyable", "me1"], ["buyable", "me2"], ["buyable", "me3"], ["buyable", "me4"], ["buyable", "me5"],
-                ["buyable", "mea1"], ["buyable", "mea2"], ["buyable", "meb1"], ["buyable", "meb2"],
-                ["buyable", "mec1"], ["buyable", "mec2"], ["buyable", "med1"], ["buyable", "med2"],
-                ["buyable", "mez1"], ["buyable", "mez2"], ["buyable", "mey1"], ["buyable", "mey2"],
+                ["buyable", "mea1"], ["buyable", "meb1"], ["buyable", "mec1"], ["buyable", "med1"],
+                ["style-column", [
+                    ["buyable", "mea2"], ["buyable", "meb2"], ["buyable", "mec2"], ["buyable", "med2"],
+                ], {position: "absolute", left: "2270px", top: "1710px", width: "140px", height: "560px", background: "#8b343788", border: "3px solid #8b3437", borderRadius: "30px", padding: "7px", boxSizing: "border-box"}],
+                ["buyable", "mez1"], ["buyable", "mey1"],
+                ["style-column", [
+                    ["buyable", "mez2"], ["buyable", "mey2"],
+                ], {position: "absolute", left: "2690px", top: "1710px", width: "140px", height: "280px", background: "#8b343788", border: "3px solid #8b3437", borderRadius: "30px", padding: "7px", boxSizing: "border-box"}],
                 ["buyable", "db1"], ["buyable", "db2"], ["buyable", "db3"], ["buyable", "db4"], ["buyable", "db5"], ["buyable", "db6"], ["buyable", "db7"],
             ], () => {return {position: "relative", background: "no-repeat 0% 0% / 49.8% 100% repeating-linear-gradient(45deg, #D2878922 0 15px, #D2878933 0 30px), no-repeat 50% 0% / 0.4% 100% linear-gradient(#5ab28c88), no-repeat 100% 0% / 49.8% 100% repeating-linear-gradient(135deg, #87d2d022 0 15px, #87d2d033 0 30px)", width: "3000px", height: "3000px", zoom: player.mse.zoom}}],
         ], {border: "3px solid #5ab28c", width: "800px", height: "700px", flexFlow: "column", marginTop: "-3px"}],
