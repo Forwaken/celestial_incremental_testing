@@ -2862,7 +2862,7 @@ addLayer("mse", {
             ["style-column", [
                 ["blank", "5px"],
                 ["raw-html", () => {return "x" + formatSimple(player.mse.zoom)}, {color: "var(--textColor)", fontSize: "16px", fontFamily: "monospace"}],
-                ["slider", ["zoom", 0.4, 1.6, 0.1]],
+                ["slider", ["zoom", 0.3, 1.7, 0.1]],
             ], {width: "203px", height: "37px", backgroundColor: "#12231c", color: "white", borderLeft: "3px solid #5ab28c", borderRight: "3px solid #5ab28c"}],
         ], {width: "800px", height: "37px", background: "#87d2d044", border: "3px solid #5ab28c", borderRadius: "0 0 20px 20px", marginTop: "-3px"}],
         ["blank", "25px"],
