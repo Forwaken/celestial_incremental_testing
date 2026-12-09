@@ -82,7 +82,7 @@ const MERIDIANS = {
             return "/" + formatSimple(eff[0], 2) + " Meridian Reqs<small> [Next: /" + formatSimple(player.mme.meridian[3].level.add(player.mme.meridian[3].gain).div(50).add(1), 2) + "]</small>" +
                 "<br>^" + formatSimple(eff[1], 3) + " Dark Point Softcap<small> [Next: ^" + formatSimple(Decimal.div(1, player.mme.meridian[3].level.add(player.mme.meridian[3].gain).add(1).log(3).div(50).add(1)), 3) + "]</small>"
         },
-        mBase: new Decimal(5),
+        mBase: new Decimal(2),
         mScale: new Decimal(2), // mult increase per magnitude
         reset() {
             player.mse.ki = new Decimal(0)
@@ -94,7 +94,7 @@ const MERIDIANS = {
         name: "Yang Heel Vessel",
         type: "exponential",
         base: () => [new Decimal(3).div(buyableEffect("mse", "mey1"))],
-        scale: [new Decimal(3)],
+        scale: [new Decimal(2.5)],
         resource() {return [player.mme.meridian[3].level]},
         resourceName: ["YaL:V Levels"],
         auto() {return buyableEffect("mse", "mey2").sub(1)},
@@ -104,7 +104,7 @@ const MERIDIANS = {
             return "/" + formatSimple(eff[0], 2) + " Meridian Reqs<small> [Next: /" + formatSimple(player.mme.meridian[4].level.add(player.mme.meridian[4].gain).div(20).add(1), 2) + "]</small>" +
                 "<br>^" + formatSimple(eff[1], 3) + " Dark Point Softcap^2<small> [Next: ^" + formatSimple(Decimal.div(1, player.mme.meridian[4].level.add(player.mme.meridian[4].gain).add(1).log(2).div(100).add(1)), 3) + "]</small>"
         },
-        mBase: new Decimal(10),
+        mBase: new Decimal(5),
         mScale: new Decimal(5), // mult increase per magnitude
         reset() {
             player.mse.ki = new Decimal(0)
@@ -562,7 +562,7 @@ addLayer("mme", {
         let trigger = false
         let extCap = MERIDIANS[index].auto ? run(MERIDIANS[index].auto) : 0
         if (index != 0 && (type == 2 || type == 0 && player.mme.meridian[index].level.gte(Decimal.pow(player.mme.baseCap, player.mme.meridian[index].cap.add(extCap)).floor()))) {
-            player.mse.miasma = player.mse.miasma.add(Decimal.pow(run(MERIDIANS[index].mScale), player.mme.meridian[index].cap.sub(1)).mul(run(MERIDIANS[index].mBase)).div(player.mme.penaltyDiv).mul(10).floor().div(10))
+            player.mse.miasma = player.mse.miasma.add(Decimal.pow(run(MERIDIANS[index].mScale), player.mme.meridian[index].cap.add(extCap).sub(1)).mul(run(MERIDIANS[index].mBase)).div(player.mme.penaltyDiv).mul(10).floor().div(10))
             player.mme.meridian[index].cap = player.mme.meridian[index].cap.add(1)
             layers.mse.resetCheck()
             trigger = true
@@ -595,7 +595,7 @@ addLayer("mme", {
                     if (run(MERIDIANS[index].base, MERIDIANS[index])[2]) str = str.concat(",<br>" + formatSimple(layers.h.hexReq(player.mme.meridian[index].level.add(player.mme.meridian[index].gain), run(MERIDIANS[index].base, MERIDIANS[index])[2], run(MERIDIANS[index].scale, MERIDIANS[index])[2], player.mme.meridianDiv)) + " " + MERIDIANS[index].resourceName[2])
                 break;
         }
-        if (index != 0) str = str.concat("<br>Next Cap: +" + formatSimple(Decimal.pow(run(MERIDIANS[index].mScale), player.mme.meridian[index].cap.sub(1)).mul(run(MERIDIANS[index].mBase)).div(player.mme.penaltyDiv).mul(10).floor().div(10)) + " Miasma")
+        if (index != 0) str = str.concat("<br>Next Cap: +" + formatSimple(Decimal.pow(run(MERIDIANS[index].mScale), player.mme.meridian[index].cap.add(extCap).sub(1)).mul(run(MERIDIANS[index].mBase)).div(player.mme.penaltyDiv).mul(10).floor().div(10)) + " Miasma")
         return str
     },
     clickables: {
@@ -1164,7 +1164,7 @@ addLayer("mme", {
                     ["raw-html", () => {
                         let str = formatShortWhole(player.mme.meridian[player.mme.meridianSelect].level)
                         if (player.mme.meridianSelect != 0) {
-                let         extCap = MERIDIANS[player.mme.meridianSelect].auto ? run(MERIDIANS[player.mme.meridianSelect].auto) : 0
+                            let extCap = MERIDIANS[player.mme.meridianSelect].auto ? run(MERIDIANS[player.mme.meridianSelect].auto) : 0
                             str = str.concat("/" + formatShortWhole(Decimal.pow(player.mme.baseCap, player.mme.meridian[player.mme.meridianSelect].cap.add(extCap)).floor()) + " " + MERIDIANS[player.mme.meridianSelect].name)
                         }
                         else str = str.concat(" " + MERIDIANS[player.mme.meridianSelect].name)
@@ -1198,7 +1198,8 @@ addLayer("mme", {
                         }, {color: "white", fontSize: "16px", fontFamily: "monospace"}],
                     ]],
                     ["raw-html", () => {
-                        return player.mme.meridianSelect != 0 ? "Next Cap: +" + formatSimple(Decimal.pow(run(MERIDIANS[player.mme.meridianSelect].mScale), player.mme.meridian[player.mme.meridianSelect].cap.sub(1)).mul(run(MERIDIANS[player.mme.meridianSelect].mBase)).div(player.mme.penaltyDiv).mul(10).floor().div(10)) + " Miasma" : ""
+                        let extCap = MERIDIANS[player.mme.meridianSelect].auto ? run(MERIDIANS[player.mme.meridianSelect].auto) : 0
+                        return player.mme.meridianSelect != 0 ? "Next Cap: +" + formatSimple(Decimal.pow(run(MERIDIANS[player.mme.meridianSelect].mScale), player.mme.meridian[player.mme.meridianSelect].cap.add(extCap).sub(1)).mul(run(MERIDIANS[player.mme.meridianSelect].mBase)).div(player.mme.penaltyDiv).mul(10).floor().div(10)) + " Miasma" : ""
                     }, {color: "white", fontSize: "16px", fontFamily: "monospace"}],
                 ], {width: "700px", height: "50px"}],
             ], {width: "700px", height: "157px", background: "#ff77c922", borderBottom: "3px solid #853D89", borderRadius: "17px 17px 0 0"}],

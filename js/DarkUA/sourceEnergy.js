@@ -418,17 +418,17 @@ addLayer("mse", {
             purchaseLimit() { return new Decimal(5) },
             currency() { return player.mse.miasmicEnergy},
             pay(amt) { player.mse.miasmicEnergy = this.currency().sub(amt) },
-            effect(x) {return player.mse.totalMiasmicEnergy.add(1).log(2).div(50).mul(getBuyableAmount(this.layer, this.id)).add(1)},
+            effect(x) {return player.mse.totalMiasmicEnergy.add(1).log(2).div(100).mul(getBuyableAmount(this.layer, this.id)).add(1)},
             unlocked() { return true },
             cost(x) { return this.costGrowth().pow(x || getBuyableAmount(this.layer, this.id)).mul(this.costBase()) },
             canAfford() { return this.currency().gte(this.cost()) && Decimal.gt(player.mse.buyables["mia2"], 0)},
             branches: ["mia2"],
             display() {
                 return "<div class='innerContainer' style='width:106px;height:50px;border-bottom:1px solid white'>\
-                    Boost miasma based on total miasmic energy\
+                    Boost miasma cap based on total miasmic energy\
                     <div style='width:1px;height:calc(100% - 3px);background:white;margin-top:3px'></div><h3 style='padding:2px;margin:2px'>" + formatShortWhole(getBuyableAmount(this.layer, this.id)) + "<hr style='width:20px'>" + formatShortWhole(this.purchaseLimit()) + "</h3></div><div class='innerContainer' style='width:106px;height:30px;border-bottom:1px solid white'><span>\
-                    Currently: x" + formatSimple(tmp[this.layer].buyables[this.id].effect) + "<br>" +
-                    "Next: x" + formatSimple(player.mse.totalMiasmicEnergy.add(1).log(2).div(50).mul(getBuyableAmount(this.layer, this.id).add(1)).add(1)) + "\n\
+                    Currently: x" + formatSimple(tmp[this.layer].buyables[this.id].effect, 2) + "<br>" +
+                    "Next: x" + formatSimple(player.mse.totalMiasmicEnergy.add(1).log(2).div(100).mul(getBuyableAmount(this.layer, this.id).add(1)).add(1), 2) + "\n\
                     </span></div><div class='innerContainer' style='width:106px;height:30px'>\
                     Cost: " + formatSimple(tmp[this.layer].buyables[this.id].cost) + "<br>Miasmic Energy\
                     </div>"
@@ -632,7 +632,7 @@ addLayer("mse", {
             pay(amt) { player.mse.miasmicEnergy = this.currency().sub(amt) },
             effect(x) {
                 let amt = getBuyableAmount(this.layer, this.id)
-                if (amt.gt(0)) return player.mse.highestKi.add(1).log(10).pow(0.5).div(20).mul(getBuyableAmount(this.layer, this.id)).add(1)
+                if (amt.gt(0)) return player.mse.highestKi.add(1).log(10).pow(0.5).div(50).mul(getBuyableAmount(this.layer, this.id)).add(1)
                 else return new Decimal(1)
                 return getBuyableAmount(this.layer, this.id).add(1)
             },
@@ -645,7 +645,7 @@ addLayer("mse", {
                     Boost miasmic energy gain based on highest ki in this SE reset\
                     <div style='width:1px;height:calc(100% - 3px);background:white;margin-top:3px'></div><h3 style='padding:2px;margin:2px'>" + formatShortWhole(getBuyableAmount(this.layer, this.id)) + "<hr style='width:20px'>" + formatShortWhole(this.purchaseLimit()) + "</h3></div><div class='innerContainer' style='width:106px;height:30px;border-bottom:1px solid white'><span>\
                     Currently: x" + formatSimple(tmp[this.layer].buyables[this.id].effect, 2) + "<br>" +
-                    "Next: x" + formatSimple(player.mse.highestKi.add(1).log(10).pow(0.5).div(20).mul(getBuyableAmount(this.layer, this.id).add(1)).add(1), 2) + "\n\
+                    "Next: x" + formatSimple(player.mse.highestKi.add(1).log(10).pow(0.5).div(50).mul(getBuyableAmount(this.layer, this.id).add(1)).add(1), 2) + "\n\
                     </span></div><div class='innerContainer' style='width:106px;height:30px'>\
                     Cost: " + formatSimple(tmp[this.layer].buyables[this.id].cost) + "<br>Miasmic Energy\
                     </div>"
@@ -2357,7 +2357,7 @@ addLayer("mse", {
         },
         "mez2": {
             costBase() { return new Decimal(500) },
-            costGrowth() { return new Decimal(15) },
+            costGrowth() { return new Decimal(500) },
             purchaseLimit() { return new Decimal(99) },
             currency() { return player.mse.sourceEnergy},
             pay(amt) { player.mse.sourceEnergy = this.currency().sub(amt) },
@@ -2441,7 +2441,7 @@ addLayer("mse", {
         },
         "mey2": {
             costBase() { return new Decimal(1000) },
-            costGrowth() { return new Decimal(20) },
+            costGrowth() { return new Decimal(1000) },
             purchaseLimit() { return new Decimal(99) },
             currency() { return player.mse.sourceEnergy},
             pay(amt) { player.mse.sourceEnergy = this.currency().sub(amt) },
