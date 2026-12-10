@@ -174,8 +174,8 @@ addLayer("mdb", {
     },
     buyables: {
         11: {
-            costBase() { return new Decimal(3) },
-            costGrowth() { return new Decimal(1.8) },
+            costBase() { return new Decimal(4) },
+            costGrowth() { return new Decimal(2) },
             purchaseLimit() { return new Decimal(250) },
             currency() { return player.mdb.inhalation},
             pay(amt) { player.mdb.inhalation = this.currency().sub(amt) },
@@ -213,8 +213,8 @@ addLayer("mdb", {
             style: { width: '225px', height: '150px', backgroundColor: '#334', color: 'white'}
         },
         12: {
-            costBase() { return new Decimal(15) },
-            costGrowth() { return new Decimal(3) },
+            costBase() { return new Decimal(25) },
+            costGrowth() { return new Decimal(5) },
             purchaseLimit() { return new Decimal(100) },
             currency() { return player.mdb.inhalation},
             pay(amt) { player.mdb.inhalation = this.currency().sub(amt) },
@@ -252,7 +252,7 @@ addLayer("mdb", {
             style: { width: '225px', height: '150px', backgroundColor: '#334', color: 'white'}
         },
         13: {
-            costBase() { return new Decimal(50) },
+            costBase() { return new Decimal(100) },
             costGrowth() { return new Decimal(10) },
             purchaseLimit() { return new Decimal(50) },
             currency() { return player.mdb.inhalation},
@@ -409,8 +409,8 @@ addLayer("mdb", {
             style: { width: '225px', height: '150px', backgroundColor: '#334', color: 'white'}
         },
         21: {
-            costBase() { return new Decimal(3) },
-            costGrowth() { return new Decimal(1.8) },
+            costBase() { return new Decimal(4) },
+            costGrowth() { return new Decimal(2) },
             purchaseLimit() { return new Decimal(250) },
             currency() { return player.mdb.exhalation},
             pay(amt) { player.mdb.exhalation = this.currency().sub(amt) },
@@ -448,8 +448,8 @@ addLayer("mdb", {
             style: { width: '225px', height: '150px', backgroundColor: '#421', color: 'white'}
         },
         22: {
-            costBase() { return new Decimal(15) },
-            costGrowth() { return new Decimal(3) },
+            costBase() { return new Decimal(25) },
+            costGrowth() { return new Decimal(5) },
             purchaseLimit() { return new Decimal(100) },
             currency() { return player.mdb.exhalation},
             pay(amt) { player.mdb.exhalation = this.currency().sub(amt) },
@@ -487,7 +487,7 @@ addLayer("mdb", {
             style: { width: '225px', height: '150px', backgroundColor: '#421', color: 'white'}
         },
         23: {
-            costBase() { return new Decimal(50) },
+            costBase() { return new Decimal(100) },
             costGrowth() { return new Decimal(10) },
             purchaseLimit() { return new Decimal(50) },
             currency() { return player.mdb.exhalation},
