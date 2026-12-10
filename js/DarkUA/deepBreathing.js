@@ -174,7 +174,7 @@ addLayer("mdb", {
     },
     buyables: {
         11: {
-            costBase() { return new Decimal(3) },
+            costBase() { return new Decimal(4) },
             costGrowth() { return new Decimal(2) },
             purchaseLimit() { return new Decimal(250) },
             currency() { return player.mdb.inhalation},
@@ -409,7 +409,7 @@ addLayer("mdb", {
             style: { width: '225px', height: '150px', backgroundColor: '#334', color: 'white'}
         },
         21: {
-            costBase() { return new Decimal(3) },
+            costBase() { return new Decimal(4) },
             costGrowth() { return new Decimal(2) },
             purchaseLimit() { return new Decimal(250) },
             currency() { return player.mdb.exhalation},
