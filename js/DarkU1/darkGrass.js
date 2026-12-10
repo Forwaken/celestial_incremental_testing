@@ -57,7 +57,7 @@
         if (hasMilestone("mci", 11)) player.dgr.grassSoftcapStart = player.dgr.grassSoftcapStart.mul(player.mci.flowEffects2[0])
 
         player.dgr.grassSoftcap = new Decimal(0.2)
-        if (hasMilestone("mci", 15)) player.dgr.grassSoftcap = player.dgr.grassSoftcap.add(player.mci.flowEffects2[2].sub(1))
+        if (hasMilestone("mci", 15)) player.dgr.grassSoftcap = player.dgr.grassSoftcap.add(player.mci.flowEffects2[4].sub(1))
         player.dgr.grassSoftcap = player.dgr.grassSoftcap.add(buyableEffect("rp", 14).sub(1))
 
         // MAX GRASS

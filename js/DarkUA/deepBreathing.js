@@ -34,7 +34,7 @@ addLayer("mdb", {
         player.mdb.inhalationGain = new Decimal(1)
         player.mdb.inhalationGain = player.mdb.inhalationGain.mul(buyableEffect("mdb", 11))
         player.mdb.inhalationGain = player.mdb.inhalationGain.mul(buyableEffect("mdb", 22))
-        if (getBuyableAmount("mse", "gen5")) player.mdb.inhalationGain = player.mdb.inhalationGain.mul(1.5)
+        if (getBuyableAmount("mse", "gen5").gt(0)) player.mdb.inhalationGain = player.mdb.inhalationGain.mul(1.5)
         if (player.mcu.mantraSelected[3] == 1) player.mdb.inhalationGain = player.mdb.inhalationGain.mul(player.mcu.mantraEffects[41])
         player.mdb.inhalationGain = player.mdb.inhalationGain.mul(buyableEffect("mse", "db1"))
         player.mdb.inhalationGain = player.mdb.inhalationGain.mul(buyableEffect("mse", "db3"))
@@ -46,7 +46,7 @@ addLayer("mdb", {
         player.mdb.exhalationGain = new Decimal(1)
         player.mdb.exhalationGain = player.mdb.exhalationGain.mul(buyableEffect("mdb", 12))
         player.mdb.exhalationGain = player.mdb.exhalationGain.mul(buyableEffect("mdb", 21))
-        if (getBuyableAmount("mse", "gen5")) player.mdb.exhalationGain = player.mdb.exhalationGain.mul(1.5)
+        if (getBuyableAmount("mse", "gen5").gt(0)) player.mdb.exhalationGain = player.mdb.exhalationGain.mul(1.5)
         if (player.mcu.mantraSelected[3] == 1) player.mdb.exhalationGain = player.mdb.exhalationGain.mul(player.mcu.mantraEffects[41])
         player.mdb.exhalationGain = player.mdb.exhalationGain.mul(buyableEffect("mse", "db2"))
         player.mdb.exhalationGain = player.mdb.exhalationGain.mul(buyableEffect("mse", "db4"))
@@ -55,7 +55,7 @@ addLayer("mdb", {
             
         player.mdb.exhalationGain = player.mdb.exhalationGain.pow(buyableEffect("mdb", 13))
 
-        player.mdb.decayRate = new Decimal(0.9)
+        player.mdb.decayRate = new Decimal(0.8)
         player.mdb.decayRate = player.mdb.decayRate.div(buyableEffect("mdb", 23))
         if (player.mcu.mantraSelected[3] == 2) player.mdb.decayRate = player.mdb.decayRate.div(player.mcu.mantraEffects[42])
         if (hasUpgrade("mcu", 24)) player.mdb.decayRate = player.mdb.decayRate.div(1.1)
@@ -174,8 +174,8 @@ addLayer("mdb", {
     },
     buyables: {
         11: {
-            costBase() { return new Decimal(4) },
-            costGrowth() { return new Decimal(2) },
+            costBase() { return new Decimal(3) },
+            costGrowth() { return new Decimal(1.8) },
             purchaseLimit() { return new Decimal(250) },
             currency() { return player.mdb.inhalation},
             pay(amt) { player.mdb.inhalation = this.currency().sub(amt) },
@@ -213,8 +213,8 @@ addLayer("mdb", {
             style: { width: '225px', height: '150px', backgroundColor: '#334', color: 'white'}
         },
         12: {
-            costBase() { return new Decimal(25) },
-            costGrowth() { return new Decimal(5) },
+            costBase() { return new Decimal(15) },
+            costGrowth() { return new Decimal(3) },
             purchaseLimit() { return new Decimal(100) },
             currency() { return player.mdb.inhalation},
             pay(amt) { player.mdb.inhalation = this.currency().sub(amt) },
@@ -252,8 +252,8 @@ addLayer("mdb", {
             style: { width: '225px', height: '150px', backgroundColor: '#334', color: 'white'}
         },
         13: {
-            costBase() { return new Decimal(1000) },
-            costGrowth() { return new Decimal(100) },
+            costBase() { return new Decimal(50) },
+            costGrowth() { return new Decimal(10) },
             purchaseLimit() { return new Decimal(50) },
             currency() { return player.mdb.inhalation},
             pay(amt) { player.mdb.inhalation = this.currency().sub(amt) },
@@ -291,8 +291,8 @@ addLayer("mdb", {
             style: { width: '225px', height: '150px', backgroundColor: '#334', color: 'white'}
         },
         14: {
-            costBase() { return new Decimal(5) },
-            costGrowth() { return new Decimal(2.2) },
+            costBase() { return new Decimal(4) },
+            costGrowth() { return new Decimal(2) },
             purchaseLimit() { return new Decimal(250) },
             currency() { return player.mdb.inhalation},
             pay(amt) { player.mdb.inhalation = this.currency().sub(amt) },
@@ -331,7 +331,7 @@ addLayer("mdb", {
             style: { width: '225px', height: '150px', backgroundColor: '#334', color: 'white'}
         },
         15: {
-            costBase() { return new Decimal(15) },
+            costBase() { return new Decimal(9) },
             costGrowth() { return new Decimal(3) },
             purchaseLimit() { return new Decimal(100) },
             currency() { return player.mdb.inhalation},
@@ -370,9 +370,9 @@ addLayer("mdb", {
             style: { width: '225px', height: '150px', backgroundColor: '#334', color: 'white'}
         },
         16: {
-            costBase() { return new Decimal(500) },
-            costGrowth() { return new Decimal(10) },
-            purchaseLimit() { return new Decimal(50) },
+            costBase() { return new Decimal(25) },
+            costGrowth() { return new Decimal(5) },
+            purchaseLimit() { return new Decimal(100) },
             currency() { return player.mdb.inhalation},
             pay(amt) { player.mdb.inhalation = this.currency().sub(amt) },
             effect(x) {return getBuyableAmount(this.layer, this.id).add(1)},
@@ -409,8 +409,8 @@ addLayer("mdb", {
             style: { width: '225px', height: '150px', backgroundColor: '#334', color: 'white'}
         },
         21: {
-            costBase() { return new Decimal(4) },
-            costGrowth() { return new Decimal(2) },
+            costBase() { return new Decimal(3) },
+            costGrowth() { return new Decimal(1.8) },
             purchaseLimit() { return new Decimal(250) },
             currency() { return player.mdb.exhalation},
             pay(amt) { player.mdb.exhalation = this.currency().sub(amt) },
@@ -448,8 +448,8 @@ addLayer("mdb", {
             style: { width: '225px', height: '150px', backgroundColor: '#421', color: 'white'}
         },
         22: {
-            costBase() { return new Decimal(25) },
-            costGrowth() { return new Decimal(5) },
+            costBase() { return new Decimal(15) },
+            costGrowth() { return new Decimal(3) },
             purchaseLimit() { return new Decimal(100) },
             currency() { return player.mdb.exhalation},
             pay(amt) { player.mdb.exhalation = this.currency().sub(amt) },
@@ -487,8 +487,8 @@ addLayer("mdb", {
             style: { width: '225px', height: '150px', backgroundColor: '#421', color: 'white'}
         },
         23: {
-            costBase() { return new Decimal(1000) },
-            costGrowth() { return new Decimal(100) },
+            costBase() { return new Decimal(50) },
+            costGrowth() { return new Decimal(10) },
             purchaseLimit() { return new Decimal(50) },
             currency() { return player.mdb.exhalation},
             pay(amt) { player.mdb.exhalation = this.currency().sub(amt) },
@@ -500,7 +500,7 @@ addLayer("mdb", {
                 return "Exhalation 1:3"
             },
             display() {
-                return "Reduce breath currency decay by +/0.02<br>Currently: /" + format(tmp[this.layer].buyables[this.id].effect) + ".\n\
+                return "Reduce breath currency decay by -2%<br>Currently: -" + format(tmp[this.layer].buyables[this.id].effect.sub(1).mul(100)) + "%.\n\
                     Cost: " + format(tmp[this.layer].buyables[this.id].cost) + " Exhalation\n\
                     Penalty: 0.2 Miasma Per Purchase"
             },
@@ -526,8 +526,8 @@ addLayer("mdb", {
             style: { width: '225px', height: '150px', backgroundColor: '#421', color: 'white'}
         },
         24: {
-            costBase() { return new Decimal(5) },
-            costGrowth() { return new Decimal(2.2) },
+            costBase() { return new Decimal(4) },
+            costGrowth() { return new Decimal(2) },
             purchaseLimit() { return new Decimal(250) },
             currency() { return player.mdb.exhalation},
             pay(amt) { player.mdb.exhalation = this.currency().sub(amt) },
@@ -565,7 +565,7 @@ addLayer("mdb", {
             style: { width: '225px', height: '150px', backgroundColor: '#421', color: 'white'}
         },
         25: {
-            costBase() { return new Decimal(15) },
+            costBase() { return new Decimal(9) },
             costGrowth() { return new Decimal(3) },
             purchaseLimit() { return new Decimal(100) },
             currency() { return player.mdb.exhalation},
@@ -604,7 +604,7 @@ addLayer("mdb", {
             style: { width: '225px', height: '150px', backgroundColor: '#421', color: 'white'}
         },
         26: {
-            costBase() { return new Decimal(250) },
+            costBase() { return new Decimal(25) },
             costGrowth() { return new Decimal(5) },
             purchaseLimit() { return new Decimal(100) },
             currency() { return player.mdb.exhalation},
