@@ -1521,21 +1521,22 @@ addLayer("mse", {
             purchaseLimit() { return new Decimal(10) },
             currency() { return player.mse.sourceEnergy},
             pay(amt) { player.mse.sourceEnergy = this.currency().sub(amt) },
-            effect(x) {return getBuyableAmount(this.layer, this.id).div(10).add(1)},
+            effect(x) {return getBuyableAmount(this.layer, this.id).div(20).add(1)},
             unlocked() { return true },
             cost(x) { return this.costGrowth().pow(x || getBuyableAmount(this.layer, this.id)).mul(this.costBase()) },
             canAfford() { return this.currency().gte(this.cost()) && Decimal.gt(player.mse.buyables["ci2"], 0)},
             branches: ["ci2"],
             display() {
                 return "<div class='innerContainer' style='width:106px;height:50px;border-bottom:1px solid white'>\
-                    Gain +0.1 concentration per second\
+                    Gain +0.05 concentration per second\
                     <div style='width:1px;height:calc(100% - 3px);background:white;margin-top:3px'></div><h3 style='padding:2px;margin:2px'>" + formatShortWhole(getBuyableAmount(this.layer, this.id)) + "<hr style='width:20px'>" + formatShortWhole(this.purchaseLimit()) + "</h3></div><div class='innerContainer' style='width:106px;height:30px;border-bottom:1px solid white'><span>\
-                    Currently: +" + formatSimple(tmp[this.layer].buyables[this.id].effect.sub(1)) + "/s<br>" +
-                    "Next: +" + formatSimple(getBuyableAmount(this.layer, this.id).add(1).div(10)) + "/s\n\
+                    Currently: +" + formatSimple(tmp[this.layer].buyables[this.id].effect.sub(1), 2) + "/s<br>" +
+                    "Next: +" + formatSimple(getBuyableAmount(this.layer, this.id).add(1).div(20), 2) + "/s\n\
                     </span></div><div class='innerContainer' style='width:106px;height:30px'>\
                     Cost: " + formatSimple(tmp[this.layer].buyables[this.id].cost) + "<br>Source Energy\
                     </div>"
             },
+            tooltip: "Effected by concentration modifiers",
             buy(mult) {
                 if (mult != true) {
                     let buyonecost = new Decimal(this.costGrowth()).pow(getBuyableAmount(this.layer, this.id)).mul(this.costBase())

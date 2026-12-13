@@ -69,31 +69,36 @@ addLayer("mdb", {
             let prev = player.mdb.breath
             player.mdb.breath = player.mdb.breath.add(delta)
 
-            let cyclesPast = Decimal.div(delta, player.mdb.breathCap).floor()
-            player.mdb.breath = player.mdb.breath.sub(cyclesPast.mul(player.mdb.breathCap))
+            if (player.mcu.mantraSelected[3] != 3) {
+                let cyclesPast = Decimal.div(delta, player.mdb.breathCap).floor()
+                player.mdb.breath = player.mdb.breath.sub(cyclesPast.mul(player.mdb.breathCap))
 
-            // Temporary variables to prevent weird conflicts
-            let currChange = [new Decimal(0), new Decimal(0)]
+                // Temporary variables to prevent weird conflicts
+                let currChange = [new Decimal(0), new Decimal(0)]
 
-            if (Decimal.gte(cyclesPast, 1)) {
-                let half = player.mdb.breathCap.div(2)
-                currChange[0] = currChange[0].add(player.mdb.inhalationGain.mul(cyclesPast).mul(half).mul(Decimal.sub(1, player.mdb.decayRate)))
-                currChange[1] = currChange[1].add(player.mdb.exhalationGain.mul(cyclesPast).mul(half).mul(Decimal.sub(1, player.mdb.decayRate)))
-            }
+                if (Decimal.gte(cyclesPast, 1)) {
+                    let half = player.mdb.breathCap.div(2)
+                    currChange[0] = currChange[0].add(player.mdb.inhalationGain.mul(cyclesPast).mul(half).mul(Decimal.sub(1, player.mdb.decayRate)))
+                    currChange[1] = currChange[1].add(player.mdb.exhalationGain.mul(cyclesPast).mul(half).mul(Decimal.sub(1, player.mdb.decayRate)))
+                }
 
-            if (Decimal.gt(cyclesPast, 0)) {
-                let firstSeg = layers.mdb.remainderCheck(Decimal.modulo(prev, player.mdb.breathCap), player.mdb.breathCap)
-                let secondSeg = layers.mdb.remainderCheck(new Decimal(0), Decimal.modulo(player.mdb.breath, player.mdb.breathCap))
-                currChange[0] = currChange[0].add(firstSeg[0]).add(secondSeg[0])
-                currChange[1] = currChange[1].add(firstSeg[1]).add(secondSeg[1])
+                if (Decimal.gt(cyclesPast, 0)) {
+                    let firstSeg = layers.mdb.remainderCheck(Decimal.modulo(prev, player.mdb.breathCap), player.mdb.breathCap)
+                    let secondSeg = layers.mdb.remainderCheck(new Decimal(0), Decimal.modulo(player.mdb.breath, player.mdb.breathCap))
+                    currChange[0] = currChange[0].add(firstSeg[0]).add(secondSeg[0])
+                    currChange[1] = currChange[1].add(firstSeg[1]).add(secondSeg[1])
+                } else {
+                    let seg = layers.mdb.remainderCheck(Decimal.modulo(prev, player.mdb.breathCap), Decimal.modulo(player.mdb.breath, player.mdb.breathCap))
+                    currChange[0] = currChange[0].add(seg[0])
+                    currChange[1] = currChange[1].add(seg[1])
+                }
+
+                player.mdb.inhalation = player.mdb.inhalation.add(currChange[0]).max(0)
+                player.mdb.exhalation = player.mdb.exhalation.add(currChange[1]).max(0)
             } else {
-                let seg = layers.mdb.remainderCheck(Decimal.modulo(prev, player.mdb.breathCap), Decimal.modulo(player.mdb.breath, player.mdb.breathCap))
-                currChange[0] = currChange[0].add(seg[0])
-                currChange[1] = currChange[1].add(seg[1])
+                player.mdb.inhalation = player.mdb.inhalationGain.mul(player.mcu.mantraEffects[43])
+                player.mdb.exhalation = player.mdb.exhalationGain.mul(player.mcu.mantraEffects[43])
             }
-
-            player.mdb.inhalation = player.mdb.inhalation.add(currChange[0]).max(0)
-            player.mdb.exhalation = player.mdb.exhalation.add(currChange[1]).max(0)
             if (player.mdb.breath.gt(player.mdb.breathCap)) player.mdb.breath = new Decimal(0)
         }
     },
@@ -679,16 +684,26 @@ addLayer("mdb", {
                     ["style-column", [
                         ["raw-html", () => {return "You Have " + formatSimple(player.mdb.inhalation) + " Inhalation"}, {color: "white", fontSize: "18px", fontFamily: "monospace"}],
                         ["raw-html", () => {
-                            let currGain = player.mdb.breath.lt(player.mdb.breathCap.div(2)) ? player.mdb.inhalationGain : player.mdb.inhalationGain.mul(player.mdb.decayRate).mul(-1)
+                            let currGain = (player.mcu.mantraSelected[3] != 3 && player.mdb.breath.lt(player.mdb.breathCap.div(2))) ? player.mdb.inhalationGain : player.mdb.inhalationGain.mul(player.mdb.decayRate).mul(-1)
                             return currGain.gt(0) ? "(+" + formatSimple(currGain) + "/s)" : "(" + formatSimple(currGain) + "/s)"
-                        }, () => {let look = {color: "white", fontSize: "18px", fontFamily: "monospace"};if (player.mdb.breath.gt(player.mdb.breathCap.div(2))) look.color = "#fbb";return look}],
+                        }, () => {
+                            let look = {color: "white", fontSize: "18px", fontFamily: "monospace"}
+                            if (player.mdb.breath.gt(player.mdb.breathCap.div(2))) look.color = "#fbb"
+                            if (player.mcu.mantraSelected[3] == 3) look.color = "gray"
+                            return look
+                        }],
                     ], {width: "348px", height: "77px", borderRight: "3px solid #556"}],
                     ["style-column", [
                         ["raw-html", () => {return "You Have " + formatSimple(player.mdb.exhalation) + " Exhalation"}, {color: "white", fontSize: "18px", fontFamily: "monospace"}],
                         ["raw-html", () => {
-                            let currGain = player.mdb.breath.gt(player.mdb.breathCap.div(2)) ? player.mdb.exhalationGain : player.mdb.exhalationGain.mul(player.mdb.decayRate).mul(-1)
+                            let currGain = (player.mcu.mantraSelected[3] != 3 && player.mdb.breath.gt(player.mdb.breathCap.div(2))) ? player.mdb.exhalationGain : player.mdb.exhalationGain.mul(player.mdb.decayRate).mul(-1)
                             return currGain.gt(0) ? "(+" + formatSimple(currGain) + "/s)" : "(" + formatSimple(currGain) + "/s)"
-                        }, () => {let look = {color: "white", fontSize: "18px", fontFamily: "monospace"};if (player.mdb.breath.lt(player.mdb.breathCap.div(2))) look.color = "#fbb";return look}],
+                        }, () => {
+                            let look = {color: "white", fontSize: "18px", fontFamily: "monospace"}
+                            if (player.mdb.breath.lt(player.mdb.breathCap.div(2))) look.color = "#fbb"
+                            if (player.mcu.mantraSelected[3] == 3) look.color = "gray"
+                            return look
+                        }],
                     ], {width: "349px", height: "77px"}],
             ], {width: "700px", height: "77px", background: "#5566", borderBottom: "3px solid #556", borderRadius: "17px 17px 0 0"}],
             ["bar", "breath"],

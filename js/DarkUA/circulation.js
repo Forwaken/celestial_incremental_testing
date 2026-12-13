@@ -15,6 +15,7 @@ addLayer("mci", {
         concentrateHigh: 60,
         concentrateBuff: new Decimal(1),
         concentrateCap: new Decimal(50),
+        concentrateMult: new Decimal(1),
 
         flow: new Decimal(0),
         flowGain: new Decimal(1),
@@ -71,6 +72,7 @@ addLayer("mci", {
         player.mci.flowGain = player.mci.flowGain.mul(buyableEffect("mse", "ci6"))
         player.mci.flowGain = player.mci.flowGain.mul(buyableEffect("mdb", 26))
         player.mci.flowGain = player.mci.flowGain.mul(buyableEffect("mci", 13))
+        if (player.mcu.mantraSelected[1] == 3) player.mci.flowGain = player.mci.flowGain.mul(player.mcu.mantraEffects[23])
 
         // Concentrating
         player.mci.concentrateCap = new Decimal(30)
@@ -78,10 +80,15 @@ addLayer("mci", {
         if (player.mcu.mantraSelected[1] == 2) player.mci.concentrateCap = player.mci.concentrateCap.add(player.mcu.mantraEffects[22].sub(1))
         player.mci.concentrateCap = player.mci.concentrateCap.add(buyableEffect("mdb", 16).sub(1))
 
-        let concentrateChange = player.mci.concentrateBuff.div(200).max(0.05).mul("-1")
-        concentrateChange = concentrateChange.add(buyableEffect("mse", "ci4").sub(1))
+        player.mci.concentrateMult = new Decimal(1)
+        if (hasUpgrade("mcu", 15)) player.mci.concentrateMult = player.mci.concentrateMult.mul(2)
+        player.mci.concentrateMult = player.mci.concentrateMult.mul(buyableEffect("mse", "ci2"))
+        if (player.mcu.mantraSelected[1] == 3) player.mci.concentrateMult = player.mci.concentrateMult.div(2)
 
-        if (player.mci.concentrateBuff.gt(0)) player.mci.concentrateBuff = player.mci.concentrateBuff.add(concentrateChange.mul(delta)).max(0).min(player.mci.concentrateCap)
+        let concentrateChange = player.mci.concentrateBuff.div(200).max(0.05).mul("-1")
+        concentrateChange = concentrateChange.add(buyableEffect("mse", "ci4").sub(1).mul(player.mci.concentrateMult))
+
+        if (player.mci.concentrateBuff.gte(0)) player.mci.concentrateBuff = player.mci.concentrateBuff.add(concentrateChange.mul(delta)).max(0).min(player.mci.concentrateCap)
 
         // Circulation Speed
         player.mci.circSpeed = new Decimal(1)
@@ -98,6 +105,7 @@ addLayer("mci", {
         let circDiv = new Decimal(1)
         circDiv = circDiv.mul(buyableEffect("mse", "ci5"))
         circDiv = circDiv.mul(buyableEffect("mdb", 15))
+        if (player.mcu.mantraSelected[1] == 3) circDiv = circDiv.mul(player.mcu.mantraEffects[23].pow(0.8))
 
         player.mci.circMax = new Decimal(5).add(player.mci.flow.div(10)).div(circDiv)
         if (player.mci.circCurrent.gte(player.mci.circMax)) {
@@ -106,9 +114,10 @@ addLayer("mci", {
             player.mci.flow = player.mci.flow.add(player.mci.flowGain.mul(mult))
             if (player.mci.flow.gt(player.mci.highestFlow)) player.mci.highestFlow = player.mci.flow
 
-            let start = (Math.random() * 70) + 5
+            let gap = 20
+            let start = (Math.random() * (90-gap)) + 5
             player.mci.concentrateLow = start
-            player.mci.concentrateHigh = start + 20
+            player.mci.concentrateHigh = start + gap
         }
 
         // Flow Effects
@@ -145,21 +154,19 @@ addLayer("mci", {
             unlocked: true,
             canClick: true,
             onClick() {
-                let effectiveness = 2
-                if (hasUpgrade("mcu", 15)) effectiveness *= 2
-                effectiveness = effectiveness *= buyableEffect("mse", "ci2").toNumber()
                 let currPercent = player.mci.circCurrent.div(player.mci.circMax).mul(100)
                 if (currPercent.gte(player.mci.concentrateLow) && currPercent.lte(player.mci.concentrateHigh)) {
-                    player.mci.concentrateBuff = player.mci.concentrateBuff.add(effectiveness).min(player.mci.concentrateCap)
+                    player.mci.concentrateBuff = player.mci.concentrateBuff.add(player.mci.concentrateMult.mul(2)).min(player.mci.concentrateCap)
                     player.mci.circCurrent = new Decimal(0)
                     player.mci.flow = player.mci.flow.add(player.mci.flowGain)
                     if (player.mci.flow.gt(player.mci.highestFlow)) player.mci.highestFlow = player.mci.flow
 
-                    let start = (Math.random() * 70) + 5
+                    let gap = 20
+                    let start = (Math.random() * (90-gap)) + 5
                     player.mci.concentrateLow = start
-                    player.mci.concentrateHigh = start + 20
+                    player.mci.concentrateHigh = start + gap
                 } else {
-                    player.mci.concentrateBuff = player.mci.concentrateBuff.sub(effectiveness/5).max(0)
+                    player.mci.concentrateBuff = player.mci.concentrateBuff.sub(player.mci.concentrateMult.div(2)).max(0)
                 }
             },
             style: {width: "600px", minHeight: "103px", paddingTop: "10px", background: "#253626", color: "white", lineHeight: "1", border: "3px solid #446346", borderRadius: "0", borderTopLeftRadius: "297px 97px", borderTopRightRadius: "297px 97px"},

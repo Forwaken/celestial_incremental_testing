@@ -46,13 +46,16 @@ addLayer("mcu", {
 
         player.mcu.mantraEffects[11] = player.mse.ki.add(1).log(10).add(1).pow(mantraPower)
         player.mcu.mantraEffects[12] = player.mse.miasma.add(player.mse.tempMiasma).add(1).log(2).add(1).pow(mantraPower)
-        player.mcu.mantraEffects[13] = player.mme.meridianTotal.pow(0.7).div(5).add(1).pow(mantraPower).sub(1)
-        player.mcu.mantraEffects[21] = player.mci.flow.add(1).log(10).div(2).add(1).pow(mantraPower)
+        player.mcu.mantraEffects[13] = player.mme.meridianTotal.pow(0.7).div(2).add(1).pow(mantraPower).sub(1)
+        player.mcu.mantraEffects[21] = player.mci.flow.add(1).log(5).div(3).add(1).pow(mantraPower)
         player.mcu.mantraEffects[22] = player.mci.flow.add(1).log(5).add(1).pow(mantraPower)
+        player.mcu.mantraEffects[23] = player.mci.flow.add(1).log(5).div(4).add(1).pow(mantraPower)
         player.mcu.mantraEffects[31] = player.mme.meridianTotal.pow(0.7).div(20).add(1).pow(mantraPower)
         player.mcu.mantraEffects[32] = player.mme.meridianTotal.pow(0.7).div(15).add(1).pow(mantraPower)
-        player.mcu.mantraEffects[41] = player.mdb.exhalation.mul(player.mdb.exhalation).add(1).log(5).div(10).add(1).pow(mantraPower)
-        player.mcu.mantraEffects[42] = player.mdb.exhalation.mul(player.mdb.exhalation).add(1).log(10).div(100).add(1).pow(mantraPower)
+        player.mcu.mantraEffects[33] = player.mme.meridianTotal.pow(0.8).div(2).add(1).pow(mantraPower)
+        player.mcu.mantraEffects[41] = player.mdb.inhalation.mul(player.mdb.exhalation).add(1).log(5).div(10).add(1).pow(mantraPower)
+        player.mcu.mantraEffects[42] = player.mdb.inhalation.mul(player.mdb.exhalation).add(1).log(10).div(100).add(1).pow(mantraPower)
+        player.mcu.mantraEffects[43] = player.mse.ki.add(1).log(5).add(1).pow(mantraPower)
     },
     clickables: {
         11: {
@@ -63,7 +66,7 @@ addLayer("mcu", {
                 player.mcu.mantraSelected[0] = 1
             },
             style() {
-                let look = {width: "225px", minHeight: "100px", borderRadius: "15px", color: "white", border: "3px solid #735307", margin: "5px"}
+                let look = {width: "225px", minHeight: "120px", borderRadius: "15px", color: "white", border: "3px solid #735307", margin: "5px"}
                 !this.canClick() ? look.backgroundColor =  "#433004" : look.backgroundColor = "black"
                 return look
             },
@@ -76,20 +79,20 @@ addLayer("mcu", {
                 player.mcu.mantraSelected[0] = 2
             },
             style() {
-                let look = {width: "225px", minHeight: "100px", borderRadius: "15px", color: "white", border: "3px solid #735307", margin: "5px"}
+                let look = {width: "225px", minHeight: "120px", borderRadius: "15px", color: "white", border: "3px solid #735307", margin: "5px"}
                 !this.canClick() ? look.backgroundColor =  "#433004" : look.backgroundColor = "black"
                 return look
             },
         },
         13: {
-            title() { return "<h3>Mantra 1:3</h3><hr style='width:200px;border:1px solid white'><small>Boost base Ki based on total meridian level magnitudes</small><br>Currently: +" + formatSimple(player.mcu.mantraEffects[13], 2) },
+            title() { return "<h3>Mantra 1:3</h3><hr style='width:200px;border:1px solid white'>Boost base Ki based on total meridian level magnitudes<br>Currently: +" + formatSimple(player.mcu.mantraEffects[13], 2) },
             canClick() { return player.mcu.mantraSelected[0] != 3},
             unlocked() { return hasUpgrade("mcu", 25) },
             onClick() {
                 player.mcu.mantraSelected[0] = 3
             },
             style() {
-                let look = {width: "225px", minHeight: "100px", borderRadius: "15px", color: "white", border: "3px solid #735307", margin: "5px"}
+                let look = {width: "225px", minHeight: "120px", borderRadius: "15px", color: "white", border: "3px solid #735307", margin: "5px"}
                 !this.canClick() ? look.backgroundColor =  "#433004" : look.backgroundColor = "black"
                 return look
             },
@@ -102,39 +105,52 @@ addLayer("mcu", {
                 player.mcu.mantraSelected[1] = 1
             },
             style() {
-                let look = {width: "225px", minHeight: "100px", borderRadius: "15px", color: "white", border: "3px solid #735307", margin: "5px"}
+                let look = {width: "225px", minHeight: "120px", borderRadius: "15px", color: "white", border: "3px solid #735307", margin: "5px"}
                 !this.canClick() ? look.backgroundColor =  "#433004" : look.backgroundColor = "black"
                 return look
             },
         },
         22: {
-            title() { return "<h3>Mantra 2:2</h3><hr style='width:200px;border:1px solid white'><small>Boost Concentration cap based on Flow</small><br>Currently: +" + formatSimple(player.mcu.mantraEffects[22].sub(1)) },
+            title() { return "<h3>Mantra 2:2</h3><hr style='width:200px;border:1px solid white'>Boost Concentration cap based on Flow<br>Currently: +" + formatSimple(player.mcu.mantraEffects[22].sub(1)) },
             canClick() { return player.mcu.mantraSelected[1] != 2},
             unlocked() { return true },
             onClick() {
                 player.mcu.mantraSelected[1] = 2
             },
             style() {
-                let look = {width: "225px", minHeight: "100px", borderRadius: "15px", color: "white", border: "3px solid #735307", margin: "5px"}
+                let look = {width: "225px", minHeight: "120px", borderRadius: "15px", color: "white", border: "3px solid #735307", margin: "5px"}
+                !this.canClick() ? look.backgroundColor =  "#433004" : look.backgroundColor = "black"
+                return look
+            },
+        },
+        23: {
+            title() { return "<h3>Mantra 2:3</h3><hr style='width:200px;border:1px solid white'><small>Boost Flow and Reduce Circ. Req. based on Flow, but half Concentration gain</small><br>Currently: x" + formatSimple(player.mcu.mantraEffects[23]) + ", /" + formatSimple(player.mcu.mantraEffects[23].pow(0.8)) },
+            canClick() { return player.mcu.mantraSelected[1] != 3},
+            unlocked() { return hasUpgrade("mcu", 25) },
+            onClick() {
+                player.mcu.mantraSelected[1] = 3
+            },
+            style() {
+                let look = {width: "225px", minHeight: "120px", borderRadius: "15px", color: "white", border: "3px solid #735307", margin: "5px"}
                 !this.canClick() ? look.backgroundColor =  "#433004" : look.backgroundColor = "black"
                 return look
             },
         },
         31: {
-            title() { return "<h3>Mantra 3:1</h3><hr style='width:200px;border:1px solid white'><small>Reduce meridian requirements based on total meridian level magnitudes</small><br>Currently: /" + formatSimple(player.mcu.mantraEffects[31], 2) },
+            title() { return "<h3>Mantra 3:1</h3><hr style='width:200px;border:1px solid white'>Reduce meridian req's based on total meridian level magnitudes<br>Currently: /" + formatSimple(player.mcu.mantraEffects[31], 2) },
             canClick() { return player.mcu.mantraSelected[2] != 1},
             unlocked() { return hasUpgrade("mcu", 18) },
             onClick() {
                 player.mcu.mantraSelected[2] = 1
             },
             style() {
-                let look = {width: "225px", minHeight: "100px", borderRadius: "15px", color: "white", border: "3px solid #735307", margin: "5px"}
+                let look = {width: "225px", minHeight: "120px", borderRadius: "15px", color: "white", border: "3px solid #735307", margin: "5px"}
                 !this.canClick() ? look.backgroundColor =  "#433004" : look.backgroundColor = "black"
                 return look
             },
         },
         32: {
-            title() { return "<h3>Mantra 3:2</h3><hr style='width:200px;border:1px solid white'><small>Reduce miasma cap penalty based on total meridian level magnitudes</small><br>Currently: /" + formatSimple(player.mcu.mantraEffects[32], 2) },
+            title() { return "<h3>Mantra 3:2</h3><hr style='width:200px;border:1px solid white'>Reduce miasma cap penalty based on total meridian level magnitudes<br>Currently: /" + formatSimple(player.mcu.mantraEffects[32], 2) },
             tooltip: "Miasma rounds to the nearest tenth",
             canClick() { return player.mcu.mantraSelected[2] != 2},
             unlocked() { return hasUpgrade("mcu", 18) },
@@ -142,33 +158,67 @@ addLayer("mcu", {
                 player.mcu.mantraSelected[2] = 2
             },
             style() {
-                let look = {width: "225px", minHeight: "100px", borderRadius: "15px", color: "white", border: "3px solid #735307", margin: "5px"}
+                let look = {width: "225px", minHeight: "120px", borderRadius: "15px", color: "white", border: "3px solid #735307", margin: "5px"}
+                !this.canClick() ? look.backgroundColor =  "#433004" : look.backgroundColor = "black"
+                return look
+            },
+        },
+        33: {
+            title() { return "<h3>Mantra 3:3</h3><hr style='width:200px;border:1px solid white'>Reduce meridian ki req's based on total meridian level magnitudes<br>Currently: /" + formatSimple(player.mcu.mantraEffects[33]) },
+            canClick() { return player.mcu.mantraSelected[2] != 3},
+            unlocked() { return hasUpgrade("mcu", 18) && hasUpgrade("mcu", 25) },
+            onClick() {
+                player.mcu.mantraSelected[2] = 3
+            },
+            style() {
+                let look = {width: "225px", minHeight: "120px", borderRadius: "15px", color: "white", border: "3px solid #735307", margin: "5px"}
                 !this.canClick() ? look.backgroundColor =  "#433004" : look.backgroundColor = "black"
                 return look
             },
         },
         41: {
-            title() { return "<h3>Mantra 3:1</h3><hr style='width:200px;border:1px solid white'><small>Boost breath currencies based on breath currencies</small><br>Currently: x" + formatSimple(player.mcu.mantraEffects[41], 2) },
+            title() { return "<h3>Mantra 4:1</h3><hr style='width:200px;border:1px solid white'>Boost breath currencies based on breath currencies<br>Currently: x" + formatSimple(player.mcu.mantraEffects[41], 2) },
             canClick() { return player.mcu.mantraSelected[3] != 1},
             unlocked() { return hasUpgrade("mcu", 23) },
             onClick() {
+                if (player.mcu.mantraSelected[3] == 3) {player.mdb.inhalation = new Decimal(0); player.mdb.exhalation = new Decimal(0)}
                 player.mcu.mantraSelected[3] = 1
             },
             style() {
-                let look = {width: "225px", minHeight: "100px", borderRadius: "15px", color: "white", border: "3px solid #735307", margin: "5px"}
+                let look = {width: "225px", minHeight: "120px", borderRadius: "15px", color: "white", border: "3px solid #735307", margin: "5px"}
                 !this.canClick() ? look.backgroundColor =  "#433004" : look.backgroundColor = "black"
                 return look
             },
         },
         42: {
-            title() { return "<h3>Mantra 3:2</h3><hr style='width:200px;border:1px solid white'><small>Reduce deep breathing decay based on breath currencies</small><br>Currently: -" + formatSimple(player.mcu.mantraEffects[42].sub(1).mul(100)) + "%" },
+            title() { return "<h3>Mantra 4:2</h3><hr style='width:200px;border:1px solid white'>Reduce deep breathing decay based on breath currencies<br>Currently: -" + formatSimple(player.mcu.mantraEffects[42].sub(1).mul(100)) + "%" },
             canClick() { return player.mcu.mantraSelected[3] != 2},
             unlocked() { return hasUpgrade("mcu", 23) },
             onClick() {
+                if (player.mcu.mantraSelected[3] == 3) {player.mdb.inhalation = new Decimal(0); player.mdb.exhalation = new Decimal(0)}
                 player.mcu.mantraSelected[3] = 2
             },
             style() {
-                let look = {width: "225px", minHeight: "100px", borderRadius: "15px", color: "white", border: "3px solid #735307", margin: "5px"}
+                let look = {width: "225px", minHeight: "120px", borderRadius: "15px", color: "white", border: "3px solid #735307", margin: "5px"}
+                !this.canClick() ? look.backgroundColor =  "#433004" : look.backgroundColor = "black"
+                return look
+            },
+        },
+        43: {
+            title() { return "<h3>Mantra 4:3</h3><hr style='width:200px;border:1px solid white'>Lock breath currencies at x" + formatSimple(player.mcu.mantraEffects[43]) + " currency gain<br>[Based on Ki]" },
+            tooltip: "Unselecting Mantra 4:3 resets breath currencies",
+            canClick() { return player.mcu.mantraSelected[3] != 3},
+            unlocked() { return hasUpgrade("mcu", 23) && hasUpgrade("mcu", 25) },
+            onClick() {
+                let mantraMult = player.mcu.mantraSelected[3] == 1 ? player.mcu.mantraEffects[41] : 1
+                if (player.mdb.inhalation.lt(player.mdb.inhalationGain.mul(player.mcu.mantraEffects[43]).div(mantraMult)) && player.mdb.exhalation.lt(player.mdb.exhalationGain.mul(player.mcu.mantraEffects[43]).div(mantraMult))) {
+                    player.mcu.mantraSelected[3] = 3
+                } else if (confirm("A breath currency is above the lock rate. Are you sure you want to lock breath currencies?")) {
+                    player.mcu.mantraSelected[3] = 3
+                }
+            },
+            style() {
+                let look = {width: "225px", minHeight: "120px", borderRadius: "15px", color: "white", border: "3px solid #735307", margin: "5px"}
                 !this.canClick() ? look.backgroundColor =  "#433004" : look.backgroundColor = "black"
                 return look
             },
@@ -443,7 +493,7 @@ addLayer("mcu", {
         25: {
             fullDisplay() {
                 return "<h3>More Mantras</h3><br>" +
-                    "Unlock a 3rd mantra for each type<br>[COMING SOON]<br><br>" +
+                    "Unlock a 3rd mantra for each type<br><br>" +
                     "Cost: " + formatShortWhole(tmp[this.layer].upgrades[this.id].cost) + " Ki<br>" +
                     "Penalty: +7 Miasma"
             },
@@ -479,7 +529,7 @@ addLayer("mcu", {
         27: {
             fullDisplay() {
                 return "<h3>Harder Hara</h3><br>" +
-                    "Boost Ki by ^1.01 per hara level<br>" +
+                    "Boost Ki by +^1.005 per hara level<br>" +
                     "Currently: ^" + formatSimple(upgradeEffect(this.layer, this.id), 3) + "<br><br>" +
                     "Cost: " + formatShortWhole(tmp[this.layer].upgrades[this.id].cost) + " Ki<br>" +
                     "Penalty: +8 Miasma"
@@ -489,7 +539,7 @@ addLayer("mcu", {
             onPurchase() {player.mse.miasma = player.mse.miasma.add(8);layers.mse.resetCheck()},
             currencyLocation() { return player.mse },
             currencyInternalName: "ki",
-            effect() {return Decimal.pow(1.01, player.mme.meridian[0].level)},
+            effect() {return player.mme.meridian[0].level.div(200).add(1)},
             style() {
                 let look = {width: "130px", borderRadius: "15px", color: "white", border: "2px solid #735307", margin: "2px"}
                 hasUpgrade(this.layer, this.id) ? look.backgroundColor = "#1a3b0f" : !canAffordUpgrade(this.layer, this.id) ? look.backgroundColor =  "#361e1e" : look.backgroundColor = "black"
@@ -547,19 +597,31 @@ addLayer("mcu", {
                     ["blank", "10px"],
                     ["style-column", [
                         ["raw-html", "Mantras", {color: "white", fontSize: "24px", fontFamily: "monospace"}],
-                    ], {width: "755px", height: "40px", background: "#b8860b44", border: "3px solid #735307", borderRadius: "15px 15px 0 0", marginBottom: "-3px"}],
+                    ], () =>{
+                        let look = {width: "755px", height: "40px", background: "#b8860b44", border: "3px solid #735307", borderRadius: "15px 15px 0 0", marginBottom: "-3px"}
+                        if (!hasUpgrade("mcu", 25)) look.width = "535px"
+                        return look
+                    }],
                     ["style-column", [
                         ["blank", "5px"],
-                        ["style-row", [["clickable", 11], ["clickable", 12], ["clickable", 13]], {width: "755px"}],
+                        ["style-row", [["clickable", 11], ["clickable", 12], ["clickable", 13]], () => {return hasUpgrade("mcu", 25) ? {width: "755px"} : {width: "535px"}}],
                         ["style-row", [["clickable", 21], ["clickable", 22], ["clickable", 23]], {borderTop: "3px solid #503a04"}],
                         ["style-row", [["clickable", 31], ["clickable", 32], ["clickable", 33]], () => {return hasUpgrade("mcu", 18) ? {borderTop: "3px solid #503a04"} : {display: "none !important"}}],
                         ["style-row", [["clickable", 41], ["clickable", 42], ["clickable", 43]], () => {return hasUpgrade("mcu", 23) ? {borderTop: "3px solid #503a04"} : {display: "none !important"}}],
                         ["blank", "5px"],
-                    ], {width: "755px", background: "#b8860b11", border: "3px solid #735307"}],
+                    ], () => {
+                        let look = {width: "755px", background: "#b8860b11", border: "3px solid #735307"}
+                        if (!hasUpgrade("mcu", 25)) look.width = "535px"
+                        return look
+                    }],
                     ["style-column", [
                         ["raw-html", "You can activate one mantra from each row", {color: "white", fontSize: "16px", fontFamily: "monospace"}],
                         ["raw-html", "Swapping mantras does not reset anything", {color: "white", fontSize: "16px", fontFamily: "monospace"}],
-                    ], {width: "755px", height: "40px", background: "#b8860b44", border: "3px solid #735307", borderRadius: "0 0 15px 15px", marginTop: "-3px"}],
+                    ], () => {
+                        let look = {width: "755px", height: "40px", background: "#b8860b44", border: "3px solid #735307", borderRadius: "0 0 15px 15px", marginTop: "-3px"}
+                        if (!hasUpgrade("mcu", 25)) look.width = "535px"
+                        return look
+                    }],
                 ],
             },
         },
