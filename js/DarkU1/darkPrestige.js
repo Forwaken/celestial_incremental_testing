@@ -50,7 +50,7 @@
         player.dp.prestigePointsToGet = player.dp.prestigePointsToGet.mul(buyableEffect("dv", 14))
         player.dp.prestigePointsToGet = player.dp.prestigePointsToGet.mul(buyableEffect("dgj", 12))
         player.dp.prestigePointsToGet = player.dp.prestigePointsToGet.mul(levelableEffect("car", 403)[0])
-        player.dp.prestigePointsToGet = player.dp.prestigePointsToGet.mul(player.mme.meridian[6].effect[1])
+        player.dp.prestigePointsToGet = player.dp.prestigePointsToGet.mul(player.mme.meridian[9].effect[1])
 
         //power
         if (player.pet.legPetTimers[0].active) player.dp.prestigePointsToGet = player.dp.prestigePointsToGet.pow(0.8)

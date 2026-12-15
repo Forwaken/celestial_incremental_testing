@@ -44,13 +44,13 @@ addLayer("mse", {
         player.mse.kiPerSec = player.mse.kiPerSec.add(buyableEffect("mse", "ki1").sub(1))
         player.mse.kiPerSec = player.mse.kiPerSec.add(buyableEffect("mse", "ki7").sub(1))
         if (player.mcu.mantraSelected[0] == 3) player.mse.kiPerSec = player.mse.kiPerSec.add(player.mcu.mantraEffects[13])
-        player.mse.kiPerSec = player.mse.kiPerSec.add(1).pow(buyableEffect("mdb", 14)).sub(1)
+        player.mse.kiPerSec = player.mse.kiPerSec.add(buyableEffect("mcl", 12).sub(1))
+        player.mse.kiPerSec = player.mse.kiPerSec.add(1).pow(buyableEffect("mdb", 14)).pow(buyableEffect("mcl", 14)).sub(1)
 
         if (hasMilestone("mci", 11)) player.mse.kiPerSec = player.mse.kiPerSec.mul(player.mci.flowEffects[0])
         if (hasMilestone("mci", 12)) player.mse.kiPerSec = player.mse.kiPerSec.mul(player.mci.flowEffects[1])
         player.mse.kiPerSec = player.mse.kiPerSec.mul(buyableEffect("mci", 11))
         if (player.mcu.mantraSelected[0] == 1) player.mse.kiPerSec = player.mse.kiPerSec.mul(player.mcu.mantraEffects[11])
-        if (player.mcu.mantraSelected[0] == 2) player.mse.kiPerSec = player.mse.kiPerSec.mul(player.mcu.mantraEffects[12])
         if (hasUpgrade("mcu", 12)) player.mse.kiPerSec = player.mse.kiPerSec.mul(upgradeEffect("mcu", 12))
         if (getBuyableAmount("mse", "gen1").gt(0)) player.mse.kiPerSec = player.mse.kiPerSec.mul(2)
         player.mse.kiPerSec = player.mse.kiPerSec.mul(buyableEffect("mse", "ki2"))
@@ -65,10 +65,13 @@ addLayer("mse", {
         player.mse.kiPerSec = player.mse.kiPerSec.mul(buyableEffect("mdb", 24))
         player.mse.kiPerSec = player.mse.kiPerSec.mul(buyableEffect("mse", "ki4"))
         player.mse.kiPerSec = player.mse.kiPerSec.mul(buyableEffect("mse", "ki5"))
+        player.mse.kiPerSec = player.mse.kiPerSec.mul(buyableEffect("mcl", 11))
         
         player.mse.kiPerSec = player.mse.kiPerSec.pow(buyableEffect("mse", "ki6"))
         if (hasUpgrade("mcu", 27)) player.mse.kiPerSec = player.mse.kiPerSec.pow(upgradeEffect("mcu", 27))
+        player.mse.kiPerSec = player.mse.kiPerSec.pow(buyableEffect("mcl", 15))
 
+        player.mse.kiPerSec = player.mse.kiPerSec.mul(player.mcu.tickspeed)
         if (player.sma.inStarmetalChallenge && player.dotf.miasmata) player.mse.ki = player.mse.ki.add(player.mse.kiPerSec.mul(delta))
         if (player.mse.ki.gt(player.mse.highestKi)) player.mse.highestKi = player.mse.ki
 
@@ -93,7 +96,6 @@ addLayer("mse", {
         player.mse.miasmaCap = player.mse.miasmaCap.add(buyableEffect("mse", "mia1").sub(1))
         player.mse.miasmaCap = player.mse.miasmaCap.add(buyableEffect("mse", "mia3").sub(1))
         if (hasMilestone("mci", 14)) player.mse.miasmaCap = player.mse.miasmaCap.add(player.mci.flowEffects[3].sub(1))
-        player.mse.miasmaCap = player.mse.miasmaCap.add(player.mcl.cleanseEffect)
         player.mse.miasmaCap = player.mse.miasmaCap.mul(buyableEffect("mse", "mia2"))
         player.mse.miasmaCap = player.mse.miasmaCap.mul(buyableEffect("mse", "mia4"))
         player.mse.miasmaCap = player.mse.miasmaCap.mul(buyableEffect("mse", "mia6"))
@@ -185,6 +187,16 @@ addLayer("mse", {
 
             for (let i in player.mdb.buyables) {
                 player.mdb.buyables[i] = new Decimal(0)
+            }
+
+            // Cleansing
+            player.mcl.cleanse = new Decimal(0)
+            player.mcl.cleanseGain = new Decimal(0)
+            player.mcl.highestCleanse = new Decimal(0)
+            player.mcl.keptMiasma = new Decimal(0)
+
+            for (let i in player.mcl.buyables) {
+                player.mcl.buyables[i] = new Decimal(0)
             }
             
             return true
@@ -858,7 +870,7 @@ addLayer("mse", {
             branches: ["gen5"],
             display() {
                 return "<div class='innerContainer' style='width:100px;height:74px;border-bottom:1px solid white;padding:3px'>\
-                    [PUT SOME BOOST RELATING TO CLEANSING HERE]\
+                    Boost cleanse gain by +100%\
                     </div><div class='innerContainer' style='width:106px;height:30px'>\
                     Cost: " + formatSimple(tmp[this.layer].buyables[this.id].cost) + "<br>Source Energy\
                     </div>"

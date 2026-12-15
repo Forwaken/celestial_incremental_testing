@@ -141,11 +141,11 @@ const MERIDIANS = {
         resource() {return [player.mme.meridian[2].level, player.mme.meridian[5].level]},
         resourceName: ["He:P Levels", "Pe:P Levels"],
         auto() {return buyableEffect("mse", "med2").sub(1)},
-        effect() {return [player.mme.meridian[6].level.pow(0.75).div(1.5).add(1), player.mme.meridian[6].level.pow(0.9).div(2).add(1)]},
+        effect() {return [player.mme.meridian[6].level.pow(0.75).div(1.5).add(1), player.mme.meridian[6].level.div(2).add(1).pow(1.5)]},
         effectDisplay() {
             let eff = this.effect()
             return "x" + formatSimple(eff[0], 2) + " Ki<small> [Next: x" + formatSimple(player.mme.meridian[6].level.add(player.mme.meridian[6].gain).pow(0.75).div(1.5).add(1), 2) + "]</small>" +
-                "<br>x" + formatSimple(eff[1]) + " Dark Prestige Points<small> [Next: x" + formatSimple(player.mme.meridian[6].level.add(player.mme.meridian[6].gain).pow(0.9).div(2).add(1)) + "]</small>"
+                "<br>/" + formatSimple(eff[1]) + " Pent Requirement<small> [Next: /" + formatSimple(player.mme.meridian[6].level.add(player.mme.meridian[6].gain).div(2).add(1).pow(1.5)) + "]</small>"
         },
         mBase: new Decimal(2),
         mScale: new Decimal(2), // mult increase per magnitude
@@ -194,13 +194,17 @@ const MERIDIANS = {
     },
     9: {
         name: "Small Intestine Point",
-        base: [new Decimal(3)],
-        scale: [new Decimal(1.3)],
+        base: [new Decimal(125)],
+        scale: [new Decimal(1.4)],
         resource() {return [player.mme.meridian[6].level]},
         resourceName: ["TB:P Levels"],
-        effect() {return [player.mme.meridian[9].level.pow(0.78).add(1), new Decimal(1)]},
-        effectDisplay() {return "x" + formatSimple(this.effect()[0], 2) + " Ki<small> [Next: x" + formatSimple(player.mme.meridian[9].level.add(player.mme.meridian[9].gain).pow(0.78).add(1), 2) + "]"},
-        mBase: new Decimal(3),
+        effect() {return [player.mme.meridian[9].level.pow(0.78).add(1), player.mme.meridian[9].level.pow(0.9).div(2).add(1)]},
+        effectDisplay() {
+            let eff = this.effect()
+            return "x" + formatSimple(eff[0], 2) + " Ki<small> [Next: x" + formatSimple(player.mme.meridian[9].level.add(player.mme.meridian[9].gain).pow(0.78).add(1), 2) + "]</small>" +
+                "<br>x" + formatSimple(eff[1]) + " Prestige Points<small> [Next: x" + formatSimple(player.mme.meridian[9].level.add(player.mme.meridian[9].gain).pow(0.9).div(2).add(1)) + "]</small>"
+        },
+        mBase: new Decimal(5),
         mScale: new Decimal(2.5), // mult increase per magnitude
         reset() {
             player.mse.ki = new Decimal(0)
@@ -214,13 +218,13 @@ const MERIDIANS = {
     10: {
         name: "Large Intestine Point",
         base: [new Decimal(4)],
-        scale: [new Decimal(1.4)],
+        scale: [new Decimal(1.5)],
         resource() {return [player.mme.meridian[9].level]},
         resourceName: ["SI:P Levels"],
         effect() {return [player.mme.meridian[10].level.pow(0.8).mul(1.2).add(1), new Decimal(1)]},
         effectDisplay() {return "x" + formatSimple(this.effect()[0], 2) + " Ki<small> [Next: x" + formatSimple(player.mme.meridian[10].level.add(player.mme.meridian[10].gain).pow(0.8).mul(1.2).add(1), 2) + "]"},
-        mBase: new Decimal(3.5),
-        mScale: new Decimal(3), // mult increase per magnitude
+        mBase: new Decimal(6),
+        mScale: new Decimal(2.8), // mult increase per magnitude
         reset() {
             player.mse.ki = new Decimal(0)
             player.mse.kiPerSec = new Decimal(0)
@@ -238,8 +242,8 @@ const MERIDIANS = {
         resourceName: ["SI:P Levels"],
         effect() {return [player.mme.meridian[11].level.pow(0.8).mul(1.2).add(1), new Decimal(1)]},
         effectDisplay() {return "x" + formatSimple(this.effect()[0], 2) + " Ki<small> [Next: x" + formatSimple(player.mme.meridian[11].level.add(player.mme.meridian[11].gain).pow(0.8).mul(1.2).add(1), 2) + "]"},
-        mBase: new Decimal(4),
-        mScale: new Decimal(4), // mult increase per magnitude
+        mBase: new Decimal(8),
+        mScale: new Decimal(3), // mult increase per magnitude
         reset() {
             player.mse.ki = new Decimal(0)
             player.mse.kiPerSec = new Decimal(0)
@@ -512,7 +516,7 @@ addLayer("mme", {
         player.mme.meridianKiDiv = new Decimal(1)
         player.mme.meridianKiDiv = player.mme.meridianKiDiv.mul(buyableEffect("mse", "me2"))
         if (hasUpgrade("mcu", 22)) player.mme.meridianKiDiv = player.mme.meridianKiDiv.mul(10)
-        if (player.mcu.mantraSelected[2] == 3) player.mme.meridianDiv = player.mme.meridianDiv.mul(player.mcu.mantraEffects[33])
+        if (player.mcu.mantraSelected[2] == 3) player.mme.meridianKiDiv = player.mme.meridianKiDiv.mul(player.mcu.mantraEffects[33])
 
         player.mme.penaltyDiv = new Decimal(1)
         if (player.mcu.mantraSelected[2] == 2) player.mme.penaltyDiv = player.mme.penaltyDiv.mul(player.mcu.mantraEffects[32])
@@ -870,9 +874,9 @@ addLayer("mme", {
                 let extCap = MERIDIANS[9].auto ? run(MERIDIANS[9].auto) : 0
                 return "<div style='height:5px'></div>SI:P<br><small style='font-size:12px'>" + formatShortWhole(player.mme.meridian[9].level) + "/<wbr>" + formatShortWhole(Decimal.pow(player.mme.baseCap, player.mme.meridian[9].cap.add(extCap)).floor()) + "</small>"
             },
-            tooltip() {return true ? "" : layers.mme.tooltipDisplay(9)},
+            tooltip() {return !hasUpgrade("mcu", 25) ? "" : layers.mme.tooltipDisplay(9)},
             canClick() {return player.mme.clickables[4] ? player.mme.meridian[9].gain.gt(0) && player.mse.ki.gt(0) : true},
-            unlocked() {return hasUpgrade("mcu", 28)},
+            unlocked() {return hasUpgrade("mcu", 25)},
             branches: [[106, "#4d1d1d"]],
             onClick() {
                 if (player.mme.clickables[4]) layers.mme.levelup(9)
@@ -892,9 +896,9 @@ addLayer("mme", {
                 let extCap = MERIDIANS[10].auto ? run(MERIDIANS[10].auto) : 0
                 return "<div style='height:5px'></div>LI:P<br><small style='font-size:12px'>" + formatShortWhole(player.mme.meridian[10].level) + "/<wbr>" + formatShortWhole(Decimal.pow(player.mme.baseCap, player.mme.meridian[10].cap.add(extCap)).floor()) + "</small>"
             },
-            tooltip() {return true ? "" : layers.mme.tooltipDisplay(10)},
+            tooltip() {return !hasUpgrade("mcu", 30) ? "" : layers.mme.tooltipDisplay(10)},
             canClick() {return player.mme.clickables[4] ? player.mme.meridian[10].gain.gt(0) && player.mse.ki.gt(0) : true},
-            unlocked() {return hasUpgrade("mcu", 28)},
+            unlocked() {return hasUpgrade("mcu", 30)},
             branches: [[109, "#4d1d1d"]],
             onClick() {
                 if (player.mme.clickables[4]) layers.mme.levelup(10)
@@ -914,9 +918,9 @@ addLayer("mme", {
                 let extCap = MERIDIANS[11].auto ? run(MERIDIANS[11].auto) : 0
                 return "<div style='height:5px'></div>Sp:P<br><small style='font-size:12px'>" + formatShortWhole(player.mme.meridian[11].level) + "/<wbr>" + formatShortWhole(Decimal.pow(player.mme.baseCap, player.mme.meridian[11].cap.add(extCap)).floor()) + "</small>"
             },
-            tooltip() {return true ? "" : layers.mme.tooltipDisplay(11)},
+            tooltip() {return !hasUpgrade("mcu", 30) ? "" : layers.mme.tooltipDisplay(11)},
             canClick() {return player.mme.clickables[4] ? player.mme.meridian[11].gain.gt(0) && player.mse.ki.gt(0) : true},
-            unlocked() {return hasUpgrade("mcu", 28)},
+            unlocked() {return hasUpgrade("mcu", 30)},
             branches: [[109, "#4d1d1d"]],
             onClick() {
                 if (player.mme.clickables[4]) layers.mme.levelup(11)
@@ -1215,9 +1219,12 @@ addLayer("mme", {
                 ["bt-clickable", 100], // Order is weird because CSS lmao
             ], {position: "relative", width: "700px", height: "560px", background: "radial-gradient(#be6eec00, #be6eec22)"}],
             ["style-row", [
+                ["raw-html", () => {return "You have " + formatSimple(player.mme.meridianTotal) + " total meridian level magnitudes"}, {color: "white", fontSize: "16px", fontFamily: "monospace"}],
+            ], {width: "700px", height: "37px", background: "#33172844", borderTop: "3px solid #853D89"}],
+            ["style-row", [
                 ["clickable", 3], ["style-row", [], {width: "3px", height: "37px", background: "#853D89"}], ["clickable", 4],
             ], {width: "700px", height: "37px", background: "#33172844", borderTop: "3px solid #853D89", borderRadius: "0 0 17px 17px"}],
-        ], {width: "700px", height: "800px", border: "3px solid #853D89", borderRadius: "20px"}],
+        ], {width: "700px", height: "840px", border: "3px solid #853D89", borderRadius: "20px"}],
         ["blank", "25px"],
     ],
     layerShown() { return hasUpgrade("mcu", 16) ? true : 'ghost' },

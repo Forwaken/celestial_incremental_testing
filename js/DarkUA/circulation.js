@@ -88,6 +88,7 @@ addLayer("mci", {
         let concentrateChange = player.mci.concentrateBuff.div(200).max(0.05).mul("-1")
         concentrateChange = concentrateChange.add(buyableEffect("mse", "ci4").sub(1).mul(player.mci.concentrateMult))
 
+        concentrateChange = concentrateChange.mul(player.mcu.tickspeed)
         if (player.mci.concentrateBuff.gte(0)) player.mci.concentrateBuff = player.mci.concentrateBuff.add(concentrateChange.mul(delta)).max(0).min(player.mci.concentrateCap)
 
         // Circulation Speed
@@ -99,6 +100,7 @@ addLayer("mci", {
         player.mci.circSpeed = player.mci.circSpeed.mul(buyableEffect("mse", "ci1"))
         player.mci.circSpeed = player.mci.circSpeed.mul(buyableEffect("mdb", 25))
 
+        player.mci.circSpeed = player.mci.circSpeed.mul(player.mcu.tickspeed)
         if (hasUpgrade("mcu", 11)) player.mci.circCurrent = player.mci.circCurrent.add(Decimal.mul(player.mci.circSpeed, delta))
 
         // Circulation Trigger
@@ -140,13 +142,13 @@ addLayer("mci", {
         player.mci.flowEffects2[5] = Decimal.div(1, effFlow.add(1).log(10).pow(0.7).div(100).add(1)) // Universe reset req based on flow
 
         player.mci.flowEffects[6] = effFlow.div(625).pow(0.25).div(10).add(1) // Breath currencies based on flow
-        player.mci.flowEffects2[6] = effFlow.add(1).pow(1.5) // Reduce pent requirement based on flow
+        player.mci.flowEffects2[6] = effFlow.add(1).pow(1.1) // Reduce rank layer requirements based on flow
 
-        player.mci.flowEffects[7] = effFlow.div(3125).pow(0.2).div(10).add(1) // Cleanse based on flow
+        player.mci.flowEffects[7] = effFlow.div(15625).pow(0.2).div(4).add(1) // Cleanse based on flow
         player.mci.flowEffects2[7] = effFlow.add(1).pow(1.2) // Boost fun points based on flow
 
-        player.mci.flowEffects[8] = Decimal.pow(1.05, effFlow.add(1).log(5)) // Source/Miasmic Energy based on flow
-        player.mci.flowEffects2[8] = Decimal.pow(1.1, effFlow.add(1).log(5)) // SMA/ES based on flow
+        player.mci.flowEffects[8] = Decimal.pow(1.05, effFlow.add(1).log(5).sub(10).max(0)) // Source/Miasmic Energy based on flow
+        player.mci.flowEffects2[8] = Decimal.pow(1.1, effFlow.add(1).log(5).sub(10).max(0)) // SMA/ES based on flow
     },
     clickables: {
         1: {
@@ -349,9 +351,9 @@ addLayer("mci", {
             },
         },
         18: {
-            requirementDescription: "78,125 Flow",
+            requirementDescription: "390,625 Flow",
             effectDescription() { return "Boost cleanse based on flow<br>Currently: x" + format(player.mci.flowEffects[7]) + "." },
-            done() { return player.mci.flow.gte(78125) },
+            done() { return player.mci.flow.gte(390625) },
             style() {
                 let look = {width: "275px", height: "50px", color: "white", fontSize: "13px", lineHeight: "1", border: "0", borderRadius: "0px"}
                 if (hasMilestone("mci", this.id)) {look.backgroundColor = "#1a3b0f"} else {look.backgroundColor = "#361e1e"}
@@ -359,9 +361,9 @@ addLayer("mci", {
             },
         },
         19: {
-            requirementDescription: "390,625 Flow",
+            requirementDescription: "48,828,125 Flow",
             effectDescription() { return "Boost source/miasmic energy based on flow<br>Currently: x" + format(player.mci.flowEffects[8]) + "." },
-            done() { return player.mci.flow.gte(390625) },
+            done() { return player.mci.flow.gte(48828125) },
             style() {
                 let look = {width: "275px", height: "50px", color: "white", fontSize: "13px", lineHeight: "1", border: "0", borderRadius: "0px"}
                 if (hasMilestone("mci", this.id)) {look.backgroundColor = "#1a3b0f"} else {look.backgroundColor = "#361e1e"}
@@ -497,7 +499,7 @@ addLayer("mci", {
                         ["raw-html", "15,625", {color: "white", fontSize: "24px", fontFamily: "monospace"}],
                     ], {backgroundColor: "#253626", borderLeft: "3px solid #446346", borderRight: "3px solid #446346", borderRadius: "0px", width: "124px", height: "50px"}],
                     ["style-column", [
-                        ["raw-html", () => {return "Reduce pent requirement based on flow<br>Currently: /" + format(player.mci.flowEffects2[6]) + "."}, {color: "white", fontSize: "13px"}],
+                        ["raw-html", () => {return "Reduce rank layer requirements based on flow<br>Currently: /" + format(player.mci.flowEffects2[6]) + "."}, {color: "white", fontSize: "13px"}],
                     ], () => {
                         let look = {width: "275px", height: "50px", padding: "0 5px", lineHeight: "0.8"}
                         hasMilestone("mci", 17) ? look.background = "#1a3b0f" : look.background = "#361e1e"
@@ -507,7 +509,7 @@ addLayer("mci", {
                 ["style-row", [
                     ["titleless-milestone", 18],
                     ["style-column", [
-                        ["raw-html", "78,125", {color: "white", fontSize: "24px", fontFamily: "monospace"}],
+                        ["raw-html", "390,625", {color: "white", fontSize: "24px", fontFamily: "monospace"}],
                     ], {backgroundColor: "#253626", borderLeft: "3px solid #446346", borderRight: "3px solid #446346", borderRadius: "0px", width: "124px", height: "50px"}],
                     ["style-column", [
                         ["raw-html", () => {return "Boost fun points based on flow<br>Currently: x" + format(player.mci.flowEffects2[7]) + "."}, {color: "white", fontSize: "13px"}],
@@ -520,7 +522,7 @@ addLayer("mci", {
                 ["row", [
                     ["titleless-milestone", 19],
                     ["style-column", [
-                        ["raw-html", "390,625", {color: "white", fontSize: "24px", fontFamily: "monospace"}],
+                        ["raw-html", "48,828,125", {color: "white", fontSize: "20px", fontFamily: "monospace"}],
                     ], {backgroundColor: "#253626", borderLeft: "3px solid #446346", borderRight: "3px solid #446346", borderRadius: "0px", width: "124px", height: "50px"}],
                     ["style-column", [
                         ["raw-html", () => {

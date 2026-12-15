@@ -66,11 +66,12 @@ addLayer("mdb", {
 
         // Breath calculation code
         if (hasUpgrade("mcu", 21)) {
+            let time = Decimal.mul(delta, player.mcu.tickspeed)
             let prev = player.mdb.breath
-            player.mdb.breath = player.mdb.breath.add(delta)
+            player.mdb.breath = player.mdb.breath.add(time)
 
             if (player.mcu.mantraSelected[3] != 3) {
-                let cyclesPast = Decimal.div(delta, player.mdb.breathCap).floor()
+                let cyclesPast = Decimal.div(time, player.mdb.breathCap).floor()
                 player.mdb.breath = player.mdb.breath.sub(cyclesPast.mul(player.mdb.breathCap))
 
                 // Temporary variables to prevent weird conflicts
@@ -685,7 +686,8 @@ addLayer("mdb", {
                         ["raw-html", () => {return "You Have " + formatSimple(player.mdb.inhalation) + " Inhalation"}, {color: "white", fontSize: "18px", fontFamily: "monospace"}],
                         ["raw-html", () => {
                             let currGain = (player.mcu.mantraSelected[3] != 3 && player.mdb.breath.lt(player.mdb.breathCap.div(2))) ? player.mdb.inhalationGain : player.mdb.inhalationGain.mul(player.mdb.decayRate).mul(-1)
-                            return currGain.gt(0) ? "(+" + formatSimple(currGain) + "/s)" : "(" + formatSimple(currGain) + "/s)"
+                            let mult = player.mcu.mantraSelected[3] != 3 ? player.mcu.tickspeed : 1
+                            return currGain.gt(0) ? "(+" + formatSimple(currGain.mul(mult)) + "/s)" : "(" + formatSimple(currGain.mul(mult)) + "/s)"
                         }, () => {
                             let look = {color: "white", fontSize: "18px", fontFamily: "monospace"}
                             if (player.mdb.breath.gt(player.mdb.breathCap.div(2))) look.color = "#fbb"
@@ -697,7 +699,8 @@ addLayer("mdb", {
                         ["raw-html", () => {return "You Have " + formatSimple(player.mdb.exhalation) + " Exhalation"}, {color: "white", fontSize: "18px", fontFamily: "monospace"}],
                         ["raw-html", () => {
                             let currGain = (player.mcu.mantraSelected[3] != 3 && player.mdb.breath.gt(player.mdb.breathCap.div(2))) ? player.mdb.exhalationGain : player.mdb.exhalationGain.mul(player.mdb.decayRate).mul(-1)
-                            return currGain.gt(0) ? "(+" + formatSimple(currGain) + "/s)" : "(" + formatSimple(currGain) + "/s)"
+                            let mult = player.mcu.mantraSelected[3] != 3 ? player.mcu.tickspeed : 1
+                            return currGain.gt(0) ? "(+" + formatSimple(currGain.mul(mult)) + "/s)" : "(" + formatSimple(currGain.mul(mult)) + "/s)"
                         }, () => {
                             let look = {color: "white", fontSize: "18px", fontFamily: "monospace"}
                             if (player.mdb.breath.lt(player.mdb.breathCap.div(2))) look.color = "#fbb"

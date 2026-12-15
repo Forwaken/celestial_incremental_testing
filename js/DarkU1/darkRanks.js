@@ -67,18 +67,22 @@
         player.dr.rankDiv = player.dr.rankDiv.mul(buyableEffect("dp", 11))
         player.dr.rankDiv = player.dr.rankDiv.mul(levelableEffect("spet", 202)[0])
         player.dr.rankDiv = player.dr.rankDiv.mul(player.mme.meridian[2].effect[1])
+        if (hasMilestone("mci", 17)) player.dr.rankDiv = player.dr.rankDiv.mul(player.mci.flowEffects2[6])
 
         player.dr.tierDiv = new Decimal(1)
         player.dr.tierDiv = player.dr.tierDiv.mul(buyableEffect("dp", 12))
         player.dr.tierDiv = player.dr.tierDiv.mul(levelableEffect("spet", 203)[0])
         player.dr.tierDiv = player.dr.tierDiv.mul(player.mme.meridian[2].effect[1])
+        if (hasMilestone("mci", 17)) player.dr.tierDiv = player.dr.tierDiv.mul(player.mci.flowEffects2[6])
 
         player.dr.tetrDiv = new Decimal(1)
         player.dr.tetrDiv = player.dr.tetrDiv.mul(buyableEffect("dp", 13))
         player.dr.tetrDiv = player.dr.tetrDiv.mul(levelableEffect("spet", 204)[0])
         player.dr.tetrDiv = player.dr.tetrDiv.mul(player.mme.meridian[2].effect[1])
+        if (hasMilestone("mci", 17)) player.dr.tetrDiv = player.dr.tetrDiv.mul(player.mci.flowEffects2[6])
 
         player.dr.pentDiv = new Decimal(1)
+        player.dr.pentDiv = player.dr.pentDiv.mul(player.mme.meridian[6].effect[1])
         if (hasMilestone("mci", 17)) player.dr.pentDiv = player.dr.pentDiv.mul(player.mci.flowEffects2[6])
 
         //Rank and Tier effects/costs
