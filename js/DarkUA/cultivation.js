@@ -607,6 +607,7 @@ addLayer("mcu", {
             }
         },
         // Upgrade that unlocks new deep breathing buyables
+        // Upgrade that keeps the first mantra always enabled
     },
     microtabs: {
         stuff: {

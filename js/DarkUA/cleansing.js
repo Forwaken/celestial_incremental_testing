@@ -34,6 +34,7 @@ addLayer("mcl", {
         player.mcl.cleanseGain = Decimal.pow(1.5, player.mme.meridianTotal.sub(15).max(0))
         if (hasUpgrade("mse", "gen6")) player.mcl.cleanseGain = player.mcl.cleanseGain.mul(2)
         if (hasMilestone("mci", 18)) player.mcl.cleanseGain = player.mcl.cleanseGain.mul(player.mci.flowEffects[7])
+        player.mcl.cleanseGain = player.mcl.cleanseGain.mul(buyableEffect("mse", "cl1"))
 
         if (player.mcl.highestCleanse.gt(0)) player.mcl.cleanseEffect = player.mcl.highestCleanse.add(1).log(10).div(50).add(1.1)
         else player.mcl.cleanseEffect = new Decimal(1)
@@ -121,7 +122,7 @@ addLayer("mcl", {
     buyables: {
         11: {
             costBase() { return new Decimal(1) },
-            costGrowth() { return new Decimal(2) },
+            costGrowth() { return new Decimal(1.5) },
             purchaseLimit() { return new Decimal(50) },
             currency() { return player.mcl.cleanse},
             pay(amt) { player.mcl.cleanse = this.currency().sub(amt) },
@@ -151,7 +152,7 @@ addLayer("mcl", {
         },
         12: {
             costBase() { return new Decimal(1) },
-            costGrowth() { return new Decimal(2.5) },
+            costGrowth() { return new Decimal(1.6) },
             purchaseLimit() { return new Decimal(50) },
             currency() { return player.mcl.cleanse},
             pay(amt) { player.mcl.cleanse = this.currency().sub(amt) },
@@ -180,8 +181,8 @@ addLayer("mcl", {
             }
         },
         13: {
-            costBase() { return new Decimal(10) },
-            costGrowth() { return new Decimal(3) },
+            costBase() { return new Decimal(4) },
+            costGrowth() { return new Decimal(1.7) },
             purchaseLimit() { return new Decimal(50) },
             currency() { return player.mcl.cleanse},
             pay(amt) { player.mcl.cleanse = this.currency().sub(amt) },
@@ -210,8 +211,8 @@ addLayer("mcl", {
             }
         },
         14: {
-            costBase() { return new Decimal(100) },
-            costGrowth() { return new Decimal(4) },
+            costBase() { return new Decimal(10) },
+            costGrowth() { return new Decimal(1.9) },
             purchaseLimit() { return new Decimal(50) },
             currency() { return player.mcl.cleanse},
             pay(amt) { player.mcl.cleanse = this.currency().sub(amt) },
@@ -240,8 +241,8 @@ addLayer("mcl", {
             }
         },
         15: {
-            costBase() { return new Decimal(1000) },
-            costGrowth() { return new Decimal(5) },
+            costBase() { return new Decimal(100) },
+            costGrowth() { return new Decimal(2.1) },
             purchaseLimit() { return new Decimal(50) },
             currency() { return player.mcl.cleanse},
             pay(amt) { player.mcl.cleanse = this.currency().sub(amt) },
