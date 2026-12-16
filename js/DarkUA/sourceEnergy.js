@@ -18,10 +18,12 @@ addLayer("mse", {
         sourceEnergy: new Decimal(0),
         totalSourceEnergy: new Decimal(0),
         sourceEnergyGain: new Decimal(0),
+        sourceEnergyPerSec: new Decimal(0),
 
         miasmicEnergy: new Decimal(0),
         totalMiasmicEnergy: new Decimal(0),
         miasmicEnergyGain: new Decimal(0),
+        miasmicEnergyPerSec: new Decimal(0),
 
         zoom: 1,
     }},
@@ -50,7 +52,7 @@ addLayer("mse", {
         if (hasMilestone("mci", 11)) player.mse.kiPerSec = player.mse.kiPerSec.mul(player.mci.flowEffects[0])
         if (hasMilestone("mci", 12)) player.mse.kiPerSec = player.mse.kiPerSec.mul(player.mci.flowEffects[1])
         player.mse.kiPerSec = player.mse.kiPerSec.mul(buyableEffect("mci", 11))
-        if (player.mcu.mantraSelected[0] == 1) player.mse.kiPerSec = player.mse.kiPerSec.mul(player.mcu.mantraEffects[11])
+        if (hasUpgrade("mcu", 33) || player.mcu.mantraSelected[0] == 1) player.mse.kiPerSec = player.mse.kiPerSec.mul(player.mcu.mantraEffects[11])
         if (hasUpgrade("mcu", 12)) player.mse.kiPerSec = player.mse.kiPerSec.mul(upgradeEffect("mcu", 12))
         if (getBuyableAmount("mse", "gen1").gt(0)) player.mse.kiPerSec = player.mse.kiPerSec.mul(2)
         player.mse.kiPerSec = player.mse.kiPerSec.mul(buyableEffect("mse", "ki2"))
@@ -83,6 +85,13 @@ addLayer("mse", {
         //player.mse.sourceEnergyGain = player.mse.sourceEnergyGain.mul(player.mme.meridianEffect)
         player.mse.sourceEnergyGain = player.mse.sourceEnergyGain.mul(Decimal.pow(1.5, player.mme.meridian[0].level))
         if (hasMilestone("mci", 19)) player.mse.sourceEnergyGain = player.mse.sourceEnergyGain.mul(player.mci.flowEffects[8])
+        player.mse.sourceEnergyGain = player.mse.sourceEnergyGain.mul(buyableEffect("mse", "se4"))
+
+        player.mse.sourceEnergyPerSec = buyableEffect("mcl", 54).sub(1).mul(player.mse.sourceEnergyGain).mul(player.mcu.tickspeed)
+        if (player.mcl.buyables[54].gt(0)) {
+            player.mse.sourceEnergy = player.mse.sourceEnergy.add(player.mse.sourceEnergyPerSec.mul(delta))
+            player.mse.totalSourceEnergy = player.mse.totalSourceEnergy.add(player.mse.sourceEnergyPerSec.mul(delta))
+        }
 
         player.mse.miasmicEnergyGain = player.mse.miasma.div(5).pow(buyableEffect("mse", "mie3"))
         if (getBuyableAmount("mse", "gen102").gt(0)) player.mse.miasmicEnergyGain = player.mse.miasmicEnergyGain.mul(1.5)
@@ -90,12 +99,20 @@ addLayer("mse", {
         player.mse.miasmicEnergyGain = player.mse.miasmicEnergyGain.mul(buyableEffect("mse", "mie2"))
         player.mse.miasmicEnergyGain = player.mse.miasmicEnergyGain.mul(Decimal.pow(1.5, player.mme.meridian[0].level))
         if (hasMilestone("mci", 19)) player.mse.miasmicEnergyGain = player.mse.miasmicEnergyGain.mul(player.mci.flowEffects[8])
+        player.mse.miasmicEnergyGain = player.mse.miasmicEnergyGain.mul(buyableEffect("mse", "mie4"))
+
+        player.mse.miasmicEnergyPerSec = buyableEffect("mcl", 55).sub(1).mul(player.mse.miasmicEnergyGain).mul(player.mcu.tickspeed)
+        if (player.mcl.buyables[55].gt(0)) {
+            player.mse.miasmicEnergy = player.mse.miasmicEnergy.add(player.mse.miasmicEnergyPerSec.mul(delta))
+            player.mse.totalMiasmicEnergy = player.mse.totalMiasmicEnergy.add(player.mse.miasmicEnergyPerSec.mul(delta))
+        }
 
         player.mse.miasmaCap = new Decimal(5)
         if (getBuyableAmount("mse", "gen101").gt(0)) player.mse.miasmaCap = player.mse.miasmaCap.add(3)
         player.mse.miasmaCap = player.mse.miasmaCap.add(buyableEffect("mse", "mia1").sub(1))
         player.mse.miasmaCap = player.mse.miasmaCap.add(buyableEffect("mse", "mia3").sub(1))
         if (hasMilestone("mci", 14)) player.mse.miasmaCap = player.mse.miasmaCap.add(player.mci.flowEffects[3].sub(1))
+        player.mse.miasmaCap = player.mse.miasmaCap.add(buyableEffect("mcl", 53).sub(1))
         player.mse.miasmaCap = player.mse.miasmaCap.mul(buyableEffect("mse", "mia2"))
         player.mse.miasmaCap = player.mse.miasmaCap.mul(buyableEffect("mse", "mia4"))
         player.mse.miasmaCap = player.mse.miasmaCap.mul(buyableEffect("mse", "mia6"))
@@ -118,6 +135,7 @@ addLayer("mse", {
                 player.mse.sourceEnergyGain = player.mse.sourceEnergyGain.mul(buyableEffect("mse", "se2"))
                 player.mse.sourceEnergyGain = player.mse.sourceEnergyGain.mul(Decimal.pow(1.5, player.mme.meridian[0].level))
                 if (hasMilestone("mci", 19)) player.mse.sourceEnergyGain = player.mse.sourceEnergyGain.mul(player.mci.flowEffects[8])
+                player.mse.sourceEnergyGain = player.mse.sourceEnergyGain.mul(buyableEffect("mse", "se4"))
 
                 player.mse.miasmicEnergyGain = player.mse.miasma.div(5).pow(buyableEffect("mse", "mie3"))
                 if (getBuyableAmount("mse", "gen102").gt(0)) player.mse.miasmicEnergyGain = player.mse.miasmicEnergyGain.mul(1.5)
@@ -125,6 +143,7 @@ addLayer("mse", {
                 player.mse.miasmicEnergyGain = player.mse.miasmicEnergyGain.mul(buyableEffect("mse", "mie2"))
                 player.mse.miasmicEnergyGain = player.mse.miasmicEnergyGain.mul(Decimal.pow(1.5, player.mme.meridian[0].level))
                 if (hasMilestone("mci", 19)) player.mse.miasmicEnergyGain = player.mse.miasmicEnergyGain.mul(player.mci.flowEffects[8])
+                player.mse.miasmicEnergyGain = player.mse.miasmicEnergyGain.mul(buyableEffect("mse", "mie4"))
 
                 // Gain Special Resources
                 player.mse.sourceEnergy = player.mse.sourceEnergy.add(player.mse.sourceEnergyGain)
@@ -193,6 +212,7 @@ addLayer("mse", {
             player.mcl.cleanse = new Decimal(0)
             player.mcl.cleanseGain = new Decimal(0)
             player.mcl.highestCleanse = new Decimal(0)
+            player.mcl.totalCleanse = new Decimal(0)
             player.mcl.keptMiasma = new Decimal(0)
 
             for (let i in player.mcl.buyables) {
@@ -472,17 +492,17 @@ addLayer("mse", {
             purchaseLimit() { return new Decimal(10) },
             currency() { return player.mse.miasmicEnergy},
             pay(amt) { player.mse.miasmicEnergy = this.currency().sub(amt) },
-            effect(x) {return getBuyableAmount(this.layer, this.id).div(5).add(1)},
+            effect(x) {return getBuyableAmount(this.layer, this.id).div(10).add(1)},
             unlocked() { return true },
             cost(x) { return this.costGrowth().pow(x || getBuyableAmount(this.layer, this.id)).mul(this.costBase()) },
             canAfford() { return this.currency().gte(this.cost()) && Decimal.gt(player.mse.buyables["mia3"], 0)},
             branches: ["mia3"],
             display() {
                 return "<div class='innerContainer' style='width:106px;height:50px;border-bottom:1px solid white'>\
-                    Boost flow's 4th milestone by +^0.2\
+                    Boost flow's 4th milestone by +^0.1\
                     <div style='width:1px;height:calc(100% - 3px);background:white;margin-top:3px'></div><h3 style='padding:2px;margin:2px'>" + formatShortWhole(getBuyableAmount(this.layer, this.id)) + "<hr style='width:20px'>" + formatShortWhole(this.purchaseLimit()) + "</h3></div><div class='innerContainer' style='width:106px;height:30px;border-bottom:1px solid white'><span>\
                     Currently: ^" + formatSimple(tmp[this.layer].buyables[this.id].effect) + "<br>" +
-                    "Next: ^" + formatSimple(getBuyableAmount(this.layer, this.id).div(5).add(1.2)) + "\n\
+                    "Next: ^" + formatSimple(getBuyableAmount(this.layer, this.id).div(10).add(1.1)) + "\n\
                     </span></div><div class='innerContainer' style='width:106px;height:30px'>\
                     Cost: " + formatSimple(tmp[this.layer].buyables[this.id].cost) + "<br>Miasmic Energy\
                     </div>"
@@ -723,6 +743,50 @@ addLayer("mse", {
             },
             style() {
                 let look = {position: "absolute", left: "880px", top: "740px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #8b3437", outline: "3px solid #bd4f52", borderRadius: "20px"}
+                getBuyableAmount(this.layer, this.id).gte(this.purchaseLimit()) ? look.backgroundColor = "#1a3b0f" : !this.canAfford() ? look.backgroundColor =  "#361e1e" : look.backgroundColor = "#1b0a0b"
+                return look
+            }
+        },
+        "mie4": {
+            costBase() { return new Decimal(1000) },
+            costGrowth() { return new Decimal(1000) },
+            purchaseLimit() { return new Decimal(5) },
+            currency() { return player.mse.miasmicEnergy},
+            pay(amt) { player.mse.miasmicEnergy = this.currency().sub(amt) },
+            effect(x) {
+                return getBuyableAmount(this.layer, this.id).div(10).add(1)
+            },
+            unlocked() { return true },
+            cost(x) { return this.costGrowth().pow(x || getBuyableAmount(this.layer, this.id)).mul(this.costBase()) },
+            canAfford() { return this.currency().gte(this.cost()) && Decimal.gt(player.mse.buyables["mie3"], 0)},
+            branches: ["mie3"],
+            display() {
+                return "<div class='innerContainer' style='width:106px;height:50px;border-bottom:1px solid white'>\
+                    Boost miasmic energy gain by +10%\
+                    <div style='width:1px;height:calc(100% - 3px);background:white;margin-top:3px'></div><h3 style='padding:2px;margin:2px'>" + formatShortWhole(getBuyableAmount(this.layer, this.id)) + "<hr style='width:20px'>" + formatShortWhole(this.purchaseLimit()) + "</h3></div><div class='innerContainer' style='width:106px;height:30px;border-bottom:1px solid white'><span>\
+                    Currently: x" + formatSimple(tmp[this.layer].buyables[this.id].effect) + "<br>" +
+                    "Next: x" + formatSimple(getBuyableAmount(this.layer, this.id).div(10).add(1.1)) + "\n\
+                    </span></div><div class='innerContainer' style='width:106px;height:30px'>\
+                    Cost: " + formatSimple(tmp[this.layer].buyables[this.id].cost) + "<br>Miasmic Energy\
+                    </div>"
+            },
+            buy(mult) {
+                if (mult != true) {
+                    let buyonecost = new Decimal(this.costGrowth()).pow(getBuyableAmount(this.layer, this.id)).mul(this.costBase())
+                    this.pay(buyonecost)
+
+                    setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
+                } else {
+                    let max = Decimal.affordGeometricSeries(this.currency(), this.costBase(), this.costGrowth(), getBuyableAmount(this.layer, this.id))
+                    if (max.gt(this.purchaseLimit().sub(getBuyableAmount(this.layer, this.id)))) { max = this.purchaseLimit().sub(getBuyableAmount(this.layer, this.id)) }
+                    let cost = Decimal.sumGeometricSeries(max, this.costBase(), this.costGrowth(), getBuyableAmount(this.layer, this.id))
+                    this.pay(cost)
+
+                    setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(max))
+                }
+            },
+            style() {
+                let look = {position: "absolute", left: "880px", top: "600px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #8b3437", outline: "3px solid #bd4f52", borderRadius: "20px"}
                 getBuyableAmount(this.layer, this.id).gte(this.purchaseLimit()) ? look.backgroundColor = "#1a3b0f" : !this.canAfford() ? look.backgroundColor =  "#361e1e" : look.backgroundColor = "#1b0a0b"
                 return look
             }
@@ -1220,7 +1284,7 @@ addLayer("mse", {
                 return "<div class='innerContainer' style='width:106px;height:50px;border-bottom:1px solid white'>\
                     Boost source energy gain by +20%\
                     <div style='width:1px;height:calc(100% - 3px);background:white;margin-top:3px'></div><h3 style='padding:2px;margin:2px'>" + formatShortWhole(getBuyableAmount(this.layer, this.id)) + "<hr style='width:20px'>" + formatShortWhole(this.purchaseLimit()) + "</h3></div><div class='innerContainer' style='width:106px;height:30px;border-bottom:1px solid white'><span>\
-                    Currently: x" + formatSimple(tmp[this.layer].buyables[this.id].effect, 2) + "<br>" +
+                    Currently: x" + formatSimple(tmp[this.layer].buyables[this.id].effect) + "<br>" +
                     "Next: x" + formatSimple(getBuyableAmount(this.layer, this.id).div(5).add(1.2)) + "\n\
                     </span></div><div class='innerContainer' style='width:106px;height:30px'>\
                     Cost: " + formatSimple(tmp[this.layer].buyables[this.id].cost) + "<br>Source Energy\
@@ -1329,6 +1393,48 @@ addLayer("mse", {
             },
             style() {
                 let look = {position: "absolute", left: "2000px", top: "740px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #2d5946", outline: "3px solid #5ab28c", borderRadius: "20px"}
+                getBuyableAmount(this.layer, this.id).gte(this.purchaseLimit()) ? look.backgroundColor = "#1a3b0f" : !this.canAfford() ? look.backgroundColor =  "#361e1e" : look.backgroundColor = "#12231c"
+                return look
+            }
+        },
+        "se4": {
+            costBase() { return new Decimal(1000) },
+            costGrowth() { return new Decimal(1000) },
+            purchaseLimit() { return new Decimal(5) },
+            currency() { return player.mse.sourceEnergy},
+            pay(amt) { player.mse.sourceEnergy = this.currency().sub(amt) },
+            effect(x) {return getBuyableAmount(this.layer, this.id).div(10).add(1)},
+            unlocked() { return true },
+            cost(x) { return this.costGrowth().pow(x || getBuyableAmount(this.layer, this.id)).mul(this.costBase()) },
+            canAfford() { return this.currency().gte(this.cost()) && Decimal.gt(player.mse.buyables["se3"], 0)},
+            branches: ["se3"],
+            display() {
+                return "<div class='innerContainer' style='width:106px;height:50px;border-bottom:1px solid white'>\
+                    Boost source energy gain by +10%\
+                    <div style='width:1px;height:calc(100% - 3px);background:white;margin-top:3px'></div><h3 style='padding:2px;margin:2px'>" + formatShortWhole(getBuyableAmount(this.layer, this.id)) + "<hr style='width:20px'>" + formatShortWhole(this.purchaseLimit()) + "</h3></div><div class='innerContainer' style='width:106px;height:30px;border-bottom:1px solid white'><span>\
+                    Currently: x" + formatSimple(tmp[this.layer].buyables[this.id].effect) + "<br>" +
+                    "Next: x" + formatSimple(getBuyableAmount(this.layer, this.id).div(10).add(1.1)) + "\n\
+                    </span></div><div class='innerContainer' style='width:106px;height:30px'>\
+                    Cost: " + formatSimple(tmp[this.layer].buyables[this.id].cost) + "<br>Source Energy\
+                    </div>"
+            },
+            buy(mult) {
+                if (mult != true) {
+                    let buyonecost = new Decimal(this.costGrowth()).pow(getBuyableAmount(this.layer, this.id)).mul(this.costBase())
+                    this.pay(buyonecost)
+
+                    setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
+                } else {
+                    let max = Decimal.affordGeometricSeries(this.currency(), this.costBase(), this.costGrowth(), getBuyableAmount(this.layer, this.id))
+                    if (max.gt(this.purchaseLimit().sub(getBuyableAmount(this.layer, this.id)))) { max = this.purchaseLimit().sub(getBuyableAmount(this.layer, this.id)) }
+                    let cost = Decimal.sumGeometricSeries(max, this.costBase(), this.costGrowth(), getBuyableAmount(this.layer, this.id))
+                    this.pay(cost)
+
+                    setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(max))
+                }
+            },
+            style() {
+                let look = {position: "absolute", left: "2000px", top: "600px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #2d5946", outline: "3px solid #5ab28c", borderRadius: "20px"}
                 getBuyableAmount(this.layer, this.id).gte(this.purchaseLimit()) ? look.backgroundColor = "#1a3b0f" : !this.canAfford() ? look.backgroundColor =  "#361e1e" : look.backgroundColor = "#12231c"
                 return look
             }
@@ -2830,6 +2936,174 @@ addLayer("mse", {
                 return look
             }
         },
+        "cl2": {
+            costBase() { return new Decimal(5000) },
+            costGrowth() { return new Decimal(3) },
+            purchaseLimit() { return new Decimal(5) },
+            currency() { return player.mse.sourceEnergy},
+            pay(amt) { player.mse.sourceEnergy = this.currency().sub(amt) },
+            effect(x) {return getBuyableAmount(this.layer, this.id).div(10).add(1)},
+            unlocked() { return true },
+            cost(x) { return this.costGrowth().pow(x || getBuyableAmount(this.layer, this.id)).mul(this.costBase()) },
+            canAfford() { return this.currency().gte(this.cost()) && Decimal.gt(player.mse.buyables["cl1"], 0)},
+            branches: ["cl1"],
+            display() {
+                return "<div class='innerContainer' style='width:106px;height:50px;border-bottom:1px solid white'>\
+                    Boost flow's 8th milestone by +^0.1\
+                    <div style='width:1px;height:calc(100% - 3px);background:white;margin-top:3px'></div><h3 style='padding:2px;margin:2px'>" + formatShortWhole(getBuyableAmount(this.layer, this.id)) + "<hr style='width:20px'>" + formatShortWhole(this.purchaseLimit()) + "</h3></div><div class='innerContainer' style='width:106px;height:30px;border-bottom:1px solid white'><span>\
+                    Currently: ^" + formatSimple(tmp[this.layer].buyables[this.id].effect) + "<br>" +
+                    "Next: ^" + formatSimple(getBuyableAmount(this.layer, this.id).div(10).add(1.1)) + "\n\
+                    </span></div><div class='innerContainer' style='width:106px;height:30px'>\
+                    Cost: " + formatSimple(tmp[this.layer].buyables[this.id].cost) + "<br>Source Energy\
+                    </div>"
+            },
+            buy(mult) {
+                if (mult != true) {
+                    let buyonecost = new Decimal(this.costGrowth()).pow(getBuyableAmount(this.layer, this.id)).mul(this.costBase())
+                    this.pay(buyonecost)
+
+                    setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
+                } else {
+                    let max = Decimal.affordGeometricSeries(this.currency(), this.costBase(), this.costGrowth(), getBuyableAmount(this.layer, this.id))
+                    if (max.gt(this.purchaseLimit().sub(getBuyableAmount(this.layer, this.id)))) { max = this.purchaseLimit().sub(getBuyableAmount(this.layer, this.id)) }
+                    let cost = Decimal.sumGeometricSeries(max, this.costBase(), this.costGrowth(), getBuyableAmount(this.layer, this.id))
+                    this.pay(cost)
+
+                    setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(max))
+                }
+            },
+            style() {
+                let look = {position: "absolute", left: "1720px", top: "2000px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #512800", outline: "3px solid #5ab28c", borderRadius: "20px"}
+                getBuyableAmount(this.layer, this.id).gte(this.purchaseLimit()) ? look.backgroundColor = "#1a3b0f" : !this.canAfford() ? look.backgroundColor =  "#361e1e" : look.backgroundColor = "#140a00"
+                return look
+            }
+        },
+        "cl3": {
+            costBase() { return new Decimal(25000) },
+            costGrowth() { return new Decimal(5) },
+            purchaseLimit() { return new Decimal(5) },
+            currency() { return player.mse.sourceEnergy},
+            pay(amt) { player.mse.sourceEnergy = this.currency().sub(amt) },
+            effect(x) {return getBuyableAmount(this.layer, this.id).div(50).add(1)},
+            unlocked() { return true },
+            cost(x) { return this.costGrowth().pow(x || getBuyableAmount(this.layer, this.id)).mul(this.costBase()) },
+            canAfford() { return this.currency().gte(this.cost()) && Decimal.gt(player.mse.buyables["cl2"], 0)},
+            branches: ["cl2"],
+            display() {
+                return "<div class='innerContainer' style='width:106px;height:50px;border-bottom:1px solid white'>\
+                    Boost cleanse gain by +^0.02\
+                    <div style='width:1px;height:calc(100% - 3px);background:white;margin-top:3px'></div><h3 style='padding:2px;margin:2px'>" + formatShortWhole(getBuyableAmount(this.layer, this.id)) + "<hr style='width:20px'>" + formatShortWhole(this.purchaseLimit()) + "</h3></div><div class='innerContainer' style='width:106px;height:30px;border-bottom:1px solid white'><span>\
+                    Currently: ^" + formatSimple(tmp[this.layer].buyables[this.id].effect, 2) + "<br>" +
+                    "Next: ^" + formatSimple(getBuyableAmount(this.layer, this.id).div(50).add(1.02), 2) + "\n\
+                    </span></div><div class='innerContainer' style='width:106px;height:30px'>\
+                    Cost: " + formatSimple(tmp[this.layer].buyables[this.id].cost) + "<br>Source Energy\
+                    </div>"
+            },
+            buy(mult) {
+                if (mult != true) {
+                    let buyonecost = new Decimal(this.costGrowth()).pow(getBuyableAmount(this.layer, this.id)).mul(this.costBase())
+                    this.pay(buyonecost)
+
+                    setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
+                } else {
+                    let max = Decimal.affordGeometricSeries(this.currency(), this.costBase(), this.costGrowth(), getBuyableAmount(this.layer, this.id))
+                    if (max.gt(this.purchaseLimit().sub(getBuyableAmount(this.layer, this.id)))) { max = this.purchaseLimit().sub(getBuyableAmount(this.layer, this.id)) }
+                    let cost = Decimal.sumGeometricSeries(max, this.costBase(), this.costGrowth(), getBuyableAmount(this.layer, this.id))
+                    this.pay(cost)
+
+                    setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(max))
+                }
+            },
+            style() {
+                let look = {position: "absolute", left: "1720px", top: "2140px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #512800", outline: "3px solid #5ab28c", borderRadius: "20px"}
+                getBuyableAmount(this.layer, this.id).gte(this.purchaseLimit()) ? look.backgroundColor = "#1a3b0f" : !this.canAfford() ? look.backgroundColor =  "#361e1e" : look.backgroundColor = "#140a00"
+                return look
+            }
+        },
+        "cl4": {
+            costBase() { return new Decimal(2500) },
+            costGrowth() { return new Decimal(5) },
+            purchaseLimit() { return new Decimal(5) },
+            currency() { return player.mse.sourceEnergy},
+            pay(amt) { player.mse.sourceEnergy = this.currency().sub(amt) },
+            effect(x) {return getBuyableAmount(this.layer, this.id).add(1)},
+            unlocked() { return true },
+            cost(x) { return this.costGrowth().pow(x || getBuyableAmount(this.layer, this.id)).mul(this.costBase()) },
+            canAfford() { return this.currency().gte(this.cost()) && Decimal.gt(player.mse.buyables["cl1"], 0)},
+            branches: ["cl1"],
+            display() {
+                return "<div class='innerContainer' style='width:106px;height:50px;border-bottom:1px solid white'>\
+                    Increase cleanser buy cap by +1\
+                    <div style='width:1px;height:calc(100% - 3px);background:white;margin-top:3px'></div><h3 style='padding:2px;margin:2px'>" + formatShortWhole(getBuyableAmount(this.layer, this.id)) + "<hr style='width:20px'>" + formatShortWhole(this.purchaseLimit()) + "</h3></div><div class='innerContainer' style='width:106px;height:30px;border-bottom:1px solid white'><span>\
+                    Currently: +" + formatSimple(tmp[this.layer].buyables[this.id].effect.sub(1)) + "<br>" +
+                    "Next: +" + formatSimple(getBuyableAmount(this.layer, this.id).add(1)) + "\n\
+                    </span></div><div class='innerContainer' style='width:106px;height:30px'>\
+                    Cost: " + formatSimple(tmp[this.layer].buyables[this.id].cost) + "<br>Source Energy\
+                    </div>"
+            },
+            buy(mult) {
+                if (mult != true) {
+                    let buyonecost = new Decimal(this.costGrowth()).pow(getBuyableAmount(this.layer, this.id)).mul(this.costBase())
+                    this.pay(buyonecost)
+
+                    setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
+                } else {
+                    let max = Decimal.affordGeometricSeries(this.currency(), this.costBase(), this.costGrowth(), getBuyableAmount(this.layer, this.id))
+                    if (max.gt(this.purchaseLimit().sub(getBuyableAmount(this.layer, this.id)))) { max = this.purchaseLimit().sub(getBuyableAmount(this.layer, this.id)) }
+                    let cost = Decimal.sumGeometricSeries(max, this.costBase(), this.costGrowth(), getBuyableAmount(this.layer, this.id))
+                    this.pay(cost)
+
+                    setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(max))
+                }
+            },
+            style() {
+                let look = {position: "absolute", left: "1580px", top: "2000px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #512800", outline: "3px solid #5ab28c", borderRadius: "20px"}
+                getBuyableAmount(this.layer, this.id).gte(this.purchaseLimit()) ? look.backgroundColor = "#1a3b0f" : !this.canAfford() ? look.backgroundColor =  "#361e1e" : look.backgroundColor = "#140a00"
+                return look
+            }
+        },
+        "cl5": {
+            costBase() { return new Decimal(10000) },
+            costGrowth() { return new Decimal(2) },
+            purchaseLimit() { return new Decimal(10) },
+            currency() { return player.mse.sourceEnergy},
+            pay(amt) { player.mse.sourceEnergy = this.currency().sub(amt) },
+            effect(x) {return getBuyableAmount(this.layer, this.id).add(1)},
+            unlocked() { return true },
+            cost(x) { return this.costGrowth().pow(x || getBuyableAmount(this.layer, this.id)).mul(this.costBase()) },
+            canAfford() { return this.currency().gte(this.cost()) && Decimal.gt(player.mse.buyables["cl4"], 0)},
+            branches: ["cl4"],
+            display() {
+                return "<div class='innerContainer' style='width:106px;height:50px;border-bottom:1px solid white'>\
+                    Reduce effective cleanser amount by +1\
+                    <div style='width:1px;height:calc(100% - 3px);background:white;margin-top:3px'></div><h3 style='padding:2px;margin:2px'>" + formatShortWhole(getBuyableAmount(this.layer, this.id)) + "<hr style='width:20px'>" + formatShortWhole(this.purchaseLimit()) + "</h3></div><div class='innerContainer' style='width:106px;height:30px;border-bottom:1px solid white'><span>\
+                    Currently: -" + formatSimple(tmp[this.layer].buyables[this.id].effect.sub(1)) + "<br>" +
+                    "Next: -" + formatSimple(getBuyableAmount(this.layer, this.id).add(1)) + "\n\
+                    </span></div><div class='innerContainer' style='width:106px;height:30px'>\
+                    Cost: " + formatSimple(tmp[this.layer].buyables[this.id].cost) + "<br>Source Energy\
+                    </div>"
+            },
+            buy(mult) {
+                if (mult != true) {
+                    let buyonecost = new Decimal(this.costGrowth()).pow(getBuyableAmount(this.layer, this.id)).mul(this.costBase())
+                    this.pay(buyonecost)
+
+                    setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
+                } else {
+                    let max = Decimal.affordGeometricSeries(this.currency(), this.costBase(), this.costGrowth(), getBuyableAmount(this.layer, this.id))
+                    if (max.gt(this.purchaseLimit().sub(getBuyableAmount(this.layer, this.id)))) { max = this.purchaseLimit().sub(getBuyableAmount(this.layer, this.id)) }
+                    let cost = Decimal.sumGeometricSeries(max, this.costBase(), this.costGrowth(), getBuyableAmount(this.layer, this.id))
+                    this.pay(cost)
+
+                    setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(max))
+                }
+            },
+            style() {
+                let look = {position: "absolute", left: "1580px", top: "2140px", width: '120px', height: '120px', lineHeight: "0.9", color: "white", padding: "0", border: "4px solid #512800", outline: "3px solid #5ab28c", borderRadius: "20px"}
+                getBuyableAmount(this.layer, this.id).gte(this.purchaseLimit()) ? look.backgroundColor = "#1a3b0f" : !this.canAfford() ? look.backgroundColor =  "#361e1e" : look.backgroundColor = "#140a00"
+                return look
+            }
+        },
     },
     tabFormat: [
         ["row", [
@@ -2872,7 +3146,7 @@ addLayer("mse", {
                     ["buyable", "mez2"], ["buyable", "mey2"],
                 ], {position: "absolute", left: "2690px", top: "1710px", width: "140px", height: "280px", background: "#8b343788", border: "3px solid #8b3437", borderRadius: "30px", padding: "7px", boxSizing: "border-box"}],
                 ["buyable", "db1"], ["buyable", "db2"], ["buyable", "db3"], ["buyable", "db4"], ["buyable", "db5"], ["buyable", "db6"], ["buyable", "db7"],
-                ["buyable", "cl1"],
+                ["buyable", "cl1"], ["buyable", "cl2"], ["buyable", "cl3"], ["buyable", "cl4"], ["buyable", "cl5"],
             ], () => {return {position: "relative", background: "no-repeat 0% 0% / 49.8% 100% repeating-linear-gradient(45deg, #D2878922 0 15px, #D2878933 0 30px), no-repeat 50% 0% / 0.4% 100% linear-gradient(#5ab28c88), no-repeat 100% 0% / 49.8% 100% repeating-linear-gradient(135deg, #87d2d022 0 15px, #87d2d033 0 30px)", width: "3000px", height: "3000px", zoom: player.mse.zoom}}],
         ], {border: "3px solid #5ab28c", width: "800px", height: "700px", flexFlow: "column", marginTop: "-3px"}],
         ["style-row", [

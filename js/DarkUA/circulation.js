@@ -95,7 +95,7 @@ addLayer("mci", {
         player.mci.circSpeed = new Decimal(1)
         if (hasUpgrade("mcu", 14)) player.mci.circSpeed = player.mci.circSpeed.mul(upgradeEffect("mcu", 14))
         player.mci.circSpeed = player.mci.circSpeed.mul(buyableEffect("mci", 12))
-        if (player.mcu.mantraSelected[1] == 1) player.mci.circSpeed = player.mci.circSpeed.mul(player.mcu.mantraEffects[21])
+        if (hasUpgrade("mcu", 33) || player.mcu.mantraSelected[1] == 1) player.mci.circSpeed = player.mci.circSpeed.mul(player.mcu.mantraEffects[21])
         if (getBuyableAmount("mse", "gen3").gt(0)) player.mci.circSpeed = player.mci.circSpeed.mul(1.3)
         player.mci.circSpeed = player.mci.circSpeed.mul(buyableEffect("mse", "ci1"))
         player.mci.circSpeed = player.mci.circSpeed.mul(buyableEffect("mdb", 25))
@@ -144,7 +144,7 @@ addLayer("mci", {
         player.mci.flowEffects[6] = effFlow.div(625).pow(0.25).div(10).add(1) // Breath currencies based on flow
         player.mci.flowEffects2[6] = effFlow.add(1).pow(1.1) // Reduce rank layer requirements based on flow
 
-        player.mci.flowEffects[7] = effFlow.div(15625).pow(0.2).div(4).add(1) // Cleanse based on flow
+        player.mci.flowEffects[7] = effFlow.div(15625).pow(0.2).div(4).add(1).pow(buyableEffect("mse", "cl2")) // Cleanse based on flow
         player.mci.flowEffects2[7] = effFlow.add(1).pow(1.2) // Boost fun points based on flow
 
         player.mci.flowEffects[8] = Decimal.pow(1.05, effFlow.add(1).log(5).sub(10).max(0)) // Source/Miasmic Energy based on flow

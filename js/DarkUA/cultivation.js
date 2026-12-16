@@ -66,7 +66,7 @@ addLayer("mcu", {
     clickables: {
         11: {
             title() { return "<h3>Mantra 1:1</h3><hr style='width:200px;border:1px solid white'>Boost Ki based on Ki<br>Currently: x" + formatSimple(player.mcu.mantraEffects[11]) },
-            canClick() { return player.mcu.mantraSelected[0] != 1},
+            canClick() { return !hasUpgrade("mcu", 33) && player.mcu.mantraSelected[0] != 1},
             unlocked() { return true },
             onClick() {
                 player.mcu.mantraSelected[0] = 1
@@ -105,7 +105,7 @@ addLayer("mcu", {
         },
         21: {
             title() { return "<h3>Mantra 2:1</h3><hr style='width:200px;border:1px solid white'>Boost Circulation Speed based on Flow<br>Currently: x" + formatSimple(player.mcu.mantraEffects[21]) },
-            canClick() { return player.mcu.mantraSelected[1] != 1},
+            canClick() { return !hasUpgrade("mcu", 33) && player.mcu.mantraSelected[1] != 1},
             unlocked() { return true },
             onClick() {
                 player.mcu.mantraSelected[1] = 1
@@ -144,7 +144,7 @@ addLayer("mcu", {
         },
         31: {
             title() { return "<h3>Mantra 3:1</h3><hr style='width:200px;border:1px solid white'>Reduce meridian req's based on total meridian level magnitudes<br>Currently: /" + formatSimple(player.mcu.mantraEffects[31], 2) },
-            canClick() { return player.mcu.mantraSelected[2] != 1},
+            canClick() { return !hasUpgrade("mcu", 33) && player.mcu.mantraSelected[2] != 1},
             unlocked() { return hasUpgrade("mcu", 18) },
             onClick() {
                 player.mcu.mantraSelected[2] = 1
@@ -184,7 +184,7 @@ addLayer("mcu", {
         },
         41: {
             title() { return "<h3>Mantra 4:1</h3><hr style='width:200px;border:1px solid white'>Boost breath currencies based on breath currencies<br>Currently: x" + formatSimple(player.mcu.mantraEffects[41], 2) },
-            canClick() { return player.mcu.mantraSelected[3] != 1},
+            canClick() { return !hasUpgrade("mcu", 33) && player.mcu.mantraSelected[3] != 1},
             unlocked() { return hasUpgrade("mcu", 23) },
             onClick() {
                 if (player.mcu.mantraSelected[3] == 3) {player.mdb.inhalation = new Decimal(0); player.mdb.exhalation = new Decimal(0)}
@@ -252,7 +252,7 @@ addLayer("mcu", {
         12: {
             fullDisplay() {
                 return "<h3>Cultivating</h3><br>" +
-                    "Boost ki by x" + formatSimple(buyableEffect("mse", "ki3").add(buyableEffect("mcl", 13)).sub(0.8), 2) + " per cultivation upgrade<br>" +
+                    "Boost ki gain by x" + formatSimple(buyableEffect("mse", "ki3").add(buyableEffect("mcl", 13)).sub(0.8), 2) + " per cultivation upgrade<br>" +
                     "Currently: x" + formatSimple(upgradeEffect(this.layer, this.id), 2) + "<br><br>" +
                     "Cost: " + formatShortWhole(tmp[this.layer].upgrades[this.id].cost) + " Ki<br>" +
                     "Penalty: +0.5 Miasma"
@@ -379,7 +379,13 @@ addLayer("mcu", {
             },
             unlocked() { return true },
             cost: new Decimal(100000),
-            onPurchase() {player.mse.miasma = player.mse.miasma.add(3);layers.mse.resetCheck();if (getBuyableAmount("mse", "auto2").gt(0)) player.mcu.mantraSelected[2] = 1},
+            onPurchase() {
+                player.mse.miasma = player.mse.miasma.add(3);layers.mse.resetCheck()
+                if (getBuyableAmount("mse", "auto2").gt(0)) {
+                    if (hasUpgrade("mcu", 33)) player.mcu.mantraSelected[2] = 2
+                    else player.mcu.mantraSelected[2] = 1
+                }
+            },
             currencyLocation() { return player.mse },
             currencyInternalName: "ki",
             style() {
@@ -469,7 +475,13 @@ addLayer("mcu", {
             },
             unlocked() { return true },
             cost: new Decimal(1e12),
-            onPurchase() {player.mse.miasma = player.mse.miasma.add(6);layers.mse.resetCheck();if (getBuyableAmount("mse", "auto2").gt(0)) player.mcu.mantraSelected[3] = 1},
+            onPurchase() {
+                player.mse.miasma = player.mse.miasma.add(6);layers.mse.resetCheck()
+                if (getBuyableAmount("mse", "auto2").gt(0)) {
+                    if (hasUpgrade("mcu", 33)) player.mcu.mantraSelected[3] = 2
+                    else player.mcu.mantraSelected[3] = 1
+                }
+            },
             currencyLocation() { return player.mse },
             currencyInternalName: "ki",
             style() {
@@ -573,7 +585,7 @@ addLayer("mcu", {
         29: {
             fullDisplay() {
                 return "<h3>Cleaner Cleansers</h3><br>" +
-                    "Reduce the cleanser cost scaling effect<br><br>" +
+                    "Reduce the base of the cleaner cost scaling multiplier<br><br>" +
                     "Cost: " + formatShortWhole(tmp[this.layer].upgrades[this.id].cost) + " Ki<br>" +
                     "Penalty: +9 Miasma"
             },
@@ -606,8 +618,106 @@ addLayer("mcu", {
                 return look
             }
         },
-        // Upgrade that unlocks new deep breathing buyables
-        // Upgrade that keeps the first mantra always enabled
+        31: {
+            fullDisplay() {
+                return "<h3>Breathing Techniques</h3><br>" +
+                    "Unlock new deep breath buyables<br>[NOT IMPLEMENTED]<br><br>" +
+                    "Cost: " + formatShortWhole(tmp[this.layer].upgrades[this.id].cost) + " Ki<br>" +
+                    "Penalty: +10 Miasma"
+            },
+            unlocked() { return true },
+            cost: new Decimal(1e35),
+            onPurchase() {player.mse.miasma = player.mse.miasma.add(10);layers.mse.resetCheck()},
+            currencyLocation() { return player.mse },
+            currencyInternalName: "ki",
+            style() {
+                let look = {width: "130px", borderRadius: "15px", color: "white", border: "2px solid #735307", margin: "2px"}
+                hasUpgrade(this.layer, this.id) ? look.backgroundColor = "#1a3b0f" : !canAffordUpgrade(this.layer, this.id) ? look.backgroundColor =  "#361e1e" : look.backgroundColor = "black"
+                return look
+            }
+        },
+        32: {
+            fullDisplay() {
+                return "<h3>Paradoxical Cleansing</h3><br>" +
+                    "Increase cleanse gain based on miasma past 100<br>" +
+                    "Currently: x" + formatSimple(upgradeEffect(this.layer, this.id), 2) + "<br><br>" +
+                    "Cost: " + formatShortWhole(tmp[this.layer].upgrades[this.id].cost) + " Ki<br>" +
+                    "Penalty: +10 Miasma"
+            },
+            unlocked() { return true },
+            cost: new Decimal(1e40),
+            onPurchase() {player.mse.miasma = player.mse.miasma.add(10);layers.mse.resetCheck()},
+            currencyLocation() { return player.mse },
+            currencyInternalName: "ki",
+            effect() {return player.mse.miasma.sub(100).max(0).div(50).add(1)},
+            style() {
+                let look = {width: "130px", borderRadius: "15px", color: "white", border: "2px solid #735307", margin: "2px"}
+                hasUpgrade(this.layer, this.id) ? look.backgroundColor = "#1a3b0f" : !canAffordUpgrade(this.layer, this.id) ? look.backgroundColor =  "#361e1e" : look.backgroundColor = "black"
+                return look
+            }
+        },
+        33: {
+            fullDisplay() {
+                return "<h3>Multi-Mantra</h3><br>" +
+                    "Always keep the first mantra in a set active<br><br>" +
+                    "Cost: " + formatShortWhole(tmp[this.layer].upgrades[this.id].cost) + " Ki<br>" +
+                    "Penalty: +10 Miasma<br><small>[KEPT ON CLEANSING]</small>"
+            },
+            unlocked() { return true },
+            cost: new Decimal(1e45),
+            onPurchase() {
+                player.mse.miasma = player.mse.miasma.add(10);layers.mse.resetCheck();player.mcl.keptMiasma = player.mcl.keptMiasma.add(10)
+                for (let i = 0; i < player.mcu.mantraSelected.length; i++) {
+                    if (player.mcu.mantraSelected[i] == 1) {
+                        if (getBuyableAmount("mse", "auto2").gt(0)) player.mcu.mantraSelected[i] = 2
+                        else player.mcu.mantraSelected[i] = 0
+                    }
+                }
+            },
+            currencyLocation() { return player.mse },
+            currencyInternalName: "ki",
+            style() {
+                let look = {width: "130px", borderRadius: "15px", color: "white", border: "2px solid #735307", margin: "2px"}
+                hasUpgrade(this.layer, this.id) ? look.backgroundColor = "#1a3b0f" : !canAffordUpgrade(this.layer, this.id) ? look.backgroundColor =  "#361e1e" : look.backgroundColor = "black"
+                return look
+            }
+        },
+        34: {
+            fullDisplay() {
+                return "<h3>Even Cleaner Cleansers</h3><br>" +
+                    "Reduce the scaling of the cleaner cost scaling exponent<br><br>" +
+                    "Cost: " + formatShortWhole(tmp[this.layer].upgrades[this.id].cost) + " Ki<br>" +
+                    "Penalty: +10 Miasma"
+            },
+            unlocked() { return true },
+            cost: new Decimal(1e50),
+            onPurchase() {player.mse.miasma = player.mse.miasma.add(10);layers.mse.resetCheck()},
+            currencyLocation() { return player.mse },
+            currencyInternalName: "ki",
+            style() {
+                let look = {width: "130px", borderRadius: "15px", color: "white", border: "2px solid #735307", margin: "2px"}
+                hasUpgrade(this.layer, this.id) ? look.backgroundColor = "#1a3b0f" : !canAffordUpgrade(this.layer, this.id) ? look.backgroundColor =  "#361e1e" : look.backgroundColor = "black"
+                return look
+            }
+        },
+        35: {
+            fullDisplay() {
+                return "<h3>Opened Veins</h3><br>" +
+                    "Unlock 2 more meridian vessels<br>[NOT IMPLEMENTED]<br><br>" +
+                    "Cost: " + formatShortWhole(tmp[this.layer].upgrades[this.id].cost) + " Ki<br>" +
+                    "Penalty: +10 Miasma"
+            },
+            unlocked() { return true },
+            cost: new Decimal(1e55),
+            onPurchase() {player.mse.miasma = player.mse.miasma.add(10);layers.mse.resetCheck()},
+            currencyLocation() { return player.mse },
+            currencyInternalName: "ki",
+            style() {
+                let look = {width: "130px", borderRadius: "15px", color: "white", border: "2px solid #735307", margin: "2px"}
+                hasUpgrade(this.layer, this.id) ? look.backgroundColor = "#1a3b0f" : !canAffordUpgrade(this.layer, this.id) ? look.backgroundColor =  "#361e1e" : look.backgroundColor = "black"
+                return look
+            }
+        },
     },
     microtabs: {
         stuff: {
@@ -626,6 +736,7 @@ addLayer("mcu", {
                             ["upgrade", 16], ["upgrade", 17], ["upgrade", 18], ["upgrade", 19], ["upgrade", 20],
                             ["upgrade", 21], ["upgrade", 22], ["upgrade", 23], ["upgrade", 24], ["upgrade", 25],
                             ["upgrade", 26], ["upgrade", 27], ["upgrade", 28], ["upgrade", 29], ["upgrade", 30],
+                            ["upgrade", 31], ["upgrade", 32], ["upgrade", 33], ["upgrade", 34], ["upgrade", 35],
                         ], {maxWidth: "680px"}],
                         ["blank", "5px"],
                     ], {width: "680px", background: "#b8860b22", border: "3px solid #735307"}],

@@ -507,7 +507,7 @@ addLayer("mme", {
         player.mme.meridianDiv = new Decimal(1)
         player.mme.meridianDiv = player.mme.meridianDiv.mul(player.mme.meridian[3].effect[0])
         player.mme.meridianDiv = player.mme.meridianDiv.mul(player.mme.meridian[4].effect[0])
-        if (player.mcu.mantraSelected[2] == 1) player.mme.meridianDiv = player.mme.meridianDiv.mul(player.mcu.mantraEffects[31])
+        if (hasUpgrade("mcu", 33) || player.mcu.mantraSelected[2] == 1) player.mme.meridianDiv = player.mme.meridianDiv.mul(player.mcu.mantraEffects[31])
         if (getBuyableAmount("mse", "gen4").gt(0)) player.mme.meridianDiv = player.mme.meridianDiv.mul(1.1)
         player.mme.meridianDiv = player.mme.meridianDiv.mul(buyableEffect("mse", "me1"))
         player.mme.meridianDiv = player.mme.meridianDiv.mul(buyableEffect("mse", "me4"))
