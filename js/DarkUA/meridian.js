@@ -512,6 +512,7 @@ addLayer("mme", {
         player.mme.meridianDiv = player.mme.meridianDiv.mul(buyableEffect("mse", "me1"))
         player.mme.meridianDiv = player.mme.meridianDiv.mul(buyableEffect("mse", "me4"))
         if (hasMilestone("mci", 16)) player.mme.meridianDiv = player.mme.meridianDiv.mul(player.mci.flowEffects[5])
+        player.mme.meridianDiv = player.mme.meridianDiv.mul(buyableEffect("mcl", 31))
 
         player.mme.meridianKiDiv = new Decimal(1)
         player.mme.meridianKiDiv = player.mme.meridianKiDiv.mul(buyableEffect("mse", "me2"))
@@ -522,6 +523,7 @@ addLayer("mme", {
         if (player.mcu.mantraSelected[2] == 2) player.mme.penaltyDiv = player.mme.penaltyDiv.mul(player.mcu.mantraEffects[32])
         if (getBuyableAmount("mse", "gen4").gt(0)) player.mme.penaltyDiv = player.mme.penaltyDiv.mul(1.2)
         player.mme.penaltyDiv = player.mme.penaltyDiv.mul(buyableEffect("mse", "me3"))
+        player.mme.penaltyDiv = player.mme.penaltyDiv.mul(buyableEffect("mcl", 32))
 
         player.mme.baseCap = new Decimal(5)
         if (hasUpgrade("mcu", 19)) player.mme.baseCap = player.mme.baseCap.add(1)
@@ -561,6 +563,8 @@ addLayer("mme", {
             if (MERIDIANS[i].effect) player.mme.meridian[i].effect = run(MERIDIANS[i].effect, MERIDIANS[i])
             if (i > 0) player.mme.meridianTotal = player.mme.meridianTotal.add(player.mme.meridian[i].level.add(1).log(10))
         }
+        player.mme.meridianTotal = player.mme.meridianTotal.mul(buyableEffect("mcl", 33))
+
         player.mme.meridianEffect = Decimal.pow(1.02, player.mme.meridianTotal)
     },
     levelup(index, type = 0) {

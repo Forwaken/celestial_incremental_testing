@@ -73,12 +73,14 @@ addLayer("mci", {
         player.mci.flowGain = player.mci.flowGain.mul(buyableEffect("mdb", 26))
         player.mci.flowGain = player.mci.flowGain.mul(buyableEffect("mci", 13))
         if (player.mcu.mantraSelected[1] == 3) player.mci.flowGain = player.mci.flowGain.mul(player.mcu.mantraEffects[23])
-
+        player.mci.flowGain = player.mci.flowGain.mul(buyableEffect("mcl", 22))
+    
         // Concentrating
         player.mci.concentrateCap = new Decimal(30)
         if (hasUpgrade("mcu", 15)) player.mci.concentrateCap = player.mci.concentrateCap.add(10)
         if (player.mcu.mantraSelected[1] == 2) player.mci.concentrateCap = player.mci.concentrateCap.add(player.mcu.mantraEffects[22].sub(1))
         player.mci.concentrateCap = player.mci.concentrateCap.add(buyableEffect("mdb", 16).sub(1))
+        player.mci.concentrateCap = player.mci.concentrateCap.add(buyableEffect("mcl", 23).sub(1))
 
         player.mci.concentrateMult = new Decimal(1)
         if (hasUpgrade("mcu", 15)) player.mci.concentrateMult = player.mci.concentrateMult.mul(2)
@@ -99,6 +101,7 @@ addLayer("mci", {
         if (getBuyableAmount("mse", "gen3").gt(0)) player.mci.circSpeed = player.mci.circSpeed.mul(1.3)
         player.mci.circSpeed = player.mci.circSpeed.mul(buyableEffect("mse", "ci1"))
         player.mci.circSpeed = player.mci.circSpeed.mul(buyableEffect("mdb", 25))
+        player.mci.circSpeed = player.mci.circSpeed.mul(buyableEffect("mcl", 21))
 
         player.mci.circSpeed = player.mci.circSpeed.mul(player.mcu.tickspeed)
         if (hasUpgrade("mcu", 11)) player.mci.circCurrent = player.mci.circCurrent.add(Decimal.mul(player.mci.circSpeed, delta))

@@ -42,10 +42,10 @@ addLayer("mcl", {
         if (hasUpgrade("mcu", 32)) player.mcl.cleanseGain = player.mcl.cleanseGain.mul(upgradeEffect("mcu", 32))
         player.mcl.cleanseGain = player.mcl.cleanseGain.mul(buyableEffect("mcl", 51))
     
+        player.mcl.cleanseGain = player.mcl.cleanseGain.pow(buyableEffect("mcl", 53))
         player.mcl.cleanseGain = player.mcl.cleanseGain.pow(buyableEffect("mse", "cl3"))
 
-        if (player.mcl.highestCleanse.gt(0)) player.mcl.cleanseEffect = player.mcl.highestCleanse.add(1).log(10).div(50).add(1.1)
-        else player.mcl.cleanseEffect = new Decimal(1)
+        player.mcl.cleanseEffect = player.mcl.highestCleanse.add(1).log(10).div(1000)
 
         player.mcl.cleanserCap = new Decimal(5).add(buyableEffect("mse", "cl4").sub(1))
 
@@ -67,7 +67,7 @@ addLayer("mcl", {
                 
         for (let i = 0; i < player.mcu.upgrades.length; i++) {
             let upg = +player.mcu.upgrades[i]
-            if (i == 26 || i == 28 || i == 33) continue
+            if (upg == 26 || upg == 28 || upg == 33) continue
             player.mcu.upgrades.splice(i, 1);
             i--;
         }
@@ -132,14 +132,18 @@ addLayer("mcl", {
                 layers.mcl.resetCheck()
             },
             style() {
-                let look = {width: "400px", minHeight: "100px", borderRadius: "15px", color: "white", border: "2px solid #994c00", margin: "1px"}
+                let look = {width: "400px", minHeight: "100px", borderRadius: "15px", color: "white", border: "3px solid #994c00", margin: "1px"}
                 !this.canClick() ? look.backgroundColor =  "#361e1e" : look.backgroundColor = "black"
                 return look
             }
         },
         12: {
             title() { return "Respec cleansers<br><small style='font-size:13px'>(Does a cleanse reset)</small>"},
-            canClick() { return player.mcl.costSoftcap2.gt(1)},
+            canClick() {
+                let amt = new Decimal(0)
+                for (let i in player.mcl.buyables) {amt = amt.add(player.mcl.buyables[i])}
+                return amt.gt(0)
+            },
             unlocked: true,
             onClick() {
                 if (confirm("Are you sure you want to do a cleanse reset?")) {
@@ -170,7 +174,7 @@ addLayer("mcl", {
     buyables: {
         11: {
             costBase() { return new Decimal(1) },
-            costGrowth() { return new Decimal(1.3) },
+            costGrowth() { return new Decimal(2) },
             purchaseLimit() { return player.mcl.cleanserCap },
             currency() { return player.mcl.cleanse},
             pay(amt) { player.mcl.cleanse = this.currency().sub(amt); },
@@ -194,76 +198,14 @@ addLayer("mcl", {
                 layers.mcl.updateSoftcap(player.mcl.cleanserAmt.add(1))
             },
             style() {
-                let look = {width: "140px", height: "140px", color: "white", border: "4px solid #994c00", borderRadius: "20px", margin: "3px"}
+                let look = {width: "140px", height: "140px", color: "white", border: "3px solid #436968", outline: "3px solid #994c00", borderRadius: "20px", margin: "5px"}
                 getBuyableAmount(this.layer, this.id).gte(this.purchaseLimit()) ? look.backgroundColor = "#1a3b0f" : !this.canAfford() ? look.backgroundColor =  "#361e1e" : look.backgroundColor = "black"
                 return look
             }
         },
         12: {
-            costBase() { return new Decimal(1) },
-            costGrowth() { return new Decimal(1.3) },
-            purchaseLimit() { return player.mcl.cleanserCap },
-            currency() { return player.mcl.cleanse},
-            pay(amt) { player.mcl.cleanse = this.currency().sub(amt) },
-            effect(x) { return getBuyableAmount(this.layer, this.id).mul(0.3).add(1)},
-            unlocked() { return true },
-            cost(x) { return this.costGrowth().pow(x || getBuyableAmount(this.layer, this.id)).mul(this.costBase()).mul(player.mcl.costSoftcap).pow(player.mcl.costSoftcap2) },
-            canAfford() { return this.currency().gte(this.cost())},
-            display() {
-                return "<h3>Cleanser 1:2 (" + formatWhole(getBuyableAmount(this.layer, this.id)) + "/" + formatWhole(this.purchaseLimit()) + ")</h3>\n\
-                    Boost base Ki gain by +0.3.\n\
-                    Currently: +" + formatSimple(tmp[this.layer].buyables[this.id].effect.sub(1)) + "\n\
-                    Next: +" + formatSimple(getBuyableAmount(this.layer, this.id).mul(0.3).add(0.3)) + "\n\ \n\
-                    Cost: " + formatSimple(tmp[this.layer].buyables[this.id].cost) + " Cleanse\n\
-                    Penalty: +0.1 Miasma"
-            },
-            buy() {
-                this.pay(this.cost())
-                setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
-                player.mse.miasma = player.mse.miasma.add(0.1)
-                player.mcl.keptMiasma = player.mcl.keptMiasma.add(0.1)
-                layers.mcl.updateSoftcap(player.mcl.cleanserAmt.add(1))
-            },
-            style() {
-                let look = {width: "140px", height: "140px", color: "white", border: "4px solid #994c00", borderRadius: "20px", margin: "3px"}
-                getBuyableAmount(this.layer, this.id).gte(this.purchaseLimit()) ? look.backgroundColor = "#1a3b0f" : !this.canAfford() ? look.backgroundColor =  "#361e1e" : look.backgroundColor = "black"
-                return look
-            }
-        },
-        13: {
-            costBase() { return new Decimal(1) },
-            costGrowth() { return new Decimal(1.4) },
-            purchaseLimit() { return player.mcl.cleanserCap },
-            currency() { return player.mcl.cleanse},
-            pay(amt) { player.mcl.cleanse = this.currency().sub(amt) },
-            effect(x) { return getBuyableAmount(this.layer, this.id).div(50).add(1)},
-            unlocked() { return true },
-            cost(x) { return this.costGrowth().pow(x || getBuyableAmount(this.layer, this.id)).mul(this.costBase()).mul(player.mcl.costSoftcap).pow(player.mcl.costSoftcap2) },
-            canAfford() { return this.currency().gte(this.cost())},
-            display() {
-                return "<h3>Cleanser 1:3 (" + formatWhole(getBuyableAmount(this.layer, this.id)) + "/" + formatWhole(this.purchaseLimit()) + ")</h3>\n\
-                    Boost \"Cultivating\" base by +0.02.\n\
-                    Currently: +" + formatSimple(tmp[this.layer].buyables[this.id].effect.sub(1), 2) + "\n\
-                    Next: +" + formatSimple(getBuyableAmount(this.layer, this.id).div(50).add(0.02), 2) + "\n\ \n\
-                    Cost: " + formatSimple(tmp[this.layer].buyables[this.id].cost) + " Cleanse\n\
-                    Penalty: +0.1 Miasma"
-            },
-            buy() {
-                this.pay(this.cost())
-                setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
-                player.mse.miasma = player.mse.miasma.add(0.1)
-                player.mcl.keptMiasma = player.mcl.keptMiasma.add(0.1)
-                layers.mcl.updateSoftcap(player.mcl.cleanserAmt.add(1))
-            },
-            style() {
-                let look = {width: "140px", height: "140px", color: "white", border: "4px solid #994c00", borderRadius: "20px", margin: "3px"}
-                getBuyableAmount(this.layer, this.id).gte(this.purchaseLimit()) ? look.backgroundColor = "#1a3b0f" : !this.canAfford() ? look.backgroundColor =  "#361e1e" : look.backgroundColor = "black"
-                return look
-            }
-        },
-        14: {
-            costBase() { return new Decimal(1) },
-            costGrowth() { return new Decimal(1.5) },
+            costBase() { return new Decimal(10) },
+            costGrowth() { return new Decimal(3) },
             purchaseLimit() { return player.mcl.cleanserCap },
             currency() { return player.mcl.cleanse},
             pay(amt) { player.mcl.cleanse = this.currency().sub(amt) },
@@ -272,7 +214,7 @@ addLayer("mcl", {
             cost(x) { return this.costGrowth().pow(x || getBuyableAmount(this.layer, this.id)).mul(this.costBase()).mul(player.mcl.costSoftcap).pow(player.mcl.costSoftcap2) },
             canAfford() { return this.currency().gte(this.cost())},
             display() {
-                return "<h3>Cleanser 1:4 (" + formatWhole(getBuyableAmount(this.layer, this.id)) + "/" + formatWhole(this.purchaseLimit()) + ")</h3>\n\
+                return "<h3>Cleanser 1:2 (" + formatWhole(getBuyableAmount(this.layer, this.id)) + "/" + formatWhole(this.purchaseLimit()) + ")</h3>\n\
                     Boost base Ki gain by +^0.05.\n\
                     Currently: ^" + formatSimple(tmp[this.layer].buyables[this.id].effect, 2) + "\n\
                     Next: ^" + formatSimple(getBuyableAmount(this.layer, this.id).div(20).add(1.05), 2) + "\n\ \n\
@@ -287,14 +229,14 @@ addLayer("mcl", {
                 layers.mcl.updateSoftcap(player.mcl.cleanserAmt.add(1))
             },
             style() {
-                let look = {width: "140px", height: "140px", color: "white", border: "4px solid #994c00", borderRadius: "20px", margin: "3px"}
+                let look = {width: "140px", height: "140px", color: "white", border: "3px solid #436968", outline: "3px solid #994c00", borderRadius: "20px", margin: "5px"}
                 getBuyableAmount(this.layer, this.id).gte(this.purchaseLimit()) ? look.backgroundColor = "#1a3b0f" : !this.canAfford() ? look.backgroundColor =  "#361e1e" : look.backgroundColor = "black"
                 return look
             }
         },
-        15: {
-            costBase() { return new Decimal(1) },
-            costGrowth() { return new Decimal(1.5) },
+        13: {
+            costBase() { return new Decimal(250) },
+            costGrowth() { return new Decimal(5) },
             purchaseLimit() { return player.mcl.cleanserCap },
             currency() { return player.mcl.cleanse},
             pay(amt) { player.mcl.cleanse = this.currency().sub(amt) },
@@ -303,7 +245,7 @@ addLayer("mcl", {
             cost(x) { return this.costGrowth().pow(x || getBuyableAmount(this.layer, this.id)).mul(this.costBase()).mul(player.mcl.costSoftcap).pow(player.mcl.costSoftcap2) },
             canAfford() { return this.currency().gte(this.cost())},
             display() {
-                return "<h3>Cleanser 1:5 (" + formatWhole(getBuyableAmount(this.layer, this.id)) + "/" + formatWhole(this.purchaseLimit()) + ")</h3>\n\
+                return "<h3>Cleanser 1:3 (" + formatWhole(getBuyableAmount(this.layer, this.id)) + "/" + formatWhole(this.purchaseLimit()) + ")</h3>\n\
                     Boost Ki gain by +^0.02.\n\
                     Currently: ^" + formatSimple(tmp[this.layer].buyables[this.id].effect, 2) + "\n\
                     Next: ^" + formatSimple(getBuyableAmount(this.layer, this.id).div(50).add(1.02), 2) + "\n\ \n\
@@ -318,14 +260,45 @@ addLayer("mcl", {
                 layers.mcl.updateSoftcap(player.mcl.cleanserAmt.add(1))
             },
             style() {
-                let look = {width: "140px", height: "140px", color: "white", border: "4px solid #994c00", borderRadius: "20px", margin: "3px"}
+                let look = {width: "140px", height: "140px", color: "white", border: "3px solid #436968", outline: "3px solid #994c00", borderRadius: "20px", margin: "5px"}
                 getBuyableAmount(this.layer, this.id).gte(this.purchaseLimit()) ? look.backgroundColor = "#1a3b0f" : !this.canAfford() ? look.backgroundColor =  "#361e1e" : look.backgroundColor = "black"
                 return look
             }
         },
         21: {
             costBase() { return new Decimal(1) },
-            costGrowth() { return new Decimal(1.3) },
+            costGrowth() { return new Decimal(2) },
+            purchaseLimit() { return player.mcl.cleanserCap },
+            currency() { return player.mcl.cleanse},
+            pay(amt) { player.mcl.cleanse = this.currency().sub(amt); },
+            effect(x) { return Decimal.pow(1.4, getBuyableAmount(this.layer, this.id))},
+            unlocked() { return true },
+            cost(x) { return this.costGrowth().pow(x || getBuyableAmount(this.layer, this.id)).mul(this.costBase()).mul(player.mcl.costSoftcap).pow(player.mcl.costSoftcap2) },
+            canAfford() { return this.currency().gte(this.cost())},
+            display() {
+                return "<h3>Cleanser 2:1 (" + formatWhole(getBuyableAmount(this.layer, this.id)) + "/" + formatWhole(this.purchaseLimit()) + ")</h3>\n\
+                    Boost circulation speed by x1.4.\n\
+                    Currently: x" + formatSimple(tmp[this.layer].buyables[this.id].effect) + "\n\
+                    Next: x" + formatSimple(Decimal.pow(1.4, getBuyableAmount(this.layer, this.id).add(1))) + "\n\ \n\
+                    Cost: " + formatSimple(tmp[this.layer].buyables[this.id].cost) + " Cleanse\n\
+                    Penalty: +0.1 Miasma"
+            },
+            buy() {
+                this.pay(this.cost())
+                setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
+                player.mse.miasma = player.mse.miasma.add(0.1)
+                player.mcl.keptMiasma = player.mcl.keptMiasma.add(0.1)
+                layers.mcl.updateSoftcap(player.mcl.cleanserAmt.add(1))
+            },
+            style() {
+                let look = {width: "140px", height: "140px", color: "white", border: "3px solid #446346", outline: "3px solid #994c00", borderRadius: "20px", margin: "5px"}
+                getBuyableAmount(this.layer, this.id).gte(this.purchaseLimit()) ? look.backgroundColor = "#1a3b0f" : !this.canAfford() ? look.backgroundColor =  "#361e1e" : look.backgroundColor = "black"
+                return look
+            }
+        },
+        22: {
+            costBase() { return new Decimal(10) },
+            costGrowth() { return new Decimal(3) },
             purchaseLimit() { return player.mcl.cleanserCap },
             currency() { return player.mcl.cleanse},
             pay(amt) { player.mcl.cleanse = this.currency().sub(amt); },
@@ -334,8 +307,8 @@ addLayer("mcl", {
             cost(x) { return this.costGrowth().pow(x || getBuyableAmount(this.layer, this.id)).mul(this.costBase()).mul(player.mcl.costSoftcap).pow(player.mcl.costSoftcap2) },
             canAfford() { return this.currency().gte(this.cost())},
             display() {
-                return "<h3>Cleanser 2:1 (" + formatWhole(getBuyableAmount(this.layer, this.id)) + "/" + formatWhole(this.purchaseLimit()) + ")</h3>\n\
-                    Boost circulation speed by x1.2.\n\
+                return "<h3>Cleanser 2:2 (" + formatWhole(getBuyableAmount(this.layer, this.id)) + "/" + formatWhole(this.purchaseLimit()) + ")</h3>\n\
+                    Boost flow gain by x1.2.\n\
                     Currently: x" + formatSimple(tmp[this.layer].buyables[this.id].effect) + "\n\
                     Next: x" + formatSimple(Decimal.pow(1.2, getBuyableAmount(this.layer, this.id).add(1))) + "\n\ \n\
                     Cost: " + formatSimple(tmp[this.layer].buyables[this.id].cost) + " Cleanse\n\
@@ -349,14 +322,231 @@ addLayer("mcl", {
                 layers.mcl.updateSoftcap(player.mcl.cleanserAmt.add(1))
             },
             style() {
-                let look = {width: "140px", height: "140px", color: "white", border: "4px solid #994c00", borderRadius: "20px", margin: "3px"}
+                let look = {width: "140px", height: "140px", color: "white", border: "3px solid #446346", outline: "3px solid #994c00", borderRadius: "20px", margin: "5px"}
+                getBuyableAmount(this.layer, this.id).gte(this.purchaseLimit()) ? look.backgroundColor = "#1a3b0f" : !this.canAfford() ? look.backgroundColor =  "#361e1e" : look.backgroundColor = "black"
+                return look
+            }
+        },
+        23: {
+            costBase() { return new Decimal(250) },
+            costGrowth() { return new Decimal(5) },
+            purchaseLimit() { return player.mcl.cleanserCap },
+            currency() { return player.mcl.cleanse},
+            pay(amt) { player.mcl.cleanse = this.currency().sub(amt); },
+            effect(x) { return getBuyableAmount(this.layer, this.id).add(1)},
+            unlocked() { return true },
+            cost(x) { return this.costGrowth().pow(x || getBuyableAmount(this.layer, this.id)).mul(this.costBase()).mul(player.mcl.costSoftcap).pow(player.mcl.costSoftcap2) },
+            canAfford() { return this.currency().gte(this.cost())},
+            display() {
+                return "<h3>Cleanser 2:3 (" + formatWhole(getBuyableAmount(this.layer, this.id)) + "/" + formatWhole(this.purchaseLimit()) + ")</h3>\n\
+                    Increase concentration cap by +1.\n\
+                    Currently: +" + formatSimple(tmp[this.layer].buyables[this.id].effect.sub(1)) + "\n\
+                    Next: +" + formatSimple(getBuyableAmount(this.layer, this.id).add(1)) + "\n\ \n\
+                    Cost: " + formatSimple(tmp[this.layer].buyables[this.id].cost) + " Cleanse\n\
+                    Penalty: +0.1 Miasma"
+            },
+            buy() {
+                this.pay(this.cost())
+                setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
+                player.mse.miasma = player.mse.miasma.add(0.1)
+                player.mcl.keptMiasma = player.mcl.keptMiasma.add(0.1)
+                layers.mcl.updateSoftcap(player.mcl.cleanserAmt.add(1))
+            },
+            style() {
+                let look = {width: "140px", height: "140px", color: "white", border: "3px solid #446346", outline: "3px solid #994c00", borderRadius: "20px", margin: "5px"}
+                getBuyableAmount(this.layer, this.id).gte(this.purchaseLimit()) ? look.backgroundColor = "#1a3b0f" : !this.canAfford() ? look.backgroundColor =  "#361e1e" : look.backgroundColor = "black"
+                return look
+            }
+        },
+        31: {
+            costBase() { return new Decimal(1) },
+            costGrowth() { return new Decimal(2) },
+            purchaseLimit() { return player.mcl.cleanserCap },
+            currency() { return player.mcl.cleanse},
+            pay(amt) { player.mcl.cleanse = this.currency().sub(amt); },
+            effect(x) { return Decimal.pow(1.1, getBuyableAmount(this.layer, this.id))},
+            unlocked() { return true },
+            cost(x) { return this.costGrowth().pow(x || getBuyableAmount(this.layer, this.id)).mul(this.costBase()).mul(player.mcl.costSoftcap).pow(player.mcl.costSoftcap2) },
+            canAfford() { return this.currency().gte(this.cost())},
+            display() {
+                return "<h3>Cleanser 3:1 (" + formatWhole(getBuyableAmount(this.layer, this.id)) + "/" + formatWhole(this.purchaseLimit()) + ")</h3>\n\
+                    Reduce meridian requirements by /1.1.\n\
+                    Currently: /" + formatSimple(tmp[this.layer].buyables[this.id].effect) + "\n\
+                    Next: /" + formatSimple(Decimal.pow(1.1, getBuyableAmount(this.layer, this.id).add(1))) + "\n\ \n\
+                    Cost: " + formatSimple(tmp[this.layer].buyables[this.id].cost) + " Cleanse\n\
+                    Penalty: +0.1 Miasma"
+            },
+            buy() {
+                this.pay(this.cost())
+                setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
+                player.mse.miasma = player.mse.miasma.add(0.1)
+                player.mcl.keptMiasma = player.mcl.keptMiasma.add(0.1)
+                layers.mcl.updateSoftcap(player.mcl.cleanserAmt.add(1))
+            },
+            style() {
+                let look = {width: "140px", height: "140px", color: "white", border: "3px solid #4c2c5e", outline: "3px solid #994c00", borderRadius: "20px", margin: "5px"}
+                getBuyableAmount(this.layer, this.id).gte(this.purchaseLimit()) ? look.backgroundColor = "#1a3b0f" : !this.canAfford() ? look.backgroundColor =  "#361e1e" : look.backgroundColor = "black"
+                return look
+            }
+        },
+        32: {
+            costBase() { return new Decimal(10) },
+            costGrowth() { return new Decimal(3) },
+            purchaseLimit() { return player.mcl.cleanserCap },
+            currency() { return player.mcl.cleanse},
+            pay(amt) { player.mcl.cleanse = this.currency().sub(amt); },
+            effect(x) { return Decimal.pow(1.05, getBuyableAmount(this.layer, this.id))},
+            unlocked() { return true },
+            cost(x) { return this.costGrowth().pow(x || getBuyableAmount(this.layer, this.id)).mul(this.costBase()).mul(player.mcl.costSoftcap).pow(player.mcl.costSoftcap2) },
+            canAfford() { return this.currency().gte(this.cost())},
+            display() {
+                return "<h3>Cleanser 3:2 (" + formatWhole(getBuyableAmount(this.layer, this.id)) + "/" + formatWhole(this.purchaseLimit()) + ")</h3>\n\
+                    Reduce meridian penalties by /1.05.\n\
+                    Currently: /" + formatSimple(tmp[this.layer].buyables[this.id].effect, 2) + "\n\
+                    Next: /" + formatSimple(Decimal.pow(1.05, getBuyableAmount(this.layer, this.id).add(1)), 2) + "\n\ \n\
+                    Cost: " + formatSimple(tmp[this.layer].buyables[this.id].cost) + " Cleanse\n\
+                    Penalty: +0.1 Miasma"
+            },
+            buy() {
+                this.pay(this.cost())
+                setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
+                player.mse.miasma = player.mse.miasma.add(0.1)
+                player.mcl.keptMiasma = player.mcl.keptMiasma.add(0.1)
+                layers.mcl.updateSoftcap(player.mcl.cleanserAmt.add(1))
+            },
+            style() {
+                let look = {width: "140px", height: "140px", color: "white", border: "3px solid #4c2c5e", outline: "3px solid #994c00", borderRadius: "20px", margin: "5px"}
+                getBuyableAmount(this.layer, this.id).gte(this.purchaseLimit()) ? look.backgroundColor = "#1a3b0f" : !this.canAfford() ? look.backgroundColor =  "#361e1e" : look.backgroundColor = "black"
+                return look
+            }
+        },
+        33: {
+            costBase() { return new Decimal(250) },
+            costGrowth() { return new Decimal(5) },
+            purchaseLimit() { return player.mcl.cleanserCap },
+            currency() { return player.mcl.cleanse},
+            pay(amt) { player.mcl.cleanse = this.currency().sub(amt); },
+            effect(x) { return Decimal.pow(1.02, getBuyableAmount(this.layer, this.id))},
+            unlocked() { return true },
+            cost(x) { return this.costGrowth().pow(x || getBuyableAmount(this.layer, this.id)).mul(this.costBase()).mul(player.mcl.costSoftcap).pow(player.mcl.costSoftcap2) },
+            canAfford() { return this.currency().gte(this.cost())},
+            display() {
+                return "<h3>Cleanser 3:3 (" + formatWhole(getBuyableAmount(this.layer, this.id)) + "/" + formatWhole(this.purchaseLimit()) + ")</h3>\n\
+                    Boost effective total meridian level magnitudes by x1.02.\n\
+                    Currently: x" + formatSimple(tmp[this.layer].buyables[this.id].effect, 2) + "\n\
+                    Next: x" + formatSimple(Decimal.pow(1.02, getBuyableAmount(this.layer, this.id).add(1)), 2) + "\n\ \n\
+                    Cost: " + formatSimple(tmp[this.layer].buyables[this.id].cost) + " Cleanse\n\
+                    Penalty: +0.1 Miasma"
+            },
+            buy() {
+                this.pay(this.cost())
+                setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
+                player.mse.miasma = player.mse.miasma.add(0.1)
+                player.mcl.keptMiasma = player.mcl.keptMiasma.add(0.1)
+                layers.mcl.updateSoftcap(player.mcl.cleanserAmt.add(1))
+            },
+            style() {
+                let look = {width: "140px", height: "140px", color: "white", border: "3px solid #4c2c5e", outline: "3px solid #994c00", borderRadius: "20px", margin: "5px"}
+                getBuyableAmount(this.layer, this.id).gte(this.purchaseLimit()) ? look.backgroundColor = "#1a3b0f" : !this.canAfford() ? look.backgroundColor =  "#361e1e" : look.backgroundColor = "black"
+                return look
+            }
+        },
+        41: {
+            costBase() { return new Decimal(1) },
+            costGrowth() { return new Decimal(2) },
+            purchaseLimit() { return player.mcl.cleanserCap },
+            currency() { return player.mcl.cleanse},
+            pay(amt) { player.mcl.cleanse = this.currency().sub(amt); },
+            effect(x) { return Decimal.pow(1.3, getBuyableAmount(this.layer, this.id))},
+            unlocked() { return true },
+            cost(x) { return this.costGrowth().pow(x || getBuyableAmount(this.layer, this.id)).mul(this.costBase()).mul(player.mcl.costSoftcap).pow(player.mcl.costSoftcap2) },
+            canAfford() { return this.currency().gte(this.cost())},
+            display() {
+                return "<h3>Cleanser 4:1 (" + formatWhole(getBuyableAmount(this.layer, this.id)) + "/" + formatWhole(this.purchaseLimit()) + ")</h3>\n\
+                    Boost breath currency gain by x1.3.\n\
+                    Currently: x" + formatSimple(tmp[this.layer].buyables[this.id].effect) + "\n\
+                    Next: x" + formatSimple(Decimal.pow(1.3, getBuyableAmount(this.layer, this.id).add(1))) + "\n\ \n\
+                    Cost: " + formatSimple(tmp[this.layer].buyables[this.id].cost) + " Cleanse\n\
+                    Penalty: +0.1 Miasma"
+            },
+            buy() {
+                this.pay(this.cost())
+                setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
+                player.mse.miasma = player.mse.miasma.add(0.1)
+                player.mcl.keptMiasma = player.mcl.keptMiasma.add(0.1)
+                layers.mcl.updateSoftcap(player.mcl.cleanserAmt.add(1))
+            },
+            style() {
+                let look = {width: "140px", height: "140px", color: "white", border: "3px solid #555566", outline: "3px solid #994c00", borderRadius: "20px", margin: "5px"}
+                getBuyableAmount(this.layer, this.id).gte(this.purchaseLimit()) ? look.backgroundColor = "#1a3b0f" : !this.canAfford() ? look.backgroundColor =  "#361e1e" : look.backgroundColor = "black"
+                return look
+            }
+        },
+        42: {
+            costBase() { return new Decimal(10) },
+            costGrowth() { return new Decimal(3) },
+            purchaseLimit() { return player.mcl.cleanserCap },
+            currency() { return player.mcl.cleanse},
+            pay(amt) { player.mcl.cleanse = this.currency().sub(amt); },
+            effect(x) { return Decimal.pow(1.05, getBuyableAmount(this.layer, this.id))},
+            unlocked() { return true },
+            cost(x) { return this.costGrowth().pow(x || getBuyableAmount(this.layer, this.id)).mul(this.costBase()).mul(player.mcl.costSoftcap).pow(player.mcl.costSoftcap2) },
+            canAfford() { return this.currency().gte(this.cost())},
+            display() {
+                return "<h3>Cleanser 4:2 (" + formatWhole(getBuyableAmount(this.layer, this.id)) + "/" + formatWhole(this.purchaseLimit()) + ")</h3>\n\
+                    Reduce breath currency decay by /1.05.\n\
+                    Currently: /" + formatSimple(tmp[this.layer].buyables[this.id].effect, 2) + "\n\
+                    Next: /" + formatSimple(Decimal.pow(1.05, getBuyableAmount(this.layer, this.id).add(1)), 2) + "\n\ \n\
+                    Cost: " + formatSimple(tmp[this.layer].buyables[this.id].cost) + " Cleanse\n\
+                    Penalty: +0.1 Miasma"
+            },
+            buy() {
+                this.pay(this.cost())
+                setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
+                player.mse.miasma = player.mse.miasma.add(0.1)
+                player.mcl.keptMiasma = player.mcl.keptMiasma.add(0.1)
+                layers.mcl.updateSoftcap(player.mcl.cleanserAmt.add(1))
+            },
+            style() {
+                let look = {width: "140px", height: "140px", color: "white", border: "3px solid #555566", outline: "3px solid #994c00", borderRadius: "20px", margin: "5px"}
+                getBuyableAmount(this.layer, this.id).gte(this.purchaseLimit()) ? look.backgroundColor = "#1a3b0f" : !this.canAfford() ? look.backgroundColor =  "#361e1e" : look.backgroundColor = "black"
+                return look
+            }
+        },
+        43: {
+            costBase() { return new Decimal(250) },
+            costGrowth() { return new Decimal(5) },
+            purchaseLimit() { return player.mcl.cleanserCap },
+            currency() { return player.mcl.cleanse},
+            pay(amt) { player.mcl.cleanse = this.currency().sub(amt) },
+            effect(x) { return getBuyableAmount(this.layer, this.id).div(100).add(1)},
+            unlocked() { return true },
+            cost(x) { return this.costGrowth().pow(x || getBuyableAmount(this.layer, this.id)).mul(this.costBase()).mul(player.mcl.costSoftcap).pow(player.mcl.costSoftcap2) },
+            canAfford() { return this.currency().gte(this.cost())},
+            display() {
+                return "<h3>Cleanser 4:3 (" + formatWhole(getBuyableAmount(this.layer, this.id)) + "/" + formatWhole(this.purchaseLimit()) + ")</h3>\n\
+                    Boost breath currency gain by +^0.01.\n\
+                    Currently: ^" + formatSimple(tmp[this.layer].buyables[this.id].effect, 2) + "\n\
+                    Next: ^" + formatSimple(getBuyableAmount(this.layer, this.id).div(100).add(1.01), 2) + "\n\ \n\
+                    Cost: " + formatSimple(tmp[this.layer].buyables[this.id].cost) + " Cleanse\n\
+                    Penalty: +0.1 Miasma"
+            },
+            buy() {
+                this.pay(this.cost())
+                setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
+                player.mse.miasma = player.mse.miasma.add(0.1)
+                player.mcl.keptMiasma = player.mcl.keptMiasma.add(0.1)
+                layers.mcl.updateSoftcap(player.mcl.cleanserAmt.add(1))
+            },
+            style() {
+                let look = {width: "140px", height: "140px", color: "white", border: "3px solid #555566", outline: "3px solid #994c00", borderRadius: "20px", margin: "5px"}
                 getBuyableAmount(this.layer, this.id).gte(this.purchaseLimit()) ? look.backgroundColor = "#1a3b0f" : !this.canAfford() ? look.backgroundColor =  "#361e1e" : look.backgroundColor = "black"
                 return look
             }
         },
         51: {
             costBase() { return new Decimal(1) },
-            costGrowth() { return new Decimal(5) },
+            costGrowth() { return new Decimal(3) },
             purchaseLimit() { return player.mcl.cleanserCap },
             currency() { return player.mcl.cleanse},
             pay(amt) { player.mcl.cleanse = this.currency().sub(amt); },
@@ -380,13 +570,13 @@ addLayer("mcl", {
                 layers.mcl.updateSoftcap(player.mcl.cleanserAmt.add(1))
             },
             style() {
-                let look = {width: "140px", height: "140px", color: "white", border: "4px solid #994c00", borderRadius: "20px", margin: "3px"}
+                let look = {width: "140px", height: "140px", color: "white", border: "3px solid #512800", outline: "3px solid #994c00", borderRadius: "20px", margin: "5px"}
                 getBuyableAmount(this.layer, this.id).gte(this.purchaseLimit()) ? look.backgroundColor = "#1a3b0f" : !this.canAfford() ? look.backgroundColor =  "#361e1e" : look.backgroundColor = "black"
                 return look
             }
         },
         52: {
-            costBase() { return new Decimal(1) },
+            costBase() { return new Decimal(25) },
             costGrowth() { return new Decimal(5) },
             purchaseLimit() { return player.mcl.cleanserCap },
             currency() { return player.mcl.cleanse},
@@ -411,26 +601,26 @@ addLayer("mcl", {
                 layers.mcl.updateSoftcap(player.mcl.cleanserAmt.add(1))
             },
             style() {
-                let look = {width: "140px", height: "140px", color: "white", border: "4px solid #994c00", borderRadius: "20px", margin: "3px"}
+                let look = {width: "140px", height: "140px", color: "white", border: "3px solid #512800", outline: "3px solid #994c00", borderRadius: "20px", margin: "5px"}
                 getBuyableAmount(this.layer, this.id).gte(this.purchaseLimit()) ? look.backgroundColor = "#1a3b0f" : !this.canAfford() ? look.backgroundColor =  "#361e1e" : look.backgroundColor = "black"
                 return look
             }
         },
         53: {
-            costBase() { return new Decimal(1) },
-            costGrowth() { return new Decimal(5) },
+            costBase() { return new Decimal(1000) },
+            costGrowth() { return new Decimal(10) },
             purchaseLimit() { return player.mcl.cleanserCap },
             currency() { return player.mcl.cleanse},
-            pay(amt) { player.mcl.cleanse = this.currency().sub(amt); },
-            effect(x) { return getBuyableAmount(this.layer, this.id).div(5).add(1)},
+            pay(amt) { player.mcl.cleanse = this.currency().sub(amt) },
+            effect(x) { return getBuyableAmount(this.layer, this.id).div(50).add(1)},
             unlocked() { return true },
             cost(x) { return this.costGrowth().pow(x || getBuyableAmount(this.layer, this.id)).mul(this.costBase()).mul(player.mcl.costSoftcap).pow(player.mcl.costSoftcap2) },
             canAfford() { return this.currency().gte(this.cost())},
             display() {
                 return "<h3>Cleanser 5:3 (" + formatWhole(getBuyableAmount(this.layer, this.id)) + "/" + formatWhole(this.purchaseLimit()) + ")</h3>\n\
-                    Boost miasma cap by +0.2.\n\
-                    Currently: +" + formatSimple(tmp[this.layer].buyables[this.id].effect.sub(1)) + "\n\
-                    Next: +" + formatSimple(getBuyableAmount(this.layer, this.id).add(1).div(5)) + "\n\ \n\
+                    Boost cleanse gain by +^0.02.\n\
+                    Currently: ^" + formatSimple(tmp[this.layer].buyables[this.id].effect, 2) + "\n\
+                    Next: ^" + formatSimple(getBuyableAmount(this.layer, this.id).div(50).add(1.02), 2) + "\n\ \n\
                     Cost: " + formatSimple(tmp[this.layer].buyables[this.id].cost) + " Cleanse\n\
                     Penalty: +0.1 Miasma"
             },
@@ -442,69 +632,7 @@ addLayer("mcl", {
                 layers.mcl.updateSoftcap(player.mcl.cleanserAmt.add(1))
             },
             style() {
-                let look = {width: "140px", height: "140px", color: "white", border: "4px solid #994c00", borderRadius: "20px", margin: "3px"}
-                getBuyableAmount(this.layer, this.id).gte(this.purchaseLimit()) ? look.backgroundColor = "#1a3b0f" : !this.canAfford() ? look.backgroundColor =  "#361e1e" : look.backgroundColor = "black"
-                return look
-            }
-        },
-        54: {
-            costBase() { return new Decimal(1) },
-            costGrowth() { return new Decimal(10) },
-            purchaseLimit() { return player.mcl.cleanserCap },
-            currency() { return player.mcl.cleanse},
-            pay(amt) { player.mcl.cleanse = this.currency().sub(amt); },
-            effect(x) { return getBuyableAmount(this.layer, this.id).div(1000).add(1)},
-            unlocked() { return true },
-            cost(x) { return this.costGrowth().pow(x || getBuyableAmount(this.layer, this.id)).mul(this.costBase()).mul(player.mcl.costSoftcap).pow(player.mcl.costSoftcap2) },
-            canAfford() { return this.currency().gte(this.cost())},
-            display() {
-                return "<h3>Cleanser 5:4 (" + formatWhole(getBuyableAmount(this.layer, this.id)) + "/" + formatWhole(this.purchaseLimit()) + ")</h3>\n\
-                    Gain some source energy per second.\n\
-                    Currently: +" + formatSimple(tmp[this.layer].buyables[this.id].effect.sub(1)) + "%/s\n\
-                    Next: +" + formatSimple(getBuyableAmount(this.layer, this.id).add(1).div(10)) + "%/s\n\ \n\
-                    Cost: " + formatSimple(tmp[this.layer].buyables[this.id].cost) + " Cleanse\n\
-                    Penalty: +0.1 Miasma"
-            },
-            buy() {
-                this.pay(this.cost())
-                setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
-                player.mse.miasma = player.mse.miasma.add(0.1)
-                player.mcl.keptMiasma = player.mcl.keptMiasma.add(0.1)
-                layers.mcl.updateSoftcap(player.mcl.cleanserAmt.add(1))
-            },
-            style() {
-                let look = {width: "140px", height: "140px", color: "white", border: "4px solid #994c00", borderRadius: "20px", margin: "3px"}
-                getBuyableAmount(this.layer, this.id).gte(this.purchaseLimit()) ? look.backgroundColor = "#1a3b0f" : !this.canAfford() ? look.backgroundColor =  "#361e1e" : look.backgroundColor = "black"
-                return look
-            }
-        },
-        55: {
-            costBase() { return new Decimal(1) },
-            costGrowth() { return new Decimal(10) },
-            purchaseLimit() { return player.mcl.cleanserCap },
-            currency() { return player.mcl.cleanse},
-            pay(amt) { player.mcl.cleanse = this.currency().sub(amt); },
-            effect(x) { return getBuyableAmount(this.layer, this.id).div(1000).add(1)},
-            unlocked() { return true },
-            cost(x) { return this.costGrowth().pow(x || getBuyableAmount(this.layer, this.id)).mul(this.costBase()).mul(player.mcl.costSoftcap).pow(player.mcl.costSoftcap2) },
-            canAfford() { return this.currency().gte(this.cost())},
-            display() {
-                return "<h3>Cleanser 5:5 (" + formatWhole(getBuyableAmount(this.layer, this.id)) + "/" + formatWhole(this.purchaseLimit()) + ")</h3>\n\
-                    Gain some miasmic energy per second.\n\
-                    Currently: +" + formatSimple(tmp[this.layer].buyables[this.id].effect.sub(1)) + "%/s\n\
-                    Next: +" + formatSimple(getBuyableAmount(this.layer, this.id).add(1).div(10)) + "%/s\n\ \n\
-                    Cost: " + formatSimple(tmp[this.layer].buyables[this.id].cost) + " Cleanse\n\
-                    Penalty: +0.1 Miasma"
-            },
-            buy() {
-                this.pay(this.cost())
-                setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
-                player.mse.miasma = player.mse.miasma.add(0.1)
-                player.mcl.keptMiasma = player.mcl.keptMiasma.add(0.1)
-                layers.mcl.updateSoftcap(player.mcl.cleanserAmt.add(1))
-            },
-            style() {
-                let look = {width: "140px", height: "140px", color: "white", border: "4px solid #994c00", borderRadius: "20px", margin: "3px"}
+                let look = {width: "140px", height: "140px", color: "white", border: "3px solid #512800", outline: "3px solid #994c00", borderRadius: "20px", margin: "5px"}
                 getBuyableAmount(this.layer, this.id).gte(this.purchaseLimit()) ? look.backgroundColor = "#1a3b0f" : !this.canAfford() ? look.backgroundColor =  "#361e1e" : look.backgroundColor = "black"
                 return look
             }
@@ -522,9 +650,11 @@ addLayer("mcl", {
                     ["clickable", 12],
                     ["blank", "10px"],
                     ["row", [
-                        ["buyable", 11], ["buyable", 12], ["buyable", 13], ["buyable", 14], ["buyable", 15],
-                        ["buyable", 21], ["buyable", 22], ["buyable", 23], ["buyable", 24], ["buyable", 25],
-                        ["buyable", 51], ["buyable", 52], ["buyable", 53], ["buyable", 54], ["buyable", 55],
+                        ["column", [["buyable", 11], ["buyable", 12], ["buyable", 13]]],
+                        ["column", [["buyable", 21], ["buyable", 22], ["buyable", 23]]],
+                        ["column", [["buyable", 31], ["buyable", 32], ["buyable", 33]]],
+                        ["column", [["buyable", 41], ["buyable", 42], ["buyable", 43]]],
+                        ["column", [["buyable", 51], ["buyable", 52], ["buyable", 53]]],
                     ], {maxWidth: "800px"}],
                 ],
             },
@@ -551,7 +681,7 @@ addLayer("mcl", {
                 return look
             }],
         ]],
-        ["raw-html", () => {return "Boosts mantra effectiveness by ^" + formatSimple(player.mcl.cleanseEffect, 3)}, {color: "white", fontSize: "20px", fontFamily: "monospace"}],
+        ["raw-html", () => {return "Generates Source/Miasmic Energy at +" + formatSimple(player.mcl.cleanseEffect.mul(100), 2) + "%/s"}, {color: "white", fontSize: "20px", fontFamily: "monospace"}],
         ["tooltip-row", [
             ["raw-html", () => {return formatSimple(player.mcl.keptMiasma) + " Miasma is kept on cleanse reset"}, {color: "white", fontSize: "16px", fontFamily: "monospace"}],
             ["raw-html", () => {return "<div class='bottomTooltip'>Kept Miasma is based on<br>cleansers and kept<br>cultivation upgrades.</div>"}],

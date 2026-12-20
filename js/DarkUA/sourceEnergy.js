@@ -46,8 +46,7 @@ addLayer("mse", {
         player.mse.kiPerSec = player.mse.kiPerSec.add(buyableEffect("mse", "ki1").sub(1))
         player.mse.kiPerSec = player.mse.kiPerSec.add(buyableEffect("mse", "ki7").sub(1))
         if (player.mcu.mantraSelected[0] == 3) player.mse.kiPerSec = player.mse.kiPerSec.add(player.mcu.mantraEffects[13])
-        player.mse.kiPerSec = player.mse.kiPerSec.add(buyableEffect("mcl", 12).sub(1))
-        player.mse.kiPerSec = player.mse.kiPerSec.add(1).pow(buyableEffect("mdb", 14)).pow(buyableEffect("mcl", 14)).sub(1)
+        player.mse.kiPerSec = player.mse.kiPerSec.add(1).pow(buyableEffect("mdb", 14)).pow(buyableEffect("mcl", 12)).sub(1)
 
         if (hasMilestone("mci", 11)) player.mse.kiPerSec = player.mse.kiPerSec.mul(player.mci.flowEffects[0])
         if (hasMilestone("mci", 12)) player.mse.kiPerSec = player.mse.kiPerSec.mul(player.mci.flowEffects[1])
@@ -71,7 +70,7 @@ addLayer("mse", {
         
         player.mse.kiPerSec = player.mse.kiPerSec.pow(buyableEffect("mse", "ki6"))
         if (hasUpgrade("mcu", 27)) player.mse.kiPerSec = player.mse.kiPerSec.pow(upgradeEffect("mcu", 27))
-        player.mse.kiPerSec = player.mse.kiPerSec.pow(buyableEffect("mcl", 15))
+        player.mse.kiPerSec = player.mse.kiPerSec.pow(buyableEffect("mcl", 13))
 
         player.mse.kiPerSec = player.mse.kiPerSec.mul(player.mcu.tickspeed)
         if (player.sma.inStarmetalChallenge && player.dotf.miasmata) player.mse.ki = player.mse.ki.add(player.mse.kiPerSec.mul(delta))
@@ -87,8 +86,8 @@ addLayer("mse", {
         if (hasMilestone("mci", 19)) player.mse.sourceEnergyGain = player.mse.sourceEnergyGain.mul(player.mci.flowEffects[8])
         player.mse.sourceEnergyGain = player.mse.sourceEnergyGain.mul(buyableEffect("mse", "se4"))
 
-        player.mse.sourceEnergyPerSec = buyableEffect("mcl", 54).sub(1).mul(player.mse.sourceEnergyGain).mul(player.mcu.tickspeed)
-        if (player.mcl.buyables[54].gt(0)) {
+        player.mse.sourceEnergyPerSec = player.mcl.cleanseEffect.mul(player.mse.sourceEnergyGain).mul(player.mcu.tickspeed)
+        if (player.mcl.highestCleanse.gt(0)) {
             player.mse.sourceEnergy = player.mse.sourceEnergy.add(player.mse.sourceEnergyPerSec.mul(delta))
             player.mse.totalSourceEnergy = player.mse.totalSourceEnergy.add(player.mse.sourceEnergyPerSec.mul(delta))
         }
@@ -101,8 +100,8 @@ addLayer("mse", {
         if (hasMilestone("mci", 19)) player.mse.miasmicEnergyGain = player.mse.miasmicEnergyGain.mul(player.mci.flowEffects[8])
         player.mse.miasmicEnergyGain = player.mse.miasmicEnergyGain.mul(buyableEffect("mse", "mie4"))
 
-        player.mse.miasmicEnergyPerSec = buyableEffect("mcl", 55).sub(1).mul(player.mse.miasmicEnergyGain).mul(player.mcu.tickspeed)
-        if (player.mcl.buyables[55].gt(0)) {
+        player.mse.miasmicEnergyPerSec = player.mcl.cleanseEffect.mul(player.mse.miasmicEnergyGain).mul(player.mcu.tickspeed)
+        if (player.mcl.highestCleanse.gt(0)) {
             player.mse.miasmicEnergy = player.mse.miasmicEnergy.add(player.mse.miasmicEnergyPerSec.mul(delta))
             player.mse.totalMiasmicEnergy = player.mse.totalMiasmicEnergy.add(player.mse.miasmicEnergyPerSec.mul(delta))
         }
@@ -112,7 +111,6 @@ addLayer("mse", {
         player.mse.miasmaCap = player.mse.miasmaCap.add(buyableEffect("mse", "mia1").sub(1))
         player.mse.miasmaCap = player.mse.miasmaCap.add(buyableEffect("mse", "mia3").sub(1))
         if (hasMilestone("mci", 14)) player.mse.miasmaCap = player.mse.miasmaCap.add(player.mci.flowEffects[3].sub(1))
-        player.mse.miasmaCap = player.mse.miasmaCap.add(buyableEffect("mcl", 53).sub(1))
         player.mse.miasmaCap = player.mse.miasmaCap.mul(buyableEffect("mse", "mia2"))
         player.mse.miasmaCap = player.mse.miasmaCap.mul(buyableEffect("mse", "mia4"))
         player.mse.miasmaCap = player.mse.miasmaCap.mul(buyableEffect("mse", "mia6"))
@@ -3150,12 +3148,13 @@ addLayer("mse", {
             ], () => {return {position: "relative", background: "no-repeat 0% 0% / 49.8% 100% repeating-linear-gradient(45deg, #D2878922 0 15px, #D2878933 0 30px), no-repeat 50% 0% / 0.4% 100% linear-gradient(#5ab28c88), no-repeat 100% 0% / 49.8% 100% repeating-linear-gradient(135deg, #87d2d022 0 15px, #87d2d033 0 30px)", width: "3000px", height: "3000px", zoom: player.mse.zoom}}],
         ], {border: "3px solid #5ab28c", width: "800px", height: "700px", flexFlow: "column", marginTop: "-3px"}],
         ["style-row", [
-            ["style-row", [["raw-html", "Zoom<br>Multiplier", {color: "white", fontSize: "16px", fontFamily: "monospace"}]], {width: "100px", height: "37px", lineHeight: "1", borderLeft: "3px solid #5ab28c"}],
+            ["style-row", [["raw-html", "Zoom<br>Multiplier", {color: "white", fontSize: "16px", fontFamily: "monospace"}]], {width: "150px", height: "37px", lineHeight: "1"}],
             ["style-column", [
                 ["blank", "5px"],
                 ["raw-html", () => {return "x" + formatSimple(player.mse.zoom)}, {color: "var(--textColor)", fontSize: "16px", fontFamily: "monospace"}],
                 ["slider", ["zoom", 0.3, 1.7, 0.1]],
-            ], {width: "203px", height: "37px", backgroundColor: "#12231c", color: "white", borderLeft: "3px solid #5ab28c", borderRight: "3px solid #5ab28c"}],
+            ], {width: "245px", height: "37px", backgroundColor: "#12231c", color: "white", borderLeft: "3px solid #5ab28c"}],
+            ["style-row", [["raw-html", "Leaving dark universe alpha performs a<br>source energy reset.", {color: "white", fontSize: "16px", fontFamily: "monospace"}]], {width: "399px", height: "37px", lineHeight: "1", borderLeft: "3px solid #5ab28c"}],
         ], {width: "800px", height: "37px", background: "#87d2d044", border: "3px solid #5ab28c", borderRadius: "0 0 20px 20px", marginTop: "-3px"}],
         ["blank", "25px"],
     ],

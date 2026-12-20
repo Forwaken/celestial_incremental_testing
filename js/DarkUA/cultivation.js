@@ -48,7 +48,6 @@ addLayer("mcu", {
         if (player.mcu.mantraSelected[0] == 2) player.mcu.tickspeed = player.mcu.tickspeed.mul(player.mcu.mantraEffects[12])
 
         let mantraPower = new Decimal(1)
-        mantraPower = mantraPower.mul(player.mcl.cleanseEffect)
 
         player.mcu.mantraEffects[11] = player.mse.ki.add(1).log(10).add(1).pow(mantraPower)
         player.mcu.mantraEffects[12] = player.mse.ki.add(1).log(10).pow(0.5).div(4).add(1).pow(mantraPower)
@@ -252,7 +251,7 @@ addLayer("mcu", {
         12: {
             fullDisplay() {
                 return "<h3>Cultivating</h3><br>" +
-                    "Boost ki gain by x" + formatSimple(buyableEffect("mse", "ki3").add(buyableEffect("mcl", 13)).sub(0.8), 2) + " per cultivation upgrade<br>" +
+                    "Boost ki gain by x" + formatSimple(buyableEffect("mse", "ki3").add(0.2), 2) + " per cultivation upgrade<br>" +
                     "Currently: x" + formatSimple(upgradeEffect(this.layer, this.id), 2) + "<br><br>" +
                     "Cost: " + formatShortWhole(tmp[this.layer].upgrades[this.id].cost) + " Ki<br>" +
                     "Penalty: +0.5 Miasma"
@@ -262,7 +261,7 @@ addLayer("mcu", {
             onPurchase() {player.mse.miasma = player.mse.miasma.add(0.5);layers.mse.resetCheck()},
             currencyLocation() { return player.mse },
             currencyInternalName: "ki",
-            effect() {return Decimal.pow(buyableEffect("mse", "ki3").add(buyableEffect("mcl", 13)).sub(0.8), player.mcu.upgrades.length)},
+            effect() {return Decimal.pow(buyableEffect("mse", "ki3").add(0.2), player.mcu.upgrades.length)},
             style() {
                 let look = {width: "130px", borderRadius: "15px", color: "white", border: "2px solid #735307", margin: "2px"}
                 hasUpgrade(this.layer, this.id) ? look.backgroundColor = "#1a3b0f" : !canAffordUpgrade(this.layer, this.id) ? look.backgroundColor =  "#361e1e" : look.backgroundColor = "black"

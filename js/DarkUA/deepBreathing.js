@@ -40,8 +40,10 @@ addLayer("mdb", {
         player.mdb.inhalationGain = player.mdb.inhalationGain.mul(buyableEffect("mse", "db3"))
         player.mdb.inhalationGain = player.mdb.inhalationGain.mul(buyableEffect("mse", "db7"))
         if (hasMilestone("mci", 17)) player.mdb.inhalationGain = player.mdb.inhalationGain.mul(player.mci.flowEffects[6])
+        player.mdb.inhalationGain = player.mdb.inhalationGain.mul(buyableEffect("mcl", 41))
             
         player.mdb.inhalationGain = player.mdb.inhalationGain.pow(buyableEffect("mdb", 13))
+        player.mdb.inhalationGain = player.mdb.inhalationGain.pow(buyableEffect("mcl", 43))
 
         player.mdb.exhalationGain = new Decimal(1)
         player.mdb.exhalationGain = player.mdb.exhalationGain.mul(buyableEffect("mdb", 12))
@@ -52,14 +54,17 @@ addLayer("mdb", {
         player.mdb.exhalationGain = player.mdb.exhalationGain.mul(buyableEffect("mse", "db4"))
         player.mdb.exhalationGain = player.mdb.exhalationGain.mul(buyableEffect("mse", "db7"))
         if (hasMilestone("mci", 17)) player.mdb.exhalationGain = player.mdb.exhalationGain.mul(player.mci.flowEffects[6])
+        player.mdb.exhalationGain = player.mdb.exhalationGain.mul(buyableEffect("mcl", 41))
             
         player.mdb.exhalationGain = player.mdb.exhalationGain.pow(buyableEffect("mdb", 13))
+        player.mdb.exhalationGain = player.mdb.exhalationGain.pow(buyableEffect("mcl", 43))
 
         player.mdb.decayRate = new Decimal(0.8)
         player.mdb.decayRate = player.mdb.decayRate.div(buyableEffect("mdb", 23))
         if (player.mcu.mantraSelected[3] == 2) player.mdb.decayRate = player.mdb.decayRate.div(player.mcu.mantraEffects[42])
         if (hasUpgrade("mcu", 24)) player.mdb.decayRate = player.mdb.decayRate.div(1.1)
         player.mdb.decayRate = player.mdb.decayRate.div(buyableEffect("mse", "db4"))
+        player.mdb.decayRate = player.mdb.decayRate.div(buyableEffect("mcl", 42))
 
         player.mdb.breathCap = new Decimal(10)
         player.mdb.breathCap = player.mdb.breathCap.div(buyableEffect("mse", "db3"))
