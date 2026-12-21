@@ -48,6 +48,7 @@ addLayer("mcu", {
         if (player.mcu.mantraSelected[0] == 2) player.mcu.tickspeed = player.mcu.tickspeed.mul(player.mcu.mantraEffects[12])
 
         let mantraPower = new Decimal(1)
+        mantraPower = mantraPower.mul(player.mcl.cleanseEffect)
 
         player.mcu.mantraEffects[11] = player.mse.ki.add(1).log(10).add(1).pow(mantraPower)
         player.mcu.mantraEffects[12] = player.mse.ki.add(1).log(10).pow(0.5).div(4).add(1).pow(mantraPower)
@@ -586,11 +587,11 @@ addLayer("mcu", {
                 return "<h3>Cleaner Cleansers</h3><br>" +
                     "Reduce the base of the cleaner cost scaling multiplier<br><br>" +
                     "Cost: " + formatShortWhole(tmp[this.layer].upgrades[this.id].cost) + " Ki<br>" +
-                    "Penalty: +9 Miasma"
+                    "Penalty: +9 Miasma<br><small>[KEPT ON CLEANSING]</small>"
             },
             unlocked() { return true },
             cost: new Decimal(1e27),
-            onPurchase() {player.mse.miasma = player.mse.miasma.add(9);layers.mse.resetCheck()},
+            onPurchase() {player.mse.miasma = player.mse.miasma.add(9);layers.mse.resetCheck();player.mcl.keptMiasma = player.mcl.keptMiasma.add(9)},
             currencyLocation() { return player.mse },
             currencyInternalName: "ki",
             style() {
@@ -683,14 +684,14 @@ addLayer("mcu", {
         },
         34: {
             fullDisplay() {
-                return "<h3>Even Cleaner Cleansers</h3><br>" +
-                    "Reduce the scaling of the cleaner cost scaling exponent<br><br>" +
+                return "<h3>Source Generation</h3><br>" +
+                    "Generate +0.1%/s source/miasmic energy<br><br>" +
                     "Cost: " + formatShortWhole(tmp[this.layer].upgrades[this.id].cost) + " Ki<br>" +
-                    "Penalty: +10 Miasma"
+                    "Penalty: +10 Miasma<br><small>[KEPT ON CLEANSING]</small>"
             },
             unlocked() { return true },
             cost: new Decimal(1e50),
-            onPurchase() {player.mse.miasma = player.mse.miasma.add(10);layers.mse.resetCheck()},
+            onPurchase() {player.mse.miasma = player.mse.miasma.add(10);layers.mse.resetCheck();player.mcl.keptMiasma = player.mcl.keptMiasma.add(10)},
             currencyLocation() { return player.mse },
             currencyInternalName: "ki",
             style() {

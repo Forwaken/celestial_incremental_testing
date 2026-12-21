@@ -32,7 +32,7 @@
 		"Black Heart/stagnantSynestia.js", "Black Heart/depth4.js", "Black Heart/alephsChamber.js", "Black Heart/laboratory.js", "DarkU1/grassJump.js",
 		"Hive/nest.js", "Check Back/gwaTemple.js", "Zar/zarDungeon.js", "Black Heart/creation.js", "DarkU1/rerollPoints.js",
 		"Hex/tera.js", "Hex/sins.js", "Hex/tempering.js", "Black Heart/bulletHellNeo.js",
-		"DarkU1/darkOTF.js", "DarkUA/cultivation.js", "DarkUA/circulation.js", "DarkUA/sourceEnergy.js", "DarkUA/meridian.js", "DarkUA/deepBreathing.js", "DarkUA/cleansing.js",
+		"DarkU1/darkOTF.js", "DarkUA/cultivation.js", "DarkUA/circulation.js", "DarkUA/sourceEnergy.js", "DarkUA/meridian.js", "DarkUA/deepBreathing.js", "DarkUA/cleansing.js", "DarkUA/wasteland.js",
 		"DarkAU1/aniciffo.js", "DarkAU1/timeRadiation.js", "DarkAU1/spaceRadiation.js", "DarkAU1/mindRadiation.js", "DarkAU1/heartRadiation.js",
 		"DarkAU1/decay.js", "DarkAU1/hopeRadiation.js", "DarkAU1/rageRadiation.js", "DarkAU1/labyrinth.js", "DarkAU1/msb.js", "DarkAU1/msb2.js", "DarkAU1/msb3.js",
 		"Check Back/diamondDust.js", "Check Back/treasureRoom.js", "Check Back/reclock.js", "Hall of Celestials/celestialHall2.js",
@@ -354,7 +354,7 @@ function updateStyles() {
 		case "dotf":
 			layerBG = "linear-gradient(45deg, #140019, #000e26)"
 			break;
-		case "mcu": case "mci": case "mse": case "mme": case "mdb": case "mcl":
+		case "mcu": case "mci": case "mse": case "mme": case "mdb": case "mcl": case "mwa":
 			layerBG = "linear-gradient(0deg, #111, #361010)"
 			break;
 		case "ani": case "tr": case "sr": case "mr": case "hr": case "hor": case "rar": case "anl":
@@ -918,7 +918,7 @@ function updateStyles() {
 	    const eclipse = document.getElementById("solar-eclipse-bg");
     	if (eclipse) eclipse.remove();
 	}
-	if (!options.performanceMode && (player.tab == "mcu" || player.tab == "mci" || player.tab == "mse" || player.tab == "mme" || player.tab == "mdb" || player.tab == "mcl")) {
+	if (!options.performanceMode && (player.tab == "mcu" || player.tab == "mci" || player.tab == "mse" || player.tab == "mme" || player.tab == "mdb" || player.tab == "mcl" || player.tab == "mwa")) {
 	    if (!document.getElementById("miasma-background")) {
     	    // Create embers background container
 	        const miasmaBg = document.createElement("div");
@@ -1209,7 +1209,7 @@ function updateStyles() {
 		case "za": case "cf": case "wof": case "sm": case "cbs": case "car": case "zd":
             player.musuniverse = "DS"
 			break;
-		case "mcu": case "mci": case "mse": case "mme": case "mdb": case "mcl":
+		case "mcu": case "mci": case "mse": case "mme": case "mdb": case "mcl": case "mwa":
 			player.musuniverse = "DA"
 			break;
 	}

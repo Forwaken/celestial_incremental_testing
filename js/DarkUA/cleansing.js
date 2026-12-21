@@ -1,6 +1,6 @@
 addLayer("mcl", {
     name: "<span style='text-shadow:0 0 20px #cc6600'>Cleansing</span>", // This is optional, only used in a few places, If absent it just uses the layer id.
-    symbol: "<span style='text-shadow:0 0 20px #cc6600'>CL</span>", // This appears on the layer's node. Default is the id with the first letter capitalized
+    symbol: "<span style='text-shadow:0 0 20px #cc6600'>Cl</span>", // This appears on the layer's node. Default is the id with the first letter capitalized
     universe: "DA",
     row: 1,
     position: 0, // Horizontal position within a row. By default it uses the layer id and sorts in alphabetical order
@@ -35,7 +35,7 @@ addLayer("mcl", {
     update(delta) {
         let onepersec = new Decimal(1)
 
-        player.mcl.cleanseGain = Decimal.pow(1.5, player.mme.meridianTotal.sub(15).max(0))
+        player.mcl.cleanseGain = Decimal.pow(1.5, player.mme.meridianTotal.sub(15).pow(0.9).max(0))
         if (hasUpgrade("mse", "gen6")) player.mcl.cleanseGain = player.mcl.cleanseGain.mul(2)
         if (hasMilestone("mci", 18)) player.mcl.cleanseGain = player.mcl.cleanseGain.mul(player.mci.flowEffects[7])
         player.mcl.cleanseGain = player.mcl.cleanseGain.mul(buyableEffect("mse", "cl1"))
@@ -45,13 +45,13 @@ addLayer("mcl", {
         player.mcl.cleanseGain = player.mcl.cleanseGain.pow(buyableEffect("mcl", 53))
         player.mcl.cleanseGain = player.mcl.cleanseGain.pow(buyableEffect("mse", "cl3"))
 
-        player.mcl.cleanseEffect = player.mcl.highestCleanse.add(1).log(10).div(1000)
+        player.mcl.cleanseEffect = player.mcl.highestCleanse.gt(0) ? player.mcl.highestCleanse.add(1).log(10).div(20).add(1.1) : new Decimal(1)
 
-        player.mcl.cleanserCap = new Decimal(5).add(buyableEffect("mse", "cl4").sub(1))
+        player.mcl.cleanserCap = new Decimal(5).add(buyableEffect("mse", "cl5").sub(1))
 
         player.mcl.cleanserAmt = new Decimal(0)
         for (let i in player.mcl.buyables) {player.mcl.cleanserAmt = player.mcl.cleanserAmt.add(player.mcl.buyables[i])}
-        player.mcl.cleanserAmt = player.mcl.cleanserAmt.sub(buyableEffect("mcl", 52).sub(1)).sub(buyableEffect("mse", "cl5").sub(1)).max(0)
+        player.mcl.cleanserAmt = player.mcl.cleanserAmt.sub(buyableEffect("mcl", 52).sub(1)).sub(buyableEffect("mse", "cl4").sub(1)).max(0)
         layers.mcl.updateSoftcap(player.mcl.cleanserAmt)
     },
     resetCheck() {
@@ -62,12 +62,11 @@ addLayer("mcl", {
 
         // Cultivation
         player.subtabs["mcu"]["stuff"] = "Upgrades"
-        player.mcu.upgrades.splice(0, player.mcu.upgrades.length)
         player.mcu.mantraSelected = [0, 0, 0, 0, 0]
                 
         for (let i = 0; i < player.mcu.upgrades.length; i++) {
             let upg = +player.mcu.upgrades[i]
-            if (upg == 26 || upg == 28 || upg == 33) continue
+            if (upg == 26 || upg == 28 || upg == 29 || upg == 33 || upg == 34) continue
             player.mcu.upgrades.splice(i, 1);
             i--;
         }
@@ -116,8 +115,7 @@ addLayer("mcl", {
     updateSoftcap(amt) {
         if (hasUpgrade("mcu", 29)) player.mcl.costSoftcap = Decimal.pow(1.4, amt)
         else player.mcl.costSoftcap = Decimal.pow(1.5, amt)
-        if (hasUpgrade("mcu", 34)) player.mcl.costSoftcap2 = amt.pow(0.65).div(150).add(1)
-        else player.mcl.costSoftcap2 = amt.pow(0.7).div(100).add(1)
+        player.mcl.costSoftcap2 = amt.pow(0.7).div(100).add(1)
     },
     clickables: {
         11: {
@@ -157,6 +155,9 @@ addLayer("mcl", {
                     player.mcl.keptMiasma = new Decimal(0)
                     if (hasUpgrade("mse", 26)) player.mcl.keptMiasma = player.mcl.keptMiasma.add(7)
                     if (hasUpgrade("mse", 28)) player.mcl.keptMiasma = player.mcl.keptMiasma.add(8)
+                    if (hasUpgrade("mse", 29)) player.mcl.keptMiasma = player.mcl.keptMiasma.add(9)
+                    if (hasUpgrade("mse", 33)) player.mcl.keptMiasma = player.mcl.keptMiasma.add(10)
+                    if (hasUpgrade("mse", 34)) player.mcl.keptMiasma = player.mcl.keptMiasma.add(10)
                     player.mcl.cleanse = player.mcl.totalCleanse
 
                     layers.mcl.resetCheck()
@@ -681,7 +682,7 @@ addLayer("mcl", {
                 return look
             }],
         ]],
-        ["raw-html", () => {return "Generates Source/Miasmic Energy at +" + formatSimple(player.mcl.cleanseEffect.mul(100), 2) + "%/s"}, {color: "white", fontSize: "20px", fontFamily: "monospace"}],
+        ["raw-html", () => {return "Highest cleanse boosts mantra effectiveness by ^" + formatSimple(player.mcl.cleanseEffect, 3)}, {color: "white", fontSize: "20px", fontFamily: "monospace"}],
         ["tooltip-row", [
             ["raw-html", () => {return formatSimple(player.mcl.keptMiasma) + " Miasma is kept on cleanse reset"}, {color: "white", fontSize: "16px", fontFamily: "monospace"}],
             ["raw-html", () => {return "<div class='bottomTooltip'>Kept Miasma is based on<br>cleansers and kept<br>cultivation upgrades.</div>"}],

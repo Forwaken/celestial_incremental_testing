@@ -86,8 +86,8 @@ addLayer("mse", {
         if (hasMilestone("mci", 19)) player.mse.sourceEnergyGain = player.mse.sourceEnergyGain.mul(player.mci.flowEffects[8])
         player.mse.sourceEnergyGain = player.mse.sourceEnergyGain.mul(buyableEffect("mse", "se4"))
 
-        player.mse.sourceEnergyPerSec = player.mcl.cleanseEffect.mul(player.mse.sourceEnergyGain).mul(player.mcu.tickspeed)
-        if (player.mcl.highestCleanse.gt(0)) {
+        player.mse.sourceEnergyPerSec = !hasUpgrade("mcu", 34) ? new Decimal(0) : player.mse.sourceEnergyGain.div(1000).mul(player.mcu.tickspeed)
+        if (hasUpgrade("mcu", 34)) {
             player.mse.sourceEnergy = player.mse.sourceEnergy.add(player.mse.sourceEnergyPerSec.mul(delta))
             player.mse.totalSourceEnergy = player.mse.totalSourceEnergy.add(player.mse.sourceEnergyPerSec.mul(delta))
         }
@@ -100,8 +100,8 @@ addLayer("mse", {
         if (hasMilestone("mci", 19)) player.mse.miasmicEnergyGain = player.mse.miasmicEnergyGain.mul(player.mci.flowEffects[8])
         player.mse.miasmicEnergyGain = player.mse.miasmicEnergyGain.mul(buyableEffect("mse", "mie4"))
 
-        player.mse.miasmicEnergyPerSec = player.mcl.cleanseEffect.mul(player.mse.miasmicEnergyGain).mul(player.mcu.tickspeed)
-        if (player.mcl.highestCleanse.gt(0)) {
+        player.mse.miasmicEnergyPerSec = !hasUpgrade("mcu", 34) ? new Decimal(0) : player.mse.miasmicEnergyGain.div(1000).mul(player.mcu.tickspeed)
+        if (hasUpgrade("mcu", 34)) {
             player.mse.miasmicEnergy = player.mse.miasmicEnergy.add(player.mse.miasmicEnergyPerSec.mul(delta))
             player.mse.totalMiasmicEnergy = player.mse.totalMiasmicEnergy.add(player.mse.miasmicEnergyPerSec.mul(delta))
         }
@@ -117,8 +117,9 @@ addLayer("mse", {
 
         if (player.mse.tempMiasma.gt(0)) {
             player.mse.tempMiasma = player.mse.tempMiasma.sub(player.mse.tempMiasma.div(20).max(0.05).mul(delta)).max(0)
-
         }
+
+        if (Decimal.gt(player.mse.clickables[11], 0)) player.mse.clickables[11] = Decimal.sub(player.mse.clickables[11], delta)
     },
     resetCheck(forced = false, external = false) {
         if (forced || (player.mse.miasma.add(player.mse.tempMiasma).gte(player.mse.miasmaCap))) {
@@ -229,11 +230,15 @@ addLayer("mse", {
     },
     clickables: {
         11: {
-            title() { return "Condense progress into:<br>" + formatSimple(player.mse.sourceEnergyGain) + " source energy<br>" + formatSimple(player.mse.miasmicEnergyGain) + " miasmic energy<br><small>Requires 5 Miasma</small>" },
+            title() { return Decimal.gt(player.mse.clickables[11], 0) ? "Are you sure you want to do a source energy reset?" : "Condense progress into:<br>" + formatSimple(player.mse.sourceEnergyGain) + " source energy<br>" + formatSimple(player.mse.miasmicEnergyGain) + " miasmic energy<br><small>Requires 5 Miasma</small>" },
             canClick() { return player.mse.miasma.gte(5) },
             unlocked() { return player.mse.totalSourceEnergy.gt(0) },
             onClick() {
-                layers.mse.resetCheck(true)
+                if (Decimal.gt(player.mse.clickables[11], 0)) {
+                    layers.mse.resetCheck(true)
+                } else {
+                    player.mse.clickables[11] = new Decimal(3)
+                }
             },
             style() {
                 let look = {width: "190px", minHeight: "46px", fontSize: "8px", lineHeight: "0.8", color: "white", border: "3px solid #735307", borderLeftWidth: "2px", borderRightWidth: "2px", borderRadius: "0px"}
@@ -1440,7 +1445,7 @@ addLayer("mse", {
         "auto1": {
             costBase() { return new Decimal(10) },
             costGrowth() { return new Decimal(1.3) },
-            purchaseLimit() { return new Decimal(15) },
+            purchaseLimit() { return new Decimal(25) },
             currency() { return player.mse.sourceEnergy},
             pay(amt) { player.mse.sourceEnergy = this.currency().sub(amt) },
             effect(x) {return getBuyableAmount(this.layer, this.id).add(11)},
@@ -3020,7 +3025,7 @@ addLayer("mse", {
         },
         "cl4": {
             costBase() { return new Decimal(2500) },
-            costGrowth() { return new Decimal(5) },
+            costGrowth() { return new Decimal(2) },
             purchaseLimit() { return new Decimal(5) },
             currency() { return player.mse.sourceEnergy},
             pay(amt) { player.mse.sourceEnergy = this.currency().sub(amt) },
@@ -3031,10 +3036,10 @@ addLayer("mse", {
             branches: ["cl1"],
             display() {
                 return "<div class='innerContainer' style='width:106px;height:50px;border-bottom:1px solid white'>\
-                    Increase cleanser buy cap by +1\
+                    Reduce effective cleanser amount by -1\
                     <div style='width:1px;height:calc(100% - 3px);background:white;margin-top:3px'></div><h3 style='padding:2px;margin:2px'>" + formatShortWhole(getBuyableAmount(this.layer, this.id)) + "<hr style='width:20px'>" + formatShortWhole(this.purchaseLimit()) + "</h3></div><div class='innerContainer' style='width:106px;height:30px;border-bottom:1px solid white'><span>\
-                    Currently: +" + formatSimple(tmp[this.layer].buyables[this.id].effect.sub(1)) + "<br>" +
-                    "Next: +" + formatSimple(getBuyableAmount(this.layer, this.id).add(1)) + "\n\
+                    Currently: -" + formatSimple(tmp[this.layer].buyables[this.id].effect.sub(1)) + "<br>" +
+                    "Next: -" + formatSimple(getBuyableAmount(this.layer, this.id).add(1)) + "\n\
                     </span></div><div class='innerContainer' style='width:106px;height:30px'>\
                     Cost: " + formatSimple(tmp[this.layer].buyables[this.id].cost) + "<br>Source Energy\
                     </div>"
@@ -3062,8 +3067,8 @@ addLayer("mse", {
         },
         "cl5": {
             costBase() { return new Decimal(10000) },
-            costGrowth() { return new Decimal(2) },
-            purchaseLimit() { return new Decimal(10) },
+            costGrowth() { return new Decimal(5) },
+            purchaseLimit() { return new Decimal(5) },
             currency() { return player.mse.sourceEnergy},
             pay(amt) { player.mse.sourceEnergy = this.currency().sub(amt) },
             effect(x) {return getBuyableAmount(this.layer, this.id).add(1)},
@@ -3073,10 +3078,10 @@ addLayer("mse", {
             branches: ["cl4"],
             display() {
                 return "<div class='innerContainer' style='width:106px;height:50px;border-bottom:1px solid white'>\
-                    Reduce effective cleanser amount by +1\
+                    Increase cleanser buy cap by +1\
                     <div style='width:1px;height:calc(100% - 3px);background:white;margin-top:3px'></div><h3 style='padding:2px;margin:2px'>" + formatShortWhole(getBuyableAmount(this.layer, this.id)) + "<hr style='width:20px'>" + formatShortWhole(this.purchaseLimit()) + "</h3></div><div class='innerContainer' style='width:106px;height:30px;border-bottom:1px solid white'><span>\
-                    Currently: -" + formatSimple(tmp[this.layer].buyables[this.id].effect.sub(1)) + "<br>" +
-                    "Next: -" + formatSimple(getBuyableAmount(this.layer, this.id).add(1)) + "\n\
+                    Currently: +" + formatSimple(tmp[this.layer].buyables[this.id].effect.sub(1)) + "<br>" +
+                    "Next: +" + formatSimple(getBuyableAmount(this.layer, this.id).add(1)) + "\n\
                     </span></div><div class='innerContainer' style='width:106px;height:30px'>\
                     Cost: " + formatSimple(tmp[this.layer].buyables[this.id].cost) + "<br>Source Energy\
                     </div>"
@@ -3113,13 +3118,15 @@ addLayer("mse", {
         ]],
         ["blank", "25px"],
         ["style-row", [
-            ["style-row", [
-                ["raw-html", () => {return "You have " + formatSimple(player.mse.sourceEnergy, 2) + " Source Energy <small>(+" + formatSimple(player.mse.sourceEnergyGain, 2) + ")"}, {color: "white", fontSize: "18px", fontFamily: "monospace"}],
-            ], {width: "398px", height: "37px", background: "#87d2d044", borderRight: "3px solid #5ab28c", borderRadius: "17px 0 0 0"}],
-            ["style-row", [
-                ["raw-html", () => {return "You have " + formatSimple(player.mse.miasmicEnergy, 2) + " Miasmic Energy <small>(+" + formatSimple(player.mse.miasmicEnergyGain, 2) + ")"}, {color: "white", fontSize: "18px", fontFamily: "monospace"}],
-            ], {width: "399px", height: "37px", background: "#D2878944", borderRadius: "0 17px 0 0"}], //#8b3437
-        ], {width: "800px", height: "37px", border: "3px solid #5ab28c", borderRadius: "20px 20px 0 0"}],
+            ["style-column", [
+                ["raw-html", () => {return "You have " + formatSimple(player.mse.sourceEnergy, 2) + " Source Energy"}, {color: "white", fontSize: "18px", fontFamily: "monospace"}],
+                ["raw-html", () => {return player.mse.sourceEnergyPerSec.gt(0) ? "(+" + formatSimple(player.mse.sourceEnergyGain, 2) + ") [+" + formatSimple(player.mse.sourceEnergyPerSec, 2) + "/s]" : "(+" + formatSimple(player.mse.sourceEnergyGain, 2) + ")"}, {color: "white", fontSize: "16px", fontFamily: "monospace"}],
+            ], {width: "398px", height: "47px", background: "#87d2d044", borderRight: "3px solid #5ab28c", borderRadius: "17px 0 0 0"}],
+            ["style-column", [
+                ["raw-html", () => {return "You have " + formatSimple(player.mse.miasmicEnergy, 2) + " Miasmic Energy"}, {color: "white", fontSize: "18px", fontFamily: "monospace"}],
+                ["raw-html", () => {return player.mse.miasmicEnergyPerSec.gt(0) ? "(+" + formatSimple(player.mse.miasmicEnergyGain, 2) + ") [+" + formatSimple(player.mse.miasmicEnergyPerSec, 2) + "/s]" : "(+" + formatSimple(player.mse.miasmicEnergyGain, 2) + ")"}, {color: "white", fontSize: "16px", fontFamily: "monospace"}],
+            ], {width: "399px", height: "47px", background: "#D2878944", borderRadius: "0 17px 0 0"}], //#8b3437
+        ], {width: "800px", height: "47px", border: "3px solid #5ab28c", borderRadius: "20px 20px 0 0"}],
         ["centered-draggable-scroll-row", [
             ["style-row", [
                 // Left Side

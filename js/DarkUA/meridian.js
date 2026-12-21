@@ -217,7 +217,7 @@ const MERIDIANS = {
     },
     10: {
         name: "Large Intestine Point",
-        base: [new Decimal(4)],
+        base: [new Decimal(25)],
         scale: [new Decimal(1.5)],
         resource() {return [player.mme.meridian[9].level]},
         resourceName: ["SI:P Levels"],
@@ -236,7 +236,7 @@ const MERIDIANS = {
     },
     11: {
         name: "Spleen Point",
-        base: [new Decimal(12)],
+        base: [new Decimal(100)],
         scale: [new Decimal(1.6)],
         resource() {return [player.mme.meridian[9].level]},
         resourceName: ["SI:P Levels"],
@@ -345,7 +345,7 @@ const MERIDIANS = {
 }
 addLayer("mme", {
     name: "Meridian", // This is optional, only used in a few places, If absent it just uses the layer id.
-    symbol: "ME", // This appears on the layer's node. Default is the id with the first letter capitalized
+    symbol: "Me", // This appears on the layer's node. Default is the id with the first letter capitalized
     universe: "DA",
     row: 1,
     position: 0, // Horizontal position within a row. By default it uses the layer id and sorts in alphabetical order
