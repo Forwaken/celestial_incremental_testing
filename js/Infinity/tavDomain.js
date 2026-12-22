@@ -385,9 +385,9 @@ addLayer("tad", {
 
         // MATTER MODIFIERS
         player.tad.matterBase = new Decimal(0)
-        for (let i = 11; i < 45; ) {
+        for (let i = 11; i < 46; ) {
             player.tad.matterBase = player.tad.matterBase.add(buyableEffect("tad", i))
-            if (i % 10 == 4) {i = i+7} else {i++}
+            if (i % 10 == 5) {i = i+6} else {i++}
         }
 
         player.tad.matterGain = player.tad.matterBase
@@ -398,8 +398,9 @@ addLayer("tad", {
         if (hasAchievement("achievements", 221)) player.tad.matterGain = player.tad.matterGain.mul(1.5)
         player.tad.matterGain = player.tad.matterGain.mul(player.tad.amplificationBoost)
         if (hasUpgrade("tad", 111)) player.tad.matterGain = player.tad.matterGain.mul(2)
-        for (let i = 1; i < 5; i++) {
-            if (hasUpgrade("tad", 103+(i*10))) {
+        for (let i = 1; i < 6; i++) {
+            let val = i > 4 ? i+1 : i
+            if (hasUpgrade("tad", 103+(val*10))) {
                 if (hasUpgrade("tad", 153)) player.tad.matterGain = player.tad.matterGain.mul(Decimal.add(Decimal.sumArithmeticSeries(getBuyableAmount("tad", 10+i), player.tad.accumulationMult, player.tad.accumulationMult.div(10), 0), 1))
                 else player.tad.matterGain = player.tad.matterGain.mul(getBuyableAmount("tad", 10+i).mul(player.tad.accumulationMult).add(1))
             }
@@ -462,6 +463,7 @@ addLayer("tad", {
         if (hasUpgrade("tad", 146)) player.tad.amplificationBase = player.tad.amplificationBase.mul(upgradeEffect("tad", 146))
         player.tad.amplificationBase = player.tad.amplificationBase.mul(buyableEffect("tad", 202))
         player.tad.amplificationBase = player.tad.amplificationBase.mul(buyableEffect("tad", 502))
+        if (hasUpgrade("tad", 162)) player.tad.amplificationBase = player.tad.amplificationBase.mul(upgradeEffect("tad", 162))
 
         if (hasUpgrade("tad", 126)) player.tad.amplificationBase = player.tad.amplificationBase.add(upgradeEffect("tad", 126).sub(1))
         
@@ -511,10 +513,8 @@ addLayer("tad", {
             let currReq = Decimal.pow(1.05, player.tad.simplifiers[i].level).mul(base).mul(player.tad.simplifiers[i].level.add(1))
 
             let divisor = buyableEffect("tad", 401+i)
-            if (i == 0) {
-                if (player.tad.altInfinities.infested.milestone.gte(1)) divisor = divisor.mul(player.tad.altInfinities.infested.effect1)
-                divisor = divisor.mul(player.tad.alterationEffect)
-            }
+            if (i == 0) if (player.tad.altInfinities.infested.milestone.gte(1)) divisor = divisor.mul(player.tad.altInfinities.infested.effect1)
+            if (hasUpgrade("tad", 166) || i == 0) divisor = divisor.mul(player.tad.alterationEffect)
             if (hasUpgrade("tad", 156)) divisor = divisor.mul(upgradeEffect("tad", 156))
             divisor = divisor.mul(buyableEffect("tad", 504))
             divisor = divisor.mul(buyableEffect("om", 17))
@@ -1056,6 +1056,10 @@ addLayer("tad", {
             unlocked() { return true },
             onClick() {
                 player.tad.accumulationMax = true
+                buyBuyable("tad", 45)
+                buyBuyable("tad", 35)
+                buyBuyable("tad", 25)
+                buyBuyable("tad", 15)
                 buyBuyable("tad", 44)
                 buyBuyable("tad", 43)
                 buyBuyable("tad", 42)
@@ -2228,6 +2232,98 @@ addLayer("tad", {
                 return look
             },
         },
+        161: {
+            title: "Infinitum (6:1)",
+            unlocked() {return hasUpgrade("tera", "hex6") && hasUpgrade("tad", 155)},
+            description() {return "Unlock another row of accumulators."},
+            cost: new Decimal(1e50),
+            currencyLocation() { return player.tad },
+            currencyDisplayName: "Infinitum",
+            currencyInternalName: "infinitum",
+            style() {
+                let look = {width: "130px", minHeight: "110px", color: "rgba(0,0,0,0.8)", border: "3px solid rgba(0,0,0,0.5)", borderRadius: "15px", margin: "2px"}
+                hasUpgrade(this.layer, this.id) ? look.background = "#77bf5f" : !canAffordUpgrade(this.layer, this.id) ? look.background = "#bf8f8f" : look.background = "#9194FA"
+                return look
+            },
+        },
+        162: {
+            title: "Infinitum (6:2)",
+            unlocked() {return hasUpgrade("tera", "hex6") && hasUpgrade("tad", 155)},
+            description() {return "Total amplifiers boost amplifier base."},
+            cost: new Decimal(1e60),
+            currencyLocation() { return player.tad },
+            currencyDisplayName: "Infinitum",
+            currencyInternalName: "infinitum",
+            effect() {
+                let amt = new Decimal(0)
+                for (let i = 301; i < 307; i++) {
+                    amt = amt.add(player.tad.buyables[i])
+                }
+                return Decimal.pow(1.01, amt)
+            },
+            effectDisplay() { return "x" + formatSimple(upgradeEffect(this.layer, this.id)) }, // Add formatting to the effect
+            style() {
+                let look = {width: "130px", minHeight: "110px", color: "rgba(0,0,0,0.8)", border: "3px solid rgba(0,0,0,0.5)", borderRadius: "15px", margin: "2px"}
+                hasUpgrade(this.layer, this.id) ? look.background = "#77bf5f" : !canAffordUpgrade(this.layer, this.id) ? look.background = "#bf8f8f" : look.background = "#9194FA"
+                return look
+            },
+        },
+        163: {
+            title: "Infinitum (6:4)",
+            unlocked() {return hasUpgrade("tera", "hex6") && hasUpgrade("tad", 155)},
+            description() {return "Unlock 2nd effect for Accumulator (1:5)."},
+            cost: new Decimal(1e80),
+            currencyLocation() { return player.tad },
+            currencyDisplayName: "Infinitum",
+            currencyInternalName: "infinitum",
+            style() {
+                let look = {width: "130px", minHeight: "110px", color: "rgba(0,0,0,0.8)", border: "3px solid rgba(0,0,0,0.5)", borderRadius: "15px", margin: "2px"}
+                hasUpgrade(this.layer, this.id) ? look.background = "#77bf5f" : !canAffordUpgrade(this.layer, this.id) ? look.background = "#bf8f8f" : look.background = "#9194FA"
+                return look
+            },
+        },
+        164: {
+            title: "Infinitum (6:5)",
+            unlocked() {return hasUpgrade("tera", "hex6") && hasUpgrade("tad", 155)},
+            description() {return "[NOT ADDED YET]."},
+            cost: new Decimal(1e90),
+            currencyLocation() { return player.tad },
+            currencyDisplayName: "Infinitum",
+            currencyInternalName: "infinitum",
+            style() {
+                let look = {width: "130px", minHeight: "110px", color: "rgba(0,0,0,0.8)", border: "3px solid rgba(0,0,0,0.5)", borderRadius: "15px", margin: "2px"}
+                hasUpgrade(this.layer, this.id) ? look.background = "#77bf5f" : !canAffordUpgrade(this.layer, this.id) ? look.background = "#bf8f8f" : look.background = "#9194FA"
+                return look
+            },
+        },
+        165: {
+            title: "Infinitum (6:6)",
+            unlocked() {return hasUpgrade("tera", "hex6") && hasUpgrade("tad", 155)},
+            description() {return "[NOT ADDED YET]."},
+            cost: new Decimal(1e100),
+            currencyLocation() { return player.tad },
+            currencyDisplayName: "Infinitum",
+            currencyInternalName: "infinitum",
+            style() {
+                let look = {width: "130px", minHeight: "110px", color: "rgba(0,0,0,0.8)", border: "3px solid rgba(0,0,0,0.5)", borderRadius: "15px", margin: "2px"}
+                hasUpgrade(this.layer, this.id) ? look.background = "#77bf5f" : !canAffordUpgrade(this.layer, this.id) ? look.background = "#bf8f8f" : look.background = "#9194FA"
+                return look
+            },
+        },
+        166: {
+            title: "Infinitum (6:3)",
+            unlocked() {return hasUpgrade("tera", "hex6") && hasUpgrade("tad", 155)},
+            description() {return "Alteration's effect now reduces all simplifier cooldowns."},
+            cost: new Decimal(1e70),
+            currencyLocation() { return player.tad },
+            currencyDisplayName: "Infinitum",
+            currencyInternalName: "infinitum",
+            style() {
+                let look = {width: "130px", minHeight: "110px", color: "rgba(0,0,0,0.8)", border: "3px solid rgba(0,0,0,0.5)", borderRadius: "15px", margin: "2px"}
+                hasUpgrade(this.layer, this.id) ? look.background = "#77bf5f" : !canAffordUpgrade(this.layer, this.id) ? look.background = "#bf8f8f" : look.background = "#9194FA"
+                return look
+            },
+        },
     },
     buyables: {
         11: {
@@ -2459,6 +2555,63 @@ addLayer("tad", {
                 return look
             },
         },
+        15: {
+            costBase() { return new Decimal(1e100) },
+            costGrowth() { return new Decimal(1e10).div(player.tad.accumulationCost).max(1.6) },
+            purchaseLimit() {return player.tad.accumulationCap},
+            currency() { return player.tad.matter},
+            pay(amt) { player.tad.matter = this.currency().sub(amt) },
+            effect(x) {
+                return getBuyableAmount(this.layer, this.id).mul(1e30).mul(Decimal.pow(player.tad.accumulationScale, getBuyableAmount(this.layer, this.id)))
+            },
+            unlocked() {return hasUpgrade("tad", 161)},
+            cost(x) {
+                let amt = x || getBuyableAmount(this.layer, this.id)
+                if (amt.gt(50)) amt = amt.sub(50).pow(2).add(50)
+                return this.costGrowth().pow(amt).mul(this.costBase())
+            },
+            canAfford() { return this.currency().gte(this.cost()) },
+            display() {
+                if (hasUpgrade("tad", 163)) {
+                    let eff2 = getBuyableAmount(this.layer, this.id).mul(player.tad.accumulationMult).add(1)
+                    if (hasUpgrade("tad", 153)) eff2 = Decimal.add(Decimal.sumArithmeticSeries(getBuyableAmount(this.layer, this.id), player.tad.accumulationMult, player.tad.accumulationMult.div(10), 0), 1)
+                    return "<h3>Accumulator [1:5]\n\
+                        (" + formatWhole(getBuyableAmount(this.layer, this.id)) + "/" + formatWhole(tmp[this.layer].buyables[this.id].purchaseLimit) + ")</h3>\n\
+                        Increases base matter gain by +" + formatSimple(tmp[this.layer].buyables[this.id].effect, 1) + ".\n\
+                        Multiplies matter gain by x" + formatSimple(eff2, 2) + ".\n\
+                        Cost: " + formatSimple(tmp[this.layer].buyables[this.id].cost, 1) + " Matter"
+                }
+                return "<h3>Accumulator [1:5]\n\
+                    (" + formatWhole(getBuyableAmount(this.layer, this.id)) + "/" + formatWhole(tmp[this.layer].buyables[this.id].purchaseLimit) + ")</h3>\n\
+                    Increases base matter gain by +" + formatSimple(tmp[this.layer].buyables[this.id].effect, 1) + ".\n\
+                    Cost: " + formatSimple(tmp[this.layer].buyables[this.id].cost, 1) + " Matter"
+            },
+            buy() {
+                let amt = getBuyableAmount(this.layer, this.id)
+                if (amt.gt(50)) amt = amt.sub(50).pow(2).add(50)
+                if (!player.tad.accumulationMax) {
+                    let buyonecost = new Decimal(this.costGrowth()).pow(amt).mul(this.costBase())
+                    if (player.tad.optimization.lt(3)) this.pay(buyonecost)
+
+                    setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
+                } else {
+                    let max = Decimal.affordGeometricSeries(this.currency(), this.costBase(), this.costGrowth(), getBuyableAmount(this.layer, this.id)), purmax = max
+                    let relativeLimit = this.purchaseLimit()
+                    if (relativeLimit.gt(50)) relativeLimit = relativeLimit.sub(50).pow(2).add(50)
+                    let cost = Decimal.sumGeometricSeries(max.min(relativeLimit.sub(amt)), this.costBase(), this.costGrowth(), amt)
+                    if (player.tad.optimization.lt(3)) this.pay(cost)
+
+                    if (purmax.add(getBuyableAmount(this.layer, this.id)).gt(50)) purmax = purmax.add(getBuyableAmount(this.layer, this.id)).sub(50).pow(0.5).add(50).sub(getBuyableAmount(this.layer, this.id)).add(1)
+                    if (purmax.gt(this.purchaseLimit().sub(getBuyableAmount(this.layer, this.id)))) purmax = this.purchaseLimit().sub(getBuyableAmount(this.layer, this.id))
+                    setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(purmax.floor()))
+                }
+            },
+            style() {
+                let look = {width: "150px", height: "100px", border: "3px solid rgba(0,0,0,0.3)", borderRadius: "15px", margin: "2px"}
+                getBuyableAmount(this.layer, this.id).gte(this.purchaseLimit()) ? look.background = "#77bf5f" : this.canAfford() ? look.backgroundColor = "#5b629a" : look.backgroundColor = "#bf8f8f"
+                return look
+            },
+        },
         21: {
             costBase() { return new Decimal(500) },
             costGrowth() { return new Decimal(5).div(player.tad.accumulationCost).max(1.6) },
@@ -2621,6 +2774,54 @@ addLayer("tad", {
             canAfford() { return this.currency().gte(this.cost()) },
             display() {
                 return "<h3>Accumulator [2:4]\n\
+                    (" + formatWhole(getBuyableAmount(this.layer, this.id)) + "/" + formatWhole(this.purchaseLimit()) + ")</h3>\n\
+                    Increases base matter gain by +" + formatSimple(tmp[this.layer].buyables[this.id].effect, 1) + ".\n\
+                    Cost: " + formatSimple(tmp[this.layer].buyables[this.id].cost, 1) + " Matter"
+            },
+            buy() {
+                let amt = getBuyableAmount(this.layer, this.id)
+                if (amt.gt(50)) amt = amt.sub(50).pow(2).add(50)
+                if (!player.tad.accumulationMax) {
+                    let buyonecost = new Decimal(this.costGrowth()).pow(amt).mul(this.costBase())
+                    if (player.tad.optimization.lt(3)) this.pay(buyonecost)
+
+                    setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
+                } else {
+                    let max = Decimal.affordGeometricSeries(this.currency(), this.costBase(), this.costGrowth(), getBuyableAmount(this.layer, this.id)), purmax = max
+                    let relativeLimit = this.purchaseLimit()
+                    if (relativeLimit.gt(50)) relativeLimit = relativeLimit.sub(50).pow(2).add(50)
+                    let cost = Decimal.sumGeometricSeries(max.min(relativeLimit.sub(amt)), this.costBase(), this.costGrowth(), amt)
+                    if (player.tad.optimization.lt(3)) this.pay(cost)
+
+                    if (purmax.add(getBuyableAmount(this.layer, this.id)).gt(50)) purmax = purmax.add(getBuyableAmount(this.layer, this.id)).sub(50).pow(0.5).add(50).sub(getBuyableAmount(this.layer, this.id)).add(1)
+                    if (purmax.gt(this.purchaseLimit().sub(getBuyableAmount(this.layer, this.id)))) purmax = this.purchaseLimit().sub(getBuyableAmount(this.layer, this.id))
+                    setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(purmax.floor()))
+                }
+            },
+            style() {
+                let look = {width: "150px", height: "100px", border: "3px solid rgba(0,0,0,0.3)", borderRadius: "15px", margin: "2px"}
+                getBuyableAmount(this.layer, this.id).gte(this.purchaseLimit()) ? look.background = "#77bf5f" : this.canAfford() ? look.backgroundColor = "#5b629a" : look.backgroundColor = "#bf8f8f"
+                return look
+            },
+        },
+        25: {
+            costBase() { return new Decimal(1e150) },
+            costGrowth() { return new Decimal(1e15).div(player.tad.accumulationCost).max(1.6) },
+            purchaseLimit() {return player.tad.accumulationCap},
+            currency() { return player.tad.matter},
+            pay(amt) { player.tad.matter = this.currency().sub(amt) },
+            effect(x) {
+                return getBuyableAmount(this.layer, this.id).mul(1e35).mul(Decimal.pow(player.tad.accumulationScale, getBuyableAmount(this.layer, this.id)))
+            },
+            unlocked() {return hasUpgrade("tad", 161)},
+            cost(x) {
+                let amt = x || getBuyableAmount(this.layer, this.id)
+                if (amt.gt(50)) amt = amt.sub(50).pow(2).add(50)
+                return this.costGrowth().pow(amt).mul(this.costBase())
+            },
+            canAfford() { return this.currency().gte(this.cost()) },
+            display() {
+                return "<h3>Accumulator [2:5]\n\
                     (" + formatWhole(getBuyableAmount(this.layer, this.id)) + "/" + formatWhole(this.purchaseLimit()) + ")</h3>\n\
                     Increases base matter gain by +" + formatSimple(tmp[this.layer].buyables[this.id].effect, 1) + ".\n\
                     Cost: " + formatSimple(tmp[this.layer].buyables[this.id].cost, 1) + " Matter"
@@ -2843,6 +3044,54 @@ addLayer("tad", {
                 return look
             },
         },
+        35: {
+            costBase() { return new Decimal(1e200) },
+            costGrowth() { return new Decimal(1e20).div(player.tad.accumulationCost).max(1.6) },
+            purchaseLimit() {return player.tad.accumulationCap},
+            currency() { return player.tad.matter},
+            pay(amt) { player.tad.matter = this.currency().sub(amt) },
+            effect(x) {
+                return getBuyableAmount(this.layer, this.id).mul(1e40).mul(Decimal.pow(player.tad.accumulationScale, getBuyableAmount(this.layer, this.id)))
+            },
+            unlocked() {return hasUpgrade("tad", 161)},
+            cost(x) {
+                let amt = x || getBuyableAmount(this.layer, this.id)
+                if (amt.gt(50)) amt = amt.sub(50).pow(2).add(50)
+                return this.costGrowth().pow(amt).mul(this.costBase())
+            },
+            canAfford() { return this.currency().gte(this.cost()) },
+            display() {
+                return "<h3>Accumulator [3:5]\n\
+                    (" + formatWhole(getBuyableAmount(this.layer, this.id)) + "/" + formatWhole(this.purchaseLimit()) + ")</h3>\n\
+                    Increases base matter gain by +" + formatSimple(tmp[this.layer].buyables[this.id].effect, 1) + ".\n\
+                    Cost: " + formatSimple(tmp[this.layer].buyables[this.id].cost, 1) + " Matter"
+            },
+            buy() {
+                let amt = getBuyableAmount(this.layer, this.id)
+                if (amt.gt(50)) amt = amt.sub(50).pow(2).add(50)
+                if (!player.tad.accumulationMax) {
+                    let buyonecost = new Decimal(this.costGrowth()).pow(amt).mul(this.costBase())
+                    if (player.tad.optimization.lt(3)) this.pay(buyonecost)
+
+                    setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
+                } else {
+                    let max = Decimal.affordGeometricSeries(this.currency(), this.costBase(), this.costGrowth(), getBuyableAmount(this.layer, this.id)), purmax = max
+                    let relativeLimit = this.purchaseLimit()
+                    if (relativeLimit.gt(50)) relativeLimit = relativeLimit.sub(50).pow(2).add(50)
+                    let cost = Decimal.sumGeometricSeries(max.min(relativeLimit.sub(amt)), this.costBase(), this.costGrowth(), amt)
+                    if (player.tad.optimization.lt(3)) this.pay(cost)
+
+                    if (purmax.add(getBuyableAmount(this.layer, this.id)).gt(50)) purmax = purmax.add(getBuyableAmount(this.layer, this.id)).sub(50).pow(0.5).add(50).sub(getBuyableAmount(this.layer, this.id)).add(1)
+                    if (purmax.gt(this.purchaseLimit().sub(getBuyableAmount(this.layer, this.id)))) purmax = this.purchaseLimit().sub(getBuyableAmount(this.layer, this.id))
+                    setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(purmax.floor()))
+                }
+            },
+            style() {
+                let look = {width: "150px", height: "100px", border: "3px solid rgba(0,0,0,0.3)", borderRadius: "15px", margin: "2px"}
+                getBuyableAmount(this.layer, this.id).gte(this.purchaseLimit()) ? look.background = "#77bf5f" : this.canAfford() ? look.backgroundColor = "#5b629a" : look.backgroundColor = "#bf8f8f"
+                return look
+            },
+        },
         41: {
             costBase() { return new Decimal(1e25) },
             costGrowth() { return new Decimal(50).div(player.tad.accumulationCost).max(1.6) },
@@ -3005,6 +3254,54 @@ addLayer("tad", {
             canAfford() { return this.currency().gte(this.cost()) },
             display() {
                 return "<h3>Accumulator [4:4]\n\
+                    (" + formatWhole(getBuyableAmount(this.layer, this.id)) + "/" + formatWhole(this.purchaseLimit()) + ")</h3>\n\
+                    Increases base matter gain by +" + formatSimple(tmp[this.layer].buyables[this.id].effect, 1) + ".\n\
+                    Cost: " + formatSimple(tmp[this.layer].buyables[this.id].cost, 1) + " Matter"
+            },
+            buy() {
+                let amt = getBuyableAmount(this.layer, this.id)
+                if (amt.gt(50)) amt = amt.sub(50).pow(2).add(50)
+                if (!player.tad.accumulationMax) {
+                    let buyonecost = new Decimal(this.costGrowth()).pow(amt).mul(this.costBase())
+                    if (player.tad.optimization.lt(3)) this.pay(buyonecost)
+
+                    setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
+                } else {
+                    let max = Decimal.affordGeometricSeries(this.currency(), this.costBase(), this.costGrowth(), getBuyableAmount(this.layer, this.id)), purmax = max
+                    let relativeLimit = this.purchaseLimit()
+                    if (relativeLimit.gt(50)) relativeLimit = relativeLimit.sub(50).pow(2).add(50)
+                    let cost = Decimal.sumGeometricSeries(max.min(relativeLimit.sub(amt)), this.costBase(), this.costGrowth(), amt)
+                    if (player.tad.optimization.lt(3)) this.pay(cost)
+
+                    if (purmax.add(getBuyableAmount(this.layer, this.id)).gt(50)) purmax = purmax.add(getBuyableAmount(this.layer, this.id)).sub(50).pow(0.5).add(50).sub(getBuyableAmount(this.layer, this.id)).add(1)
+                    if (purmax.gt(this.purchaseLimit().sub(getBuyableAmount(this.layer, this.id)))) purmax = this.purchaseLimit().sub(getBuyableAmount(this.layer, this.id))
+                    setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(purmax.floor()))
+                }
+            },
+            style() {
+                let look = {width: "150px", height: "100px", border: "3px solid rgba(0,0,0,0.3)", borderRadius: "15px", margin: "2px"}
+                getBuyableAmount(this.layer, this.id).gte(this.purchaseLimit()) ? look.background = "#77bf5f" : this.canAfford() ? look.backgroundColor = "#5b629a" : look.backgroundColor = "#bf8f8f"
+                return look
+            },
+        },
+        45: {
+            costBase() { return new Decimal(1e300) },
+            costGrowth() { return new Decimal(1e25).div(player.tad.accumulationCost).max(1.6) },
+            purchaseLimit() {return player.tad.accumulationCap},
+            currency() { return player.tad.matter},
+            pay(amt) { player.tad.matter = this.currency().sub(amt) },
+            effect(x) {
+                return getBuyableAmount(this.layer, this.id).mul(1e45).mul(Decimal.pow(player.tad.accumulationScale, getBuyableAmount(this.layer, this.id)))
+            },
+            unlocked() {return hasUpgrade("tad", 161)},
+            cost(x) {
+                let amt = x || getBuyableAmount(this.layer, this.id)
+                if (amt.gt(50)) amt = amt.sub(50).pow(2).add(50)
+                return this.costGrowth().pow(amt).mul(this.costBase())
+            },
+            canAfford() { return this.currency().gte(this.cost()) },
+            display() {
+                return "<h3>Accumulator [4:5]\n\
                     (" + formatWhole(getBuyableAmount(this.layer, this.id)) + "/" + formatWhole(this.purchaseLimit()) + ")</h3>\n\
                     Increases base matter gain by +" + formatSimple(tmp[this.layer].buyables[this.id].effect, 1) + ".\n\
                     Cost: " + formatSimple(tmp[this.layer].buyables[this.id].cost, 1) + " Matter"
@@ -4609,9 +4906,9 @@ addLayer("tad", {
 
         // ACCUMULATORS
         if (tier > 1) {
-            for (let i = 11; i < 45; ) {
+            for (let i = 11; i < 46; ) {
                 player.tad.buyables[i] = new Decimal(0)
-                if (i % 10 == 4) {i = i+7} else {i++}
+                if (i % 10 == 5) {i = i+6} else {i++}
             }
         }
 
@@ -4678,6 +4975,7 @@ addLayer("tad", {
         // EXPONENTIATIONS
         if (tier > 4) {
             player.tad.exponentiate = new Decimal(0)
+            player.tad.exponentiateTotal = new Decimal(0)
             player.tad.exponentiateGain = new Decimal(0)
             for (let i = 0; i < player.tad.upgrades.length; i++) {
                 if (+player.tad.upgrades[i] < 100) {
@@ -4718,6 +5016,7 @@ addLayer("tad", {
                     ["row", [["upgrade", 131], ["upgrade", 132], ["upgrade", 136], ["upgrade", 133], ["upgrade", 134], ["upgrade", 135]]],
                     ["row", [["upgrade", 141], ["upgrade", 142], ["upgrade", 146], ["upgrade", 143], ["upgrade", 144], ["upgrade", 145]]],
                     ["row", [["upgrade", 151], ["upgrade", 152], ["upgrade", 156], ["upgrade", 153], ["upgrade", 154], ["upgrade", 155]]],
+                    ["row", [["upgrade", 161], ["upgrade", 162], ["upgrade", 166], ["upgrade", 163], ["upgrade", 164], ["upgrade", 165]]],
                     ["blank", "25px"],
                     ["style-column", [
                         ["style-column", [
@@ -5081,10 +5380,10 @@ addLayer("tad", {
                 content: [
                     ["row", [["clickable", 21], ["clickable", 22], ["clickable", 25]]],
                     ["blank", "10px"],
-                    ["row", [["buyable", 11], ["buyable", 12], ["buyable", 13], ["buyable", 14]]],
-                    ["row", [["buyable", 21], ["buyable", 22], ["buyable", 23], ["buyable", 24]]],
-                    ["row", [["buyable", 31], ["buyable", 32], ["buyable", 33], ["buyable", 34]]],
-                    ["row", [["buyable", 41], ["buyable", 42], ["buyable", 43], ["buyable", 44]]],
+                    ["row", [["buyable", 11], ["buyable", 12], ["buyable", 13], ["buyable", 14], ["buyable", 15]]],
+                    ["row", [["buyable", 21], ["buyable", 22], ["buyable", 23], ["buyable", 24], ["buyable", 25]]],
+                    ["row", [["buyable", 31], ["buyable", 32], ["buyable", 33], ["buyable", 34], ["buyable", 35]]],
+                    ["row", [["buyable", 41], ["buyable", 42], ["buyable", 43], ["buyable", 44], ["buyable", 45]]],
                 ]
             },
             "Amplification": {
@@ -5204,7 +5503,7 @@ addLayer("tad", {
                             return look
                         }],
                     ]],
-                    ["raw-html", () => {return "Reduces 1st simplifier cooldown by /" + formatSimple(player.tad.alterationEffect, 2) + "."}, {fontSize: "20px", color: "black", fontFamily: "monospace"}],
+                    ["raw-html", () => {return hasUpgrade("tad", 166) ? "Reduces simplifier cooldowns by /" + formatSimple(player.tad.alterationEffect, 2) + "." : "Reduces 1st simplifier cooldown by /" + formatSimple(player.tad.alterationEffect, 2) + "."}, {fontSize: "20px", color: "black", fontFamily: "monospace"}],
                     ["blank", "10px"],
                     ["clickable", 61],
                     ["blank", "10px"],
