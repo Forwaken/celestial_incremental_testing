@@ -1262,8 +1262,8 @@
             style: {width: "200px", height: "175px"},
         },
         502: {
-            costBase() { return new Decimal("1e50000") },
-            costGrowth() { return new Decimal("1e2500") },
+            costBase() { return new Decimal("1e5000") },
+            costGrowth() { return new Decimal("1e250") },
             purchaseLimit() { return new Decimal(100) },
             currency() { return player.fa.charge},
             pay(amt) { player.fa.charge = this.currency().sub(amt) },
@@ -1298,7 +1298,7 @@
             style: {width: "200px", height: "175px"},
         },
         503: {
-            costBase() { return new Decimal("1e150000") },
+            costBase() { return new Decimal("1e100000") },
             costGrowth() { return new Decimal("1e10000") },
             purchaseLimit() { return new Decimal(100) },
             currency() { return player.gh.steel},

@@ -9,9 +9,11 @@ addLayer("mdb", {
 
         inhalation: new Decimal(0),
         inhalationGain: new Decimal(1),
+        inhalationSoftcap: new Decimal(1),
 
         exhalation: new Decimal(0),
         exhalationGain: new Decimal(1),
+        exhalationSoftcap: new Decimal(1),
 
         breath: new Decimal(0),
         breathCap: new Decimal(10),
@@ -45,6 +47,12 @@ addLayer("mdb", {
         player.mdb.inhalationGain = player.mdb.inhalationGain.pow(buyableEffect("mdb", 13))
         player.mdb.inhalationGain = player.mdb.inhalationGain.pow(buyableEffect("mcl", 43))
 
+        let inhStart = new Decimal(1e10)
+        if (player.mdb.inhalationGain.gt(inhStart)) {
+            player.mdb.inhalationSoftcap = Decimal.div(0.5, player.mdb.inhalationGain.div(inhStart).add(1).log(inhStart).pow(0.5).max(1))
+            player.mdb.inhalationGain = player.mdb.inhalationGain.div(inhStart).pow(player.mdb.inhalationSoftcap).mul(inhStart)
+        } else player.mdb.inhalationSoftcap = new Decimal(1)
+
         player.mdb.exhalationGain = new Decimal(1)
         player.mdb.exhalationGain = player.mdb.exhalationGain.mul(buyableEffect("mdb", 12))
         player.mdb.exhalationGain = player.mdb.exhalationGain.mul(buyableEffect("mdb", 21))
@@ -58,6 +66,12 @@ addLayer("mdb", {
             
         player.mdb.exhalationGain = player.mdb.exhalationGain.pow(buyableEffect("mdb", 13))
         player.mdb.exhalationGain = player.mdb.exhalationGain.pow(buyableEffect("mcl", 43))
+
+        let exhStart = new Decimal(1e10)
+        if (player.mdb.exhalationGain.gt(exhStart)) {
+            player.mdb.exhalationSoftcap = Decimal.div(0.5, player.mdb.exhalationGain.div(exhStart).add(1).log(exhStart).pow(0.5).max(1))
+            player.mdb.exhalationGain = player.mdb.exhalationGain.div(exhStart).pow(player.mdb.exhalationSoftcap).mul(exhStart)
+        } else player.mdb.exhalationSoftcap = new Decimal(1)
 
         player.mdb.decayRate = new Decimal(0.8)
         player.mdb.decayRate = player.mdb.decayRate.div(buyableEffect("mdb", 23))
@@ -699,6 +713,9 @@ addLayer("mdb", {
                             if (player.mcu.mantraSelected[3] == 3) look.color = "gray"
                             return look
                         }],
+                        ["raw-html", () => {
+                            let softcapStart = new Decimal(1e10)
+                            return player.mdb.inhalationGain.gte(softcapStart) ? "UNAVOIDABLE SOFTCAP: Gain past " + formatShortSimple(softcapStart) + " is raised by ^" + formatSimple(player.mdb.inhalationSoftcap, 3) : ""}, {color: "red", fontSize: "14px", fontFamily: "monospace"}],
                     ], {width: "348px", height: "77px", borderRight: "3px solid #556"}],
                     ["style-column", [
                         ["raw-html", () => {return "You Have " + formatSimple(player.mdb.exhalation) + " Exhalation"}, {color: "white", fontSize: "18px", fontFamily: "monospace"}],
@@ -712,6 +729,9 @@ addLayer("mdb", {
                             if (player.mcu.mantraSelected[3] == 3) look.color = "gray"
                             return look
                         }],
+                        ["raw-html", () => {
+                            let softcapStart = new Decimal(1e10)
+                            return player.mdb.exhalationGain.gte(softcapStart) ? "UNAVOIDABLE SOFTCAP: Gain past " + formatShortSimple(softcapStart) + " is raised by ^" + formatSimple(player.mdb.exhalationSoftcap, 3) : ""}, {color: "red", fontSize: "14px", fontFamily: "monospace"}],
                     ], {width: "349px", height: "77px"}],
             ], {width: "700px", height: "77px", background: "#5566", borderBottom: "3px solid #556", borderRadius: "17px 17px 0 0"}],
             ["bar", "breath"],

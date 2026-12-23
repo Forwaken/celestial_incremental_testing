@@ -359,8 +359,8 @@ function updateStyles() {
 			break;
 		case "ani": case "tr": case "sr": case "mr": case "hr": case "hor": case "rar": case "anl":
 			if (player.sma.inStarmetalChallenge) layerBG = "url(resources/ad1bg.png)"
-			if (!player.sma.inStarmetalChallenge && player.tab == "hor") layerBG = "#342d10"
-			if (!player.sma.inStarmetalChallenge && player.tab == "rar") layerBG = "#290630"
+			if (!player.sma.inStarmetalChallenge && player.tab == "hor") layerBG = "linear-gradient(0deg, #342d10 0%, #dfd297 800%)"
+			if (!player.sma.inStarmetalChallenge && player.tab == "rar") layerBG = "linear-gradient(0deg, #290630)"
 			break;
 		case "dec":
 			layerBG = "url(resources/ad1bg2.png)"
@@ -590,7 +590,7 @@ function updateStyles() {
 	        fancyBloodBackground.remove();
 	    }
 	}*/
-	if (!options.performanceMode && (player.tab === "cp" || player.tab === "ar" || player.tab === "an" || player.tab === "pr" || player.tab === "rt" || player.tab === "rg" || player.tab === "gs" || player.tab === "fu" || player.tab === "oi" || player.tab === "en")) {
+	if (!options.performanceMode && (player.tab === "cp" || player.tab === "ar" || player.tab === "an" || player.tab === "pr" || player.tab === "rt" || player.tab === "rg" || player.tab === "gs" || player.tab === "fu" || player.tab === "oi" || player.tab === "en" || (player.tab === "hor" && !player.sma.inStarmetalChallenge))) {
 	    // Add the rain background if it doesn't already exist
     	if (!document.getElementById("rain-background")) {
 	        const rainBackground = document.createElement("canvas");

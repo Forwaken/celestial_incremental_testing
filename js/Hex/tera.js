@@ -757,7 +757,7 @@ addLayer("tera", {
             onClick() {
                 if (player.tera.trueHex.gte(6)) player.tera.trueHex = player.tera.trueHex.add(player.tera.trueHexGain)
                 else player.tera.trueHex = player.tera.trueHex.add(1)
-                if (!hasAchievement("achievements", 1411) && player.tera.trueHept.gte(2)) completeAchievement("achievements", 1411)
+                if (!hasAchievement("achievements", 1411) && player.tera.trueHex.gte(2)) completeAchievement("achievements", 1411)
                 if (!hasAchievement("achievements", 1412) && player.tera.trueHex.add(player.tera.trueHept).gte(6)) completeAchievement("achievements", 1412)
 
                 layers.tera.teraReset()
