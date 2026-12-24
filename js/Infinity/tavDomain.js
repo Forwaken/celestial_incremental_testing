@@ -473,6 +473,7 @@ addLayer("tad", {
         player.tad.amplificationRaise = player.tad.amplificationRaise.mul(buyableEffect("tad", 307))
         player.tad.amplificationRaise = player.tad.amplificationRaise.mul(buyableEffect("tad", 308))
         player.tad.amplificationRaise = player.tad.amplificationRaise.mul(buyableEffect("tad", 309))
+        if (hasUpgrade("tad", 2)) player.tad.amplificationRaise = player.tad.amplificationRaise.mul(player.tad.exponentiateEffect)
 
         // COMPRESSION MODIFIERS
         let compressionDiv = new Decimal(1)
@@ -502,7 +503,7 @@ addLayer("tad", {
 
         player.tad.compressorCapAdd = new Decimal(0)
         if (hasMilestone("tad", 6)) player.tad.compressorCapAdd = player.tad.compressorCapAdd.add(player.tad.magnification.max(32).sub(31).pow(0.5).floor())
-        if (hasUpgrade("tad", 2)) player.tad.compressorCapAdd = player.tad.compressorCapAdd.add(10)
+        if (hasUpgrade("tad", 3)) player.tad.compressorCapAdd = player.tad.compressorCapAdd.add(10)
 
         // SIMPLIFICATION MODIFIERS
         for (let i = 0; i < 4; i++) {
@@ -528,14 +529,15 @@ addLayer("tad", {
         }
 
         player.tad.simplification = player.tad.simplifiers[0].effect
-        player.tad.simplificationEffect = Decimal.pow(10, player.tad.simplification.pow(0.5))
+        player.tad.simplificationEffect = hasUpgrade("tad", 4) ? Decimal.pow(10, player.tad.simplification.pow(0.6)) : Decimal.pow(10, player.tad.simplification.pow(0.5))
 
         // MAGNIFICATION MODIFIERS
         let magnificationDiv = new Decimal(1)
         if (player.tad.altInfinities.infected.milestone.gte(1)) magnificationDiv = magnificationDiv.mul(player.tad.altInfinities.infected.effect1)
-        magnificationDiv = magnificationDiv.mul(buyableEffect("tad", 505))
 
         let magnificationScale = new Decimal(1e4)
+        magnificationScale = magnificationScale.div(buyableEffect("tad", 505))
+        if (hasUpgrade("tad", 5)) magnificationScale = magnificationScale.div(2)
 
         player.tad.magnificationReq = Decimal.pow(magnificationScale, player.tad.magnification).mul(1e16).div(magnificationDiv)
         player.tad.magnificationGain = player.tad.matter.add(1).div(1e16).mul(magnificationDiv).ln().div(new Decimal(magnificationScale).ln()).add(1).sub(player.tad.magnification).floor()
@@ -544,8 +546,10 @@ addLayer("tad", {
         if (player.tad.clickables[1005]) player.tad.magnification = player.tad.magnification.add(player.tad.magnificationGain)
 
         // ALTERATION MODIFIERS
-        player.tad.alterationGain = Decimal.pow(1.01, player.tad.simplification.max(250).sub(250))
+        if (player.tad.simplification.lt(1000)) player.tad.alterationGain = Decimal.pow(1.01, player.tad.simplification.max(250).sub(250))
+        else player.tad.alterationGain = Decimal.pow(1.01, player.tad.simplification.pow(0.7).add(874.1))
         player.tad.alterationGain = player.tad.alterationGain.mul(buyableEffect("tad", 506))
+        if (hasUpgrade("tad", 6)) player.tad.alterationGain = player.tad.alterationGain.mul(upgradeEffect("tad", 6))
 
         player.tad.alterationEffect = player.tad.alteration.pow(0.3).div(10).add(1)
 
@@ -1761,7 +1765,7 @@ addLayer("tad", {
             currencyDisplayName: "Exponentiation",
             currencyInternalName: "exponentiate",
             style() {
-                let look = {width: "130px", minHeight: "110px", lineHeight: "1", color: "rgba(0,0,0,0.8)", border: "3px solid rgba(0,0,0,0.5)", borderRadius: "15px", margin: "2px"}
+                let look = {width: "130px", minHeight: "120px", lineHeight: "1", color: "rgba(0,0,0,0.8)", border: "3px solid rgba(0,0,0,0.5)", borderRadius: "15px", margin: "2px"}
                 hasUpgrade(this.layer, this.id) ? look.background = "#77bf5f" : !canAffordUpgrade(this.layer, this.id) ? look.background = "#bf8f8f" : look.background = "#ffd5b3"
                 return look
             },
@@ -1769,13 +1773,71 @@ addLayer("tad", {
         2: {
             title: "Exponentiate (1:2)",
             unlocked: true,
+            description: "Exponentiation effect now effects amplifiers",
+            cost: new Decimal(1),
+            currencyLocation() {return player.tad},
+            currencyDisplayName: "Exponentiation",
+            currencyInternalName: "exponentiate",
+            style() {
+                let look = {width: "130px", minHeight: "120px", color: "rgba(0,0,0,0.8)", border: "3px solid rgba(0,0,0,0.5)", borderRadius: "15px", margin: "2px"}
+                hasUpgrade(this.layer, this.id) ? look.background = "#77bf5f" : !canAffordUpgrade(this.layer, this.id) ? look.background = "#bf8f8f" : look.background = "#ffd5b3"
+                return look
+            },
+        },
+        3: {
+            title: "Exponentiate (1:3)",
+            unlocked: true,
             description: "Increase compressor cap by +10",
             cost: new Decimal(1),
             currencyLocation() {return player.tad},
             currencyDisplayName: "Exponentiation",
             currencyInternalName: "exponentiate",
             style() {
-                let look = {width: "130px", minHeight: "110px", color: "rgba(0,0,0,0.8)", border: "3px solid rgba(0,0,0,0.5)", borderRadius: "15px", margin: "2px"}
+                let look = {width: "130px", minHeight: "120px", color: "rgba(0,0,0,0.8)", border: "3px solid rgba(0,0,0,0.5)", borderRadius: "15px", margin: "2px"}
+                hasUpgrade(this.layer, this.id) ? look.background = "#77bf5f" : !canAffordUpgrade(this.layer, this.id) ? look.background = "#bf8f8f" : look.background = "#ffd5b3"
+                return look
+            },
+        },
+        4: {
+            title: "Exponentiate (1:4)",
+            unlocked: true,
+            description: "Slightly improve simplification effect",
+            cost: new Decimal(1),
+            currencyLocation() {return player.tad},
+            currencyDisplayName: "Exponentiation",
+            currencyInternalName: "exponentiate",
+            style() {
+                let look = {width: "130px", minHeight: "120px", color: "rgba(0,0,0,0.8)", border: "3px solid rgba(0,0,0,0.5)", borderRadius: "15px", margin: "2px"}
+                hasUpgrade(this.layer, this.id) ? look.background = "#77bf5f" : !canAffordUpgrade(this.layer, this.id) ? look.background = "#bf8f8f" : look.background = "#ffd5b3"
+                return look
+            },
+        },
+        5: {
+            title: "Exponentiate (1:5)",
+            unlocked: true,
+            description: "Halve magnification scaling",
+            cost: new Decimal(1),
+            currencyLocation() {return player.tad},
+            currencyDisplayName: "Exponentiation",
+            currencyInternalName: "exponentiate",
+            style() {
+                let look = {width: "130px", minHeight: "120px", color: "rgba(0,0,0,0.8)", border: "3px solid rgba(0,0,0,0.5)", borderRadius: "15px", margin: "2px"}
+                hasUpgrade(this.layer, this.id) ? look.background = "#77bf5f" : !canAffordUpgrade(this.layer, this.id) ? look.background = "#bf8f8f" : look.background = "#ffd5b3"
+                return look
+            },
+        },
+        6: {
+            title: "Exponentiate (1:6)",
+            unlocked: true,
+            description: "Boost alterations based on total exponentiations",
+            cost: new Decimal(1),
+            currencyLocation() {return player.tad},
+            currencyDisplayName: "Exponentiation",
+            currencyInternalName: "exponentiate",
+            effect() {return player.tad.exponentiateTotal.add(1)},
+            effectDisplay() { return "x" + formatSimple(upgradeEffect(this.layer, this.id)) }, // Add formatting to the effect
+            style() {
+                let look = {width: "130px", minHeight: "120px", color: "rgba(0,0,0,0.8)", border: "3px solid rgba(0,0,0,0.5)", borderRadius: "15px", margin: "2px"}
                 hasUpgrade(this.layer, this.id) ? look.background = "#77bf5f" : !canAffordUpgrade(this.layer, this.id) ? look.background = "#bf8f8f" : look.background = "#ffd5b3"
                 return look
             },
@@ -1789,7 +1851,7 @@ addLayer("tad", {
             currencyDisplayName: "Infinitum",
             currencyInternalName: "infinitum",
             style() {
-                let look = {width: "130px", minHeight: "110px", color: "rgba(0,0,0,0.8)", border: "3px solid rgba(0,0,0,0.5)", borderRadius: "15px", margin: "2px"}
+                let look = {width: "130px", minHeight: "120px", color: "rgba(0,0,0,0.8)", border: "3px solid rgba(0,0,0,0.5)", borderRadius: "15px", margin: "2px"}
                 hasUpgrade(this.layer, this.id) ? look.background = "#77bf5f" : !canAffordUpgrade(this.layer, this.id) ? look.background = "#bf8f8f" : look.background = "#9194FA"
                 return look
             },
@@ -3379,13 +3441,19 @@ addLayer("tad", {
             currency() { return player.tad.compression},
             pay(amt) { player.tad.compression = this.currency().sub(amt) },
             effect(x) {
-                let base = new Decimal(0.1).mul(player.tad.compressionMult).add(1)
-                return Decimal.pow(base, getBuyableAmount(this.layer, this.id))
+                let eff = Decimal.pow(new Decimal(0.1).mul(player.tad.compressionMult).add(1), getBuyableAmount(this.layer, this.id))
+                return eff.gt(100) ? eff.div(100).pow(0.5).mul(100) : eff
             },
             unlocked: true,
             cost(x) { return (x || getBuyableAmount(this.layer, this.id)).add(1) },
             canAfford() { return this.currency().gte(this.cost()) },
             display() {
+                if (tmp[this.layer].buyables[this.id].effect.gte(100)) {
+                    return "<h3>Accumu-Cost Compressor</h3><br>(" + formatWhole(getBuyableAmount(this.layer, this.id)) + "/" + formatWhole(this.purchaseLimit()) + ")\n\
+                        /" + formatSimple(tmp[this.layer].buyables[this.id].effect, 2) + " Accumulator Cost Scaling\n\
+                        <small style='color:red'>[SOFTCAPPED]</small><br>\n\
+                        Cost: " + formatWhole(tmp[this.layer].buyables[this.id].cost) + " Compression"
+                }
                 return "<h3>Accumu-Cost Compressor</h3><br>(" + formatWhole(getBuyableAmount(this.layer, this.id)) + "/" + formatWhole(this.purchaseLimit()) + ")\n\
                     /" + formatSimple(tmp[this.layer].buyables[this.id].effect, 2) + " Accumulator Cost Scaling<br>\n\
                     Cost: " + formatWhole(tmp[this.layer].buyables[this.id].cost) + " Compression"
@@ -3416,18 +3484,17 @@ addLayer("tad", {
             currency() { return player.tad.compression},
             pay(amt) { player.tad.compression = this.currency().sub(amt) },
             effect(x) {
-                let base = new Decimal(0.05).mul(player.tad.compressionMult).add(1)
-                if (base.gte(1.25)) base = base.div(1.25).pow(0.5).mul(1.25)
-                return Decimal.pow(base, getBuyableAmount(this.layer, this.id))
+                let eff = Decimal.pow(new Decimal(0.05).mul(player.tad.compressionMult).add(1), getBuyableAmount(this.layer, this.id))
+                return eff.gt(10) ? eff.div(10).pow(0.5).mul(10) : eff
             },
             unlocked: true,
             cost(x) { return (x || getBuyableAmount(this.layer, this.id)).add(1) },
             canAfford() { return this.currency().gte(this.cost()) },
             display() {
-                if (player.tad.compressionMult.gte(5)) {
+                if (tmp[this.layer].buyables[this.id].effect.gte(10)) {
                     return "<h3>Accumu-Effect Compressor</h3><br>(" + formatWhole(getBuyableAmount(this.layer, this.id)) + "/" + formatWhole(this.purchaseLimit()) + ")\n\
                         x" + formatSimple(tmp[this.layer].buyables[this.id].effect, 2) + " Accumulator Effect Scaling\n\
-                        <small style='color:red'>[BASE SOFTCAPPED]</small><br>\n\
+                        <small style='color:red'>[SOFTCAPPED]</small><br>\n\
                         Cost: " + formatWhole(tmp[this.layer].buyables[this.id].cost) + " Compression"
                 }
                 return "<h3>Accumu-Effect Compressor</h3><br>(" + formatWhole(getBuyableAmount(this.layer, this.id)) + "/" + formatWhole(this.purchaseLimit()) + ")\n\
@@ -3460,18 +3527,17 @@ addLayer("tad", {
             currency() { return player.tad.compression},
             pay(amt) { player.tad.compression = this.currency().sub(amt) },
             effect(x) {
-                let base = new Decimal(0.2).mul(player.tad.compressionMult).add(1)
-                if (base.gte(2)) base = base.div(2).pow(0.5).mul(2)
-                return Decimal.pow(base, getBuyableAmount(this.layer, this.id))
+                let eff = Decimal.pow(new Decimal(0.2).mul(player.tad.compressionMult).add(1), getBuyableAmount(this.layer, this.id))
+                return eff.gt(1000) ? eff.div(1000).pow(0.5).mul(1000) : eff
             },
             unlocked: true,
             cost(x) { return (x || getBuyableAmount(this.layer, this.id)).add(1) },
             canAfford() { return this.currency().gte(this.cost()) },
             display() {
-                if (player.tad.compressionMult.gte(5)) {
+                if (tmp[this.layer].buyables[this.id].effect.gte(1000)) {
                     return "<h3>Infinitum Compressor</h3><br>(" + formatWhole(getBuyableAmount(this.layer, this.id)) + "/" + formatWhole(this.purchaseLimit()) + ")\n\
                     x" + formatSimple(tmp[this.layer].buyables[this.id].effect, 2) + " Infinitum Gain\n\
-                        <small style='color:red'>[BASE SOFTCAPPED]</small><br>\n\
+                        <small style='color:red'>[SOFTCAPPED]</small><br>\n\
                         Cost: " + formatWhole(tmp[this.layer].buyables[this.id].cost) + " Compression"
                 }
 
@@ -5507,6 +5573,7 @@ addLayer("tad", {
                             player.tad.simplification.gte(250) ? look.color = "black" : look.color = "#666"
                             return look
                         }],
+                        ["raw-html", () => {return player.tad.simplification.gte(1000) ? "<span style='margin-left:10px'>[SOFTCAPPED]</span>" : ""}, {color: "red", fontSize: "20px", fontFamily: "monospace"}],
                     ]],
                     ["raw-html", () => {return hasUpgrade("tad", 166) ? "Reduces simplifier cooldowns by /" + formatSimple(player.tad.alterationEffect, 2) + "." : "Reduces 1st simplifier cooldown by /" + formatSimple(player.tad.alterationEffect, 2) + "."}, {fontSize: "20px", color: "black", fontFamily: "monospace"}],
                     ["blank", "10px"],
@@ -5537,7 +5604,7 @@ addLayer("tad", {
                     ["clickable", 42],
                     ["blank", "10px"],
                     ["row", [
-                        ["upgrade", 1], ["upgrade", 2], ["upgrade", 3], ["upgrade", 4]
+                        ["upgrade", 1], ["upgrade", 2], ["upgrade", 3], ["upgrade", 4], ["upgrade", 5], ["upgrade", 6],
                     ]],
                 ],
             },
