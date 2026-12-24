@@ -129,7 +129,7 @@ addLayer("funify", {
                 return "Required Fun"
             },
             display() {
-                return "Reduces starmetal requirement by +10% per level, compounding\n\
+                return "Reduces universe requirement by +10% per level, compounding\n\
                 Currently: /" + format(tmp[this.layer].buyables[this.id].effect) + ".\n\
                 Cost: " + format(tmp[this.layer].buyables[this.id].cost) + " Fun Points"
             },
@@ -163,9 +163,15 @@ addLayer("funify", {
             cost(x) { return this.costGrowth().pow(x || getBuyableAmount(this.layer, this.id)).mul(this.costBase()) },
             canAfford() { return this.currency().gte(this.cost()) },
             title() {
+                if (player.pet.legPetTimers[0].active) return "Timed Fun"
                 return "Alloyed Fun"
             },
             display() {
+                if (player.pet.legPetTimers[0].active) {
+                    return "Increases D1 Tickspeed by +0.5% per level, compounding\n\
+                    Currently: x" + format(tmp[this.layer].buyables[this.id].effect) + ".\n\
+                    Cost: " + format(tmp[this.layer].buyables[this.id].cost) + " Fun Points"
+                }
                 return "Increases starmetal alloy gain by +0.5% per level, compounding\n\
                 Currently: x" + format(tmp[this.layer].buyables[this.id].effect) + ".\n\
                 Cost: " + format(tmp[this.layer].buyables[this.id].cost) + " Fun Points"

@@ -1391,7 +1391,7 @@ addLayer("pu", {
         114: {
             image() {return this.canClick() ? "resources/Punchcards/commonPunchcard14.png" : "resources/Punchcards/lockedPunchcard.png"},
             title() {
-                let str = "Time Capsules based on Time Capsules"
+                let str = "<small>Time Capsules based on Time Capsules</small>"
                 if (getLevelableTier(this.layer, this.id, true)) {str = str.concat("<small> [ACTIVE]</small>")} else {str = str.concat("<small style='color:gray'> [INACTIVE]</small>")}
                 return str
             },
@@ -2459,8 +2459,8 @@ addLayer("pu", {
             },
             // CLICK CODE
             unlocked() {return hasUpgrade("depth1", 6) || this.canClick()},
-            canSelect() {return hasUpgrade("depth1", 6) && !player.pet.legPetTimers[0].active},
-            challengeType: 'SM',
+            canSelect() {return hasUpgrade("depth1", 6) && (!player.pet.legPetTimers[0].active || hasUpgrade("fu", 209))},
+            challengeType() {return hasUpgrade("fu", 209) ? "" : 'SM'},
             canClick() {return getLevelableXP(this.layer, this.id).gt(0) || getLevelableAmount(this.layer, this.id).gt(0) || getLevelableTier(this.layer, this.id, true)},
             onClick() {return layers[this.layer].levelables.index = this.id},
             // LEVEL CODE

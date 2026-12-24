@@ -1442,6 +1442,7 @@ addLayer("bh", {
         player.bh.celestialite.curAdd = player.bh.celestialite.curAdd.add(bhTemp[3].curAdd.sub(1))
         player.bh.celestialite.curAdd = player.bh.celestialite.curAdd.add(buyableEffect("laboratory", 11).sub(1))
         player.bh.celestialite.curAdd = player.bh.celestialite.curAdd.add(buyableEffect("darkTemple", 1009).sub(1))
+        if (hasUpgrade("fu", 207)) player.bh.celestialite.curAdd = player.bh.celestialite.curAdd.add(0.02)
 
         player.bh.celestialite.luck = BHC[player.bh.celestialite.id].luck ?? new Decimal(0)
         player.bh.celestialite.luck = player.bh.celestialite.luck.mul(player.bh.celestialite.randomMult)
@@ -1571,6 +1572,7 @@ addLayer("bh", {
 
         // =-- DEFENSE STUFF --= //
         let defenseBase = new Decimal(1)
+        if (hasUpgrade("tera", "hex6")) defenseBase = defenseBase.add(0.2)
 
         let defenseAdd = new Decimal(0)
         defenseAdd = defenseAdd.add(buyableEffect("darkTemple", 1001).sub(1))

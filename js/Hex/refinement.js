@@ -104,7 +104,7 @@ addLayer("hre", {
         if (player.h.stage.gte(7) && player.hre.refinement.gte(player.h.stage.mul(16))) player.hre.refinementEffect[6][0] = player.hre.refinement.sub(player.h.stage.mul(16).sub(1)).pow(Decimal.div(10, player.h.stage)).div(player.h.stage).add(1)
         if (player.h.stage.gte(7) && player.hre.refinement.gte(player.h.stage.mul(16))) player.hre.refinementEffect[6][1] = Decimal.pow(player.h.stage.div(5), player.hre.refinement.sub(player.h.stage.mul(8)).pow(0.8))
 
-        for (let i = 0; i < 6; i++) {
+        for (let i = 0; i < 7; i++) {
             player.hre.refinementEffect[i][1] = player.hre.refinementEffect[i][1].pow(player.hpu.purifiers[2].effect)
         }
     },

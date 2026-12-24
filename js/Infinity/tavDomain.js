@@ -413,7 +413,7 @@ addLayer("tad", {
         player.tad.matterGain = player.tad.matterGain.mul(levelableEffect("pet", 209)[1])
         if (hasMilestone("tad", 1)) player.tad.matterGain = player.tad.matterGain.mul(player.tad.magnification.pow(1.5).add(1))
 
-        player.tad.matterGain = player.tad.matterGain.mul(levelableEffect("pet", 2101)[2])
+        player.tad.matterGain = player.tad.matterGain.pow(levelableEffect("pet", 2101)[2])
         player.tad.matterGain = player.tad.matterGain.pow(player.tad.exponentiateEffect)
         player.tad.matterSoftcap = Decimal.div(1, player.tad.matterGain.div(1.79e308).add(1).log(1.79e308).add(1))
 
@@ -521,7 +521,9 @@ addLayer("tad", {
             if (i < 3) divisor = divisor.mul(player.tad.simplifiers[i+1].effect)
             player.tad.simplifiers[i].current = player.tad.simplifiers[i].amount.sub(pastReq).div(divisor)
             player.tad.simplifiers[i].next = currReq.sub(pastReq).div(divisor)
-            player.tad.simplifiers[i].effect = i == 0 ? player.tad.simplifiers[i].level : Decimal.pow(1.1, player.tad.simplifiers[i].level)
+            if (i == 0) {player.tad.simplifiers[i].effect = player.tad.simplifiers[i].level
+            } else if (hasUpgrade("tad", 164)) {player.tad.simplifiers[i].effect =  Decimal.pow(1.15, player.tad.simplifiers[i].level)
+            } else {player.tad.simplifiers[i].effect =  Decimal.pow(1.1, player.tad.simplifiers[i].level)}
             if (getBuyableAmount("tad", 401+i).gt(0)) player.tad.simplifiers[i].amount = player.tad.simplifiers[i].amount.add(Decimal.mul(delta, divisor))
         }
 
@@ -664,6 +666,7 @@ addLayer("tad", {
         if (hasUpgrade("tad", 145)) t1Mult = t1Mult.mul(1.2)
         if (player.tad.altInfinities.infested.milestone.gte(2)) t1Mult = t1Mult.mul(player.tad.altInfinities.infested.effect2)
         t1Mult = t1Mult.mul(buyableEffect("tad", 213))
+        if (hasUpgrade("tad", 165)) t1Mult = t1Mult.mul(2)
         
 
         player.tad.altInfinities.broken.gain = player.tad.altInfinities.broken.cost.div(100).mul(t1Mult)
@@ -676,6 +679,7 @@ addLayer("tad", {
         if (hasUpgrade("tad", 145)) t2Mult = t2Mult.mul(1.2)
         if (player.tad.altInfinities.distorted.milestone.gte(1)) t2Mult = t2Mult.mul(player.tad.altInfinities.distorted.effect1)
         if (player.tad.altInfinities.infested.milestone.gte(2)) t2Mult = t2Mult.mul(player.tad.altInfinities.infested.effect2)
+        if (hasUpgrade("tad", 165)) t2Mult = t2Mult.mul(2)
 
         player.tad.altInfinities.corrupted.gain = player.tad.altInfinities.corrupted.cost.div(50).mul(t2Mult)
         player.tad.altInfinities.disfigured.gain = player.tad.altInfinities.disfigured.cost.div(50).mul(t2Mult)
@@ -686,6 +690,7 @@ addLayer("tad", {
         if (hasUpgrade("tad", 145)) t3Mult = t3Mult.mul(1.2)
         if (player.tad.altInfinities.infested.milestone.gte(2)) t3Mult = t3Mult.mul(player.tad.altInfinities.infested.effect2)
         if (hasUpgrade("tad", 155)) t3Mult = t3Mult.mul(1.5)
+        if (hasUpgrade("tad", 165)) t3Mult = t3Mult.mul(2)
 
         if (player.tad.altInfinities.infected.cost.gte(1e10)) {
             player.tad.altInfinities.infected.gain = player.tad.altInfinities.infected.cost.div(1e10).pow(0.7).mul(t3Mult)
@@ -2234,7 +2239,7 @@ addLayer("tad", {
         },
         161: {
             title: "Infinitum (6:1)",
-            unlocked() {return hasUpgrade("tera", "hex6") && hasUpgrade("tad", 155)},
+            unlocked() {return player.n.buyables[75].gte(1) && hasUpgrade("tad", 155)},
             description() {return "Unlock another row of accumulators."},
             cost: new Decimal(1e50),
             currencyLocation() { return player.tad },
@@ -2248,7 +2253,7 @@ addLayer("tad", {
         },
         162: {
             title: "Infinitum (6:2)",
-            unlocked() {return hasUpgrade("tera", "hex6") && hasUpgrade("tad", 155)},
+            unlocked() {return player.n.buyables[75].gte(2) && hasUpgrade("tad", 155)},
             description() {return "Total amplifiers boost amplifier base."},
             cost: new Decimal(1e60),
             currencyLocation() { return player.tad },
@@ -2270,7 +2275,7 @@ addLayer("tad", {
         },
         163: {
             title: "Infinitum (6:4)",
-            unlocked() {return hasUpgrade("tera", "hex6") && hasUpgrade("tad", 155)},
+            unlocked() {return player.n.buyables[75].gte(4) && hasUpgrade("tad", 155)},
             description() {return "Unlock 2nd effect for Accumulator (1:5)."},
             cost: new Decimal(1e80),
             currencyLocation() { return player.tad },
@@ -2284,8 +2289,8 @@ addLayer("tad", {
         },
         164: {
             title: "Infinitum (6:5)",
-            unlocked() {return hasUpgrade("tera", "hex6") && hasUpgrade("tad", 155)},
-            description() {return "[NOT ADDED YET]."},
+            unlocked() {return player.n.buyables[75].gte(5) && hasUpgrade("tad", 155)},
+            description() {return "Improve effect formula for simplifiers past the 1st."},
             cost: new Decimal(1e90),
             currencyLocation() { return player.tad },
             currencyDisplayName: "Infinitum",
@@ -2298,8 +2303,8 @@ addLayer("tad", {
         },
         165: {
             title: "Infinitum (6:6)",
-            unlocked() {return hasUpgrade("tera", "hex6") && hasUpgrade("tad", 155)},
-            description() {return "[NOT ADDED YET]."},
+            unlocked() {return player.n.buyables[75].gte(6) && hasUpgrade("tad", 155)},
+            description() {return "Double all alt-infinity gain."},
             cost: new Decimal(1e100),
             currencyLocation() { return player.tad },
             currencyDisplayName: "Infinitum",
@@ -2312,7 +2317,7 @@ addLayer("tad", {
         },
         166: {
             title: "Infinitum (6:3)",
-            unlocked() {return hasUpgrade("tera", "hex6") && hasUpgrade("tad", 155)},
+            unlocked() {return player.n.buyables[75].gte(3) && hasUpgrade("tad", 155)},
             description() {return "Alteration's effect now reduces all simplifier cooldowns."},
             cost: new Decimal(1e70),
             currencyLocation() { return player.tad },
@@ -3799,7 +3804,7 @@ addLayer("tad", {
                 return "<h3>Stabilization [3:1]</h3>\n\
                     (" + formatWhole(getBuyableAmount(this.layer, this.id)) + "/" + formatWhole(this.purchaseLimit()) + ")\n\
                     Multiplies first column caps by x" + formatSimple(tmp[this.layer].buyables[this.id].effect) + ", but raises cost scaling by ^" + formatSimple(Decimal.pow(2, getBuyableAmount(this.layer, this.id))) + ".\n\ \n\
-                    Requires<hr style='border-color:black;margin:1px'>" + formatWhole(new Decimal(10).mul(getBuyableAmount(this.layer, this.id).add(1))) + " Stabilization [1:1]<br>" + formatWhole(new Decimal(5).mul(getBuyableAmount(this.layer, this.id).add(1))) + " Stabilization [2:1]"
+                    Requires<hr style='border:1px solid black;margin:1px'>" + formatWhole(new Decimal(10).mul(getBuyableAmount(this.layer, this.id).add(1))) + " Stabilization [1:1]<br>" + formatWhole(new Decimal(5).mul(getBuyableAmount(this.layer, this.id).add(1))) + " Stabilization [2:1]"
             },
             buy() {
                 setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
@@ -3819,7 +3824,7 @@ addLayer("tad", {
                 return "<h3>Stabilization [3:2]</h3>\n\
                     (" + formatWhole(getBuyableAmount(this.layer, this.id)) + "/" + formatWhole(this.purchaseLimit()) + ")\n\
                     Multiplies second column caps by x" + formatSimple(tmp[this.layer].buyables[this.id].effect) + ", but raises cost scaling by ^" + formatSimple(Decimal.pow(2, getBuyableAmount(this.layer, this.id))) + ".\n\ \n\
-                    Requires<hr style='border-color:black;margin:1px'>" + formatWhole(new Decimal(10).mul(getBuyableAmount(this.layer, this.id).add(1))) + " Stabilization [1:2]<br>" + formatWhole(new Decimal(5).mul(getBuyableAmount(this.layer, this.id).add(1))) + " Stabilization [2:2]"
+                    Requires<hr style='border:1px solid black;margin:1px'>" + formatWhole(new Decimal(10).mul(getBuyableAmount(this.layer, this.id).add(1))) + " Stabilization [1:2]<br>" + formatWhole(new Decimal(5).mul(getBuyableAmount(this.layer, this.id).add(1))) + " Stabilization [2:2]"
             },
             buy() {
                 setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
@@ -3839,7 +3844,7 @@ addLayer("tad", {
                 return "<h3>Stabilization [3:3]</h3>\n\
                     (" + formatWhole(getBuyableAmount(this.layer, this.id)) + "/" + formatWhole(this.purchaseLimit()) + ")\n\
                     Multiplies third column caps by x" + formatSimple(tmp[this.layer].buyables[this.id].effect) + ", but raises cost scaling by ^" + formatSimple(Decimal.pow(2, getBuyableAmount(this.layer, this.id))) + ".\n\ \n\
-                    Requires<hr style='border-color:black;margin:1px'>" + formatWhole(new Decimal(10).mul(getBuyableAmount(this.layer, this.id).add(1))) + " Stabilization [1:3]<br>" + formatWhole(new Decimal(5).mul(getBuyableAmount(this.layer, this.id).add(1))) + " Stabilization [2:3]"
+                    Requires<hr style='border:1px solid black;margin:1px'>" + formatWhole(new Decimal(10).mul(getBuyableAmount(this.layer, this.id).add(1))) + " Stabilization [1:3]<br>" + formatWhole(new Decimal(5).mul(getBuyableAmount(this.layer, this.id).add(1))) + " Stabilization [2:3]"
             },
             buy() {
                 setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))

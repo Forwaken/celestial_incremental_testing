@@ -68,6 +68,7 @@
         if (hasMilestone("fa", 21)) player.fa.chargeRate = player.fa.chargeRate.mul(player.fa.milestoneEffect[9])
         player.fa.chargeRate = player.fa.chargeRate.mul(levelableEffect("pu", 105)[2])
         player.fa.chargeRate = player.fa.chargeRate.mul(buyableEffect("st", 105))
+        if (hasUpgrade("fu", 201)) player.fa.chargeRate = player.fa.chargeRate.mul(upgradeEffect("fu", 201))
         player.fa.chargeRate = player.fa.chargeRate.mul(player.i.postOTFMult)
         
         player.fa.chargeRate = player.fa.chargeRate.pow(buyableEffect("laboratory", 2))
@@ -1262,8 +1263,8 @@
             style: {width: "200px", height: "175px"},
         },
         502: {
-            costBase() { return new Decimal("1e5000") },
-            costGrowth() { return new Decimal("1e250") },
+            costBase() { return new Decimal("1e7500") },
+            costGrowth() { return new Decimal("1e500") },
             purchaseLimit() { return new Decimal(100) },
             currency() { return player.fa.charge},
             pay(amt) { player.fa.charge = this.currency().sub(amt) },

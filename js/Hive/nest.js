@@ -324,7 +324,7 @@ addLayer("n", {
             unlocked() { return hasMilestone("rar", 15) },
             fullDisplay() {
                 return "<div style='height:25px;display:flex;align-items:center'><div>" +
-                "<h3>Nest Upgrade 9:2</h3>" + // TOP
+                "<h3>Nest Upgrade 10:2</h3>" + // TOP
                 "</div></div><div style='height:" + this.style().borderWidth + ";background-color:" + this.style().borderColor + "'></div><div style='padding-left:4px;padding-right:4px;height:69px;display:flex;align-items:center'><div>" + 
                 "Raise pollen gain by ^1.2" + // MIDDLE
                 "</div></div><div style='height:" + this.style().borderWidth + ";background-color:" + this.style().borderColor + "'></div><div style='height:25px;display:flex;align-items:center'><div>" + 
@@ -332,7 +332,7 @@ addLayer("n", {
                 "</div></div>"
             },
             cost: new Decimal(250000),
-            canAfford() { return hasUpgrade("n", 71) },
+            canAfford() { return getBuyableAmount("n", 75).gt(0) || getBuyableAmount("n", 76).gt(0) },
             currencyLocation() { return player.n },
             currencyInternalName: "nest",
             //style: {width: "130px", color: "rgba(0,0,0,0.8)", border: "3px solid rgba(0,0,0,0.5)", borderRadius: "15px", margin: "2px"},
@@ -345,7 +345,7 @@ addLayer("n", {
             unlocked() { return hasMilestone("rar", 15) },
             fullDisplay() {
                 return "<div style='height:25px;display:flex;align-items:center'><div>" +
-                "<h3>Nest Upgrade 10:1</h3>" + // TOP
+                "<h3>Nest Upgrade 11:1</h3>" + // TOP
                 "</div></div><div style='height:" + this.style().borderWidth + ";background-color:" + this.style().borderColor + "'></div><div style='padding-left:4px;padding-right:4px;height:69px;display:flex;align-items:center'><div>" + 
                 "Square honeycomb and royal jelly effects" + // MIDDLE
                 "</div></div><div style='height:" + this.style().borderWidth + ";background-color:" + this.style().borderColor + "'></div><div style='height:25px;display:flex;align-items:center'><div>" + 
@@ -366,7 +366,7 @@ addLayer("n", {
             unlocked() { return hasMilestone("rar", 15) },
             fullDisplay() {
                 return "<div style='height:25px;display:flex;align-items:center'><div>" +
-                "<h3>Nest Upgrade 10:2</h3>" + // TOP
+                "<h3>Nest Upgrade 11:2</h3>" + // TOP
                 "</div></div><div style='height:" + this.style().borderWidth + ";background-color:" + this.style().borderColor + "'></div><div style='padding-left:4px;padding-right:4px;height:69px;display:flex;align-items:center'><div>" + 
                 "Gain 100% of mutated bees and nectar ζ per second" + // MIDDLE
                 "</div></div><div style='height:" + this.style().borderWidth + ";background-color:" + this.style().borderColor + "'></div><div style='height:25px;display:flex;align-items:center'><div>" + 
@@ -646,6 +646,66 @@ addLayer("n", {
                 return look
             },
         },
+        75: {
+            costBase() { return new Decimal(1000) },
+            costGrowth() { return new Decimal(1.3) },
+            purchaseLimit() { return new Decimal(6) },
+            currency() { return player.n.nest },
+            pay(amt) { player.n.nest = this.currency().sub(amt) },
+            effect(x) { return getBuyableAmount(this.layer, this.id)},
+            unlocked: true,
+            cost(x) { return this.costGrowth().pow(x.pow(2) || getBuyableAmount(this.layer, this.id).pow(2)).mul(this.costBase()).mul(10).floor().div(10) },
+            canAfford() { return this.currency().gte(this.cost()) && hasUpgrade("n", 71) },
+            display() {
+                return "<div style='height:25px;display:flex;align-items:center'><div>" +
+                "<h3>Nest Upgrade 9:1</h3>" + // TOP
+                "</div></div><div style='height:" + this.style().borderWidth + ";background-color:" + this.style().borderColor + "'></div><div style='padding-left:4px;padding-right:4px;height:69px;display:flex;align-items:center'><div>" + 
+                "Unlock a new Infinitum upgrade<br>" + // MIDDLE
+                "Currently: +" + formatSimple(tmp[this.layer].buyables[this.id].effect) +
+                "<br>Next: +" + formatSimple(getBuyableAmount(this.layer, this.id).add(1)) +
+                "</div></div><div style='height:" + this.style().borderWidth + ";background-color:" + this.style().borderColor + "'></div><div style='height:25px;display:flex;align-items:center'><div>" + 
+                formatSimple(tmp[this.layer].buyables[this.id].cost) + " Nests" + // BOTTOM
+                "</div></div>"
+            },
+            buy() {
+                this.pay(this.cost())
+                setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
+            },
+            style() {
+                let look = {color: "#000000bf", borderColor: "#0000007f", fontSize: "14px", borderWidth: "2px", borderRadius: "10px", padding: "0px", width: "250px", height: "125px"}
+                return look
+            },
+        },
+        76: {
+            costBase() { return new Decimal(500) },
+            costGrowth() { return new Decimal(1.2) },
+            purchaseLimit() { return new Decimal(10) },
+            currency() { return player.n.nest },
+            pay(amt) { player.n.nest = this.currency().sub(amt) },
+            effect(x) { return getBuyableAmount(this.layer, this.id)},
+            unlocked: true,
+            cost(x) { return this.costGrowth().pow(x.pow(2) || getBuyableAmount(this.layer, this.id).pow(2)).mul(this.costBase()).mul(10).floor().div(10) },
+            canAfford() { return this.currency().gte(this.cost()) && hasUpgrade("n", 71) },
+            display() {
+                return "<div style='height:25px;display:flex;align-items:center'><div>" +
+                "<h3>Nest Upgrade 9:2</h3>" + // TOP
+                "</div></div><div style='height:" + this.style().borderWidth + ";background-color:" + this.style().borderColor + "'></div><div style='padding-left:4px;padding-right:4px;height:69px;display:flex;align-items:center'><div>" + 
+                "Unlock a new SFRGT upgrade<br>" + // MIDDLE
+                "Currently: +" + formatSimple(tmp[this.layer].buyables[this.id].effect) +
+                "<br>Next: +" + formatSimple(getBuyableAmount(this.layer, this.id).add(1)) +
+                "</div></div><div style='height:" + this.style().borderWidth + ";background-color:" + this.style().borderColor + "'></div><div style='height:25px;display:flex;align-items:center'><div>" + 
+                formatSimple(tmp[this.layer].buyables[this.id].cost) + " Nests" + // BOTTOM
+                "</div></div>"
+            },
+            buy() {
+                this.pay(this.cost())
+                setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
+            },
+            style() {
+                let look = {color: "#000000bf", borderColor: "#0000007f", fontSize: "14px", borderWidth: "2px", borderRadius: "10px", padding: "0px", width: "250px", height: "125px"}
+                return look
+            },
+        },
         81: {
             costBase() { return new Decimal(10000) },
             costGrowth() { return new Decimal(1.2) },
@@ -655,11 +715,11 @@ addLayer("n", {
             effect(x) { return getBuyableAmount(this.layer, this.id).pow(0.5).add(1)},
             canAfford() { return hasMilestone("rar", 15) },
             cost(x) { return this.costGrowth().pow(x.pow(2) || getBuyableAmount(this.layer, this.id).pow(2)).mul(this.costBase()).mul(10).floor().div(10) },
-            canAfford() { return this.currency().gte(this.cost()) && (hasUpgrade("n", 71)) },
+            canAfford() { return this.currency().gte(this.cost()) && getBuyableAmount("n", 75).gt(0) },
             unlocked() { return hasMilestone("rar", 15) },
             display() {
                 return "<div style='height:25px;display:flex;align-items:center'><div>" +
-                "<h3>Nest Upgrade 9:1</h3>" + // TOP
+                "<h3>Nest Upgrade 10:1</h3>" + // TOP
                 "</div></div><div style='height:" + this.style().borderWidth + ";background-color:" + this.style().borderColor + "'></div><div style='padding-left:4px;padding-right:4px;height:69px;display:flex;align-items:center'><div>" + 
                 "Boost nest gain<br>" + // MIDDLE
                 "Currently: x" + formatSimple(tmp[this.layer].buyables[this.id].effect) +
@@ -686,11 +746,11 @@ addLayer("n", {
             effect(x) { return getBuyableAmount(this.layer, this.id).mul(50).pow(1.65).add(1)},
             canAfford() { return hasMilestone("rar", 15) },
             cost(x) { return this.costGrowth().pow(x.pow(2) || getBuyableAmount(this.layer, this.id).pow(2)).mul(this.costBase()).mul(10).floor().div(10) },
-            canAfford() { return this.currency().gte(this.cost()) && (hasUpgrade("n", 71)) },
+            canAfford() { return this.currency().gte(this.cost()) && getBuyableAmount("n", 76).gt(0) },
             unlocked() { return hasMilestone("rar", 15) },
             display() {
                 return "<div style='height:25px;display:flex;align-items:center'><div>" +
-                "<h3>Nest Upgrade 9:3</h3>" + // TOP
+                "<h3>Nest Upgrade 10:3</h3>" + // TOP
                 "</div></div><div style='height:" + this.style().borderWidth + ";background-color:" + this.style().borderColor + "'></div><div style='padding-left:4px;padding-right:4px;height:69px;display:flex;align-items:center'><div>" + 
                 "Boost mind radiation gain<br>" + // MIDDLE
                 "Currently: x" + formatSimple(tmp[this.layer].buyables[this.id].effect) +
@@ -939,6 +999,8 @@ addLayer("n", {
                     ["row", [["buyable", 51], ["buyable", 52], ["buyable", 53]]],
                     ["row", [["upgrade", 61], ["upgrade", 62]]],
                     ["upgrade", 71],
+                    ["row", [["buyable", 75], ["buyable", 76]]],
+                    // ANICIFFO CONTENT
                     ["row", [["buyable", 81], ["upgrade", 82], ["buyable", 83]]],
                     ["row", [["upgrade", 91],["upgrade", 92],]],
                 ],

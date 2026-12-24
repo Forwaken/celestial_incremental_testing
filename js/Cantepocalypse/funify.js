@@ -214,6 +214,10 @@
         .mul(buyableEffect("fu", 13))
         .mul(buyableEffect("fu", 14))
         .mul(buyableEffect("fu", 48))
+        if (hasUpgrade("fu", 202)) player.fu.sfrgtPerSecond = player.fu.sfrgtPerSecond.mul(upgradeEffect("fu", 202))
+        if (hasUpgrade("fu", 204)) player.fu.sfrgtPerSecond = player.fu.sfrgtPerSecond.mul(player.ca.rememberanceCores.pow(0.8))
+        if (hasUpgrade("fu", 206)) player.fu.sfrgtPerSecond = player.fu.sfrgtPerSecond.mul(upgradeEffect("fu", 206))
+        if (hasUpgrade("fu", 208)) player.fu.sfrgtPerSecond = player.fu.sfrgtPerSecond.mul(upgradeEffect("fu", 208))
 
         player.fu.sfrgt = player.fu.sfrgt.add(player.fu.sfrgtPerSecond.mul(delta))
 
@@ -233,6 +237,7 @@
         player.fu.happinessPerSecond = player.fu.happinessPerSecond.mul(levelableEffect("car", 310)[0])
         if (hasChallenge("fu", 11)) player.fu.happinessPerSecond = player.fu.happinessPerSecond.mul(2)
         player.fu.happinessPerSecond = player.fu.happinessPerSecond.mul(buyableEffect("fu", 102))
+        if (hasUpgrade("tera", "hept6")) player.fu.happinessPerSecond = player.fu.happinessPerSecond.mul(upgradeEffect("tera", "hept6"))
         
         player.fu.happinessPerSecond = player.fu.happinessPerSecond.pow(levelableEffect("pet", 1401)[1])
 
@@ -253,6 +258,7 @@
         player.fu.sadnessPerSecond = player.fu.sadnessPerSecond.mul(levelableEffect("car", 310)[0])
         if (hasChallenge("fu", 11)) player.fu.sadnessPerSecond = player.fu.sadnessPerSecond.mul(2)
         player.fu.sadnessPerSecond = player.fu.sadnessPerSecond.mul(buyableEffect("fu", 102))
+        if (hasUpgrade("tera", "hept6")) player.fu.sadnessPerSecond = player.fu.sadnessPerSecond.mul(upgradeEffect("tera", "hept6"))
 
         player.fu.sadnessPerSecond = player.fu.sadnessPerSecond.pow(levelableEffect("pet", 1401)[1])
 
@@ -274,6 +280,7 @@
         player.fu.angerPerSecond = player.fu.angerPerSecond.mul(levelableEffect("car", 310)[0])
         if (hasChallenge("fu", 11)) player.fu.angerPerSecond = player.fu.angerPerSecond.mul(2)
         player.fu.angerPerSecond = player.fu.angerPerSecond.mul(buyableEffect("fu", 102))
+        if (hasUpgrade("tera", "hept6")) player.fu.angerPerSecond = player.fu.angerPerSecond.mul(upgradeEffect("tera", "hept6"))
 
         player.fu.angerPerSecond = player.fu.angerPerSecond.pow(levelableEffect("pet", 1401)[1])
 
@@ -290,6 +297,7 @@
         if (player.alephsChamber.milestone[25] > 0) player.fu.fearPerSecond = player.fu.fearPerSecond.mul(10)
         player.fu.fearPerSecond = player.fu.fearPerSecond.mul(player.en.enhancersEffect[2])
         if (hasChallenge("fu", 11)) player.fu.fearPerSecond = player.fu.fearPerSecond.mul(2)
+        if (hasUpgrade("tera", "hept6")) player.fu.fearPerSecond = player.fu.fearPerSecond.mul(upgradeEffect("tera", "hept6"))
         
         player.fu.fearEffect = player.fu.fear.pow(0.35).add(1).div(player.fu.numbEffect)
         player.fu.fearEffect2 = player.fu.fear.pow(0.5).add(1)
@@ -312,6 +320,7 @@
         if (hasUpgrade("fu", 114)) player.fu.numbPerSecond = player.fu.numbPerSecond.mul(2)
         if (player.alephsChamber.milestone[25] > 0) player.fu.numbPerSecond = player.fu.numbPerSecond.mul(10)
         player.fu.numbPerSecond = player.fu.numbPerSecond.mul(player.en.enhancersEffect[2])
+        if (hasUpgrade("tera", "hept6")) player.fu.numbPerSecond = player.fu.numbPerSecond.mul(upgradeEffect("tera", "hept6"))
 
         player.fu.numbEffect = player.fu.numb.pow(0.3).add(1)
         if (hasUpgrade("fu", 113)) player.fu.numbEffect = player.fu.numb.pow(0.35).add(1)
@@ -928,7 +937,7 @@
         103: {
             title: "Apathy III",
             unlocked() {return player.fu.enterNumb},
-            description: "Reduce the replicanti cooldown by 5% per apathy upgrade.",
+            description() {return hasUpgrade("fu", 205) ? "Reduce the replicanti cooldown by 5% per apathy and SFRGT upgrade." : "Reduce the replicanti cooldown by 5% per apathy upgrade."},
             cost: new Decimal(4),
             currencyLocation() {return player.fu},
             currencyDisplayName: "Apathy",
@@ -936,7 +945,7 @@
             effect() {
                 let amt = new Decimal(0)
                 for (let i in player.fu.upgrades) {
-                    if (player.fu.upgrades[i] > 100) amt = amt.add(1)
+                    if (player.fu.upgrades[i] > 100 && (player.fu.upgrades[i] < 200 || hasUpgrade("fu", 205))) amt = amt.add(1)
                 }
                 return Decimal.pow(1.05, amt)
             },
@@ -1134,6 +1143,162 @@
             currencyLocation() {return player.fu},
             currencyDisplayName: "Apathy",
             currencyInternalName: "apathy",
+            style() {
+                let look = {color: "rgba(0,0,0,0.8)", border: "3px solid rgba(0,0,0,0.5)", borderRadius: "15px", margin: "2px"}
+                hasUpgrade(this.layer, this.id) ? look.background = "#77bf5f" : !canAffordUpgrade(this.layer, this.id) ? look.background = "#bf8f8f" : look.background = "white"
+                return look
+            },
+        },
+        201: {
+            title: "Electrifying Fun!",
+            unlocked() {return player.n.buyables[76].gte(1)},
+            description: "Boost charge based on SFRGT.",
+            cost: new Decimal(1e10),
+            currencyLocation() {return player.fu},
+            currencyDisplayName: "SFRGT",
+            currencyInternalName: "sfrgt",
+            effect() {
+                return hasUpgrade("fu", 210) ? player.fu.sfrgt.add(1).pow(20) : player.fu.sfrgt.add(1).pow(10)
+            },
+            effectDisplay() { return "x" + formatSimple(upgradeEffect(this.layer, this.id)) }, // Add formatting to the effect
+            style() {
+                let look = {color: "rgba(0,0,0,0.8)", border: "3px solid rgba(0,0,0,0.5)", borderRadius: "15px", margin: "2px"}
+                hasUpgrade(this.layer, this.id) ? look.background = "#77bf5f" : !canAffordUpgrade(this.layer, this.id) ? look.background = "#bf8f8f" : look.background = "white"
+                return look
+            },
+        },
+        202: {
+            title: "Enjoyment Parity",
+            unlocked() {return player.n.buyables[76].gte(2)},
+            description: "Boost SFRGT based on Jocus punchcard levels past 40.",
+            cost: new Decimal(1e12),
+            currencyLocation() {return player.fu},
+            currencyDisplayName: "SFRGT",
+            currencyInternalName: "sfrgt",
+            effect() {
+                return Decimal.pow(2, getLevelableAmount("pu", 300).sub(40).max(0).pow(0.9))
+            },
+            effectDisplay() { return "x" + formatSimple(upgradeEffect(this.layer, this.id)) }, // Add formatting to the effect
+            style() {
+                let look = {color: "rgba(0,0,0,0.8)", border: "3px solid rgba(0,0,0,0.5)", borderRadius: "15px", margin: "2px"}
+                hasUpgrade(this.layer, this.id) ? look.background = "#77bf5f" : !canAffordUpgrade(this.layer, this.id) ? look.background = "#bf8f8f" : look.background = "white"
+                return look
+            },
+        },
+        203: {
+            title: "Silly Singularities",
+            unlocked() {return player.n.buyables[76].gte(3)},
+            description: "Triple singularity power softcap base.",
+            cost: new Decimal(1e14),
+            currencyLocation() {return player.fu},
+            currencyDisplayName: "SFRGT",
+            currencyInternalName: "sfrgt",
+            style() {
+                let look = {color: "rgba(0,0,0,0.8)", border: "3px solid rgba(0,0,0,0.5)", borderRadius: "15px", margin: "2px"}
+                hasUpgrade(this.layer, this.id) ? look.background = "#77bf5f" : !canAffordUpgrade(this.layer, this.id) ? look.background = "#bf8f8f" : look.background = "white"
+                return look
+            },
+        },
+        204: {
+            title: "Fun Memories",
+            unlocked() {return player.n.buyables[76].gte(4)},
+            description() {return "Boost SFRGT based on remembrance cores.<br>Currently: x" + formatSimple(player.ca.rememberanceCores.pow(0.8))},
+            cost: new Decimal(1e16),
+            currencyLocation() {return player.fu},
+            currencyDisplayName: "SFRGT",
+            currencyInternalName: "sfrgt",
+            style() {
+                let look = {color: "rgba(0,0,0,0.8)", border: "3px solid rgba(0,0,0,0.5)", borderRadius: "15px", margin: "2px"}
+                hasUpgrade(this.layer, this.id) ? look.background = "#77bf5f" : !canAffordUpgrade(this.layer, this.id) ? look.background = "#bf8f8f" : look.background = "white"
+                return look
+            },
+        },
+        205: {
+            title: "Number Up",
+            unlocked() {return player.n.buyables[76].gte(5)},
+            description: "Apathy III now counts SFRGT upgrades.",
+            cost: new Decimal(1e18),
+            currencyLocation() {return player.fu},
+            currencyDisplayName: "SFRGT",
+            currencyInternalName: "sfrgt",
+            style() {
+                let look = {color: "rgba(0,0,0,0.8)", border: "3px solid rgba(0,0,0,0.5)", borderRadius: "15px", margin: "2px"}
+                hasUpgrade(this.layer, this.id) ? look.background = "#77bf5f" : !canAffordUpgrade(this.layer, this.id) ? look.background = "#bf8f8f" : look.background = "white"
+                return look
+            },
+        },
+        206: {
+            title: "Pleasing Power",
+            unlocked() {return player.n.buyables[76].gte(6)},
+            description: "Boost SFRGT based on power.",
+            cost: new Decimal(1e20),
+            currencyLocation() {return player.fu},
+            currencyDisplayName: "SFRGT",
+            currencyInternalName: "sfrgt",
+            effect() {
+                return player.hpw.power.add(1).log(1.04).add(1)
+            },
+            effectDisplay() { return "x" + formatSimple(upgradeEffect(this.layer, this.id)) }, // Add formatting to the effect
+            style() {
+                let look = {color: "rgba(0,0,0,0.8)", border: "3px solid rgba(0,0,0,0.5)", borderRadius: "15px", margin: "2px"}
+                hasUpgrade(this.layer, this.id) ? look.background = "#77bf5f" : !canAffordUpgrade(this.layer, this.id) ? look.background = "#bf8f8f" : look.background = "white"
+                return look
+            },
+        },
+        207: {
+            title: "Enjoyed Chances",
+            unlocked() {return player.n.buyables[76].gte(7)},
+            description: "Increase chance to double celestialite rewards by +2%.",
+            cost: new Decimal(1e22),
+            currencyLocation() {return player.fu},
+            currencyDisplayName: "SFRGT",
+            currencyInternalName: "sfrgt",
+            style() {
+                let look = {color: "rgba(0,0,0,0.8)", border: "3px solid rgba(0,0,0,0.5)", borderRadius: "15px", margin: "2px"}
+                hasUpgrade(this.layer, this.id) ? look.background = "#77bf5f" : !canAffordUpgrade(this.layer, this.id) ? look.background = "#bf8f8f" : look.background = "white"
+                return look
+            },
+        },
+        208: {
+            title: "Fun Chips",
+            unlocked() {return player.n.buyables[76].gte(8)},
+            description: "Boost SFRGT based on Zar Chips.",
+            cost: new Decimal(1e24),
+            currencyLocation() {return player.fu},
+            currencyDisplayName: "SFRGT",
+            currencyInternalName: "sfrgt",
+            effect() {
+                return player.zd.zarChips.pow(0.4).add(1)
+            },
+            effectDisplay() { return "x" + formatSimple(upgradeEffect(this.layer, this.id)) }, // Add formatting to the effect
+            style() {
+                let look = {color: "rgba(0,0,0,0.8)", border: "3px solid rgba(0,0,0,0.5)", borderRadius: "15px", margin: "2px"}
+                hasUpgrade(this.layer, this.id) ? look.background = "#77bf5f" : !canAffordUpgrade(this.layer, this.id) ? look.background = "#bf8f8f" : look.background = "white"
+                return look
+            },
+        },
+        209: {
+            title: "Fun for all",
+            unlocked() {return player.n.buyables[76].gte(9)},
+            description: "Jocus punchcard can now be drawn in eclipse runs.",
+            cost: new Decimal(1e26),
+            currencyLocation() {return player.fu},
+            currencyDisplayName: "SFRGT",
+            currencyInternalName: "sfrgt",
+            style() {
+                let look = {color: "rgba(0,0,0,0.8)", border: "3px solid rgba(0,0,0,0.5)", borderRadius: "15px", margin: "2px"}
+                hasUpgrade(this.layer, this.id) ? look.background = "#77bf5f" : !canAffordUpgrade(this.layer, this.id) ? look.background = "#bf8f8f" : look.background = "white"
+                return look
+            },
+        },
+        210: {
+            title: "Fun Finale",
+            unlocked() {return player.n.buyables[76].gte(10)},
+            description: "Square \"Electrifying Fun!\"'s effect.",
+            cost: new Decimal(1e28),
+            currencyLocation() {return player.fu},
+            currencyDisplayName: "SFRGT",
+            currencyInternalName: "sfrgt",
             style() {
                 let look = {color: "rgba(0,0,0,0.8)", border: "3px solid rgba(0,0,0,0.5)", borderRadius: "15px", margin: "2px"}
                 hasUpgrade(this.layer, this.id) ? look.background = "#77bf5f" : !canAffordUpgrade(this.layer, this.id) ? look.background = "#bf8f8f" : look.background = "white"
@@ -3582,6 +3747,11 @@
                     ["blank", "25px"],
                     ["style-row", [["ex-buyable", 11], ["ex-buyable", 12], ["ex-buyable", 13], ["ex-buyable", 14],
                         ["ex-buyable", 15], ["ex-buyable", 16], ["ex-buyable", 17], ["ex-buyable", 18]], {maxWidth: "1200px"}],
+                    ["blank", "25px"],
+                    ["style-row", [
+                        ["upgrade", 201], ["upgrade", 202], ["upgrade", 203], ["upgrade", 204], ["upgrade", 205],
+                        ["upgrade", 206], ["upgrade", 207], ["upgrade", 208], ["upgrade", 209], ["upgrade", 210],
+                    ], {maxWidth: "650px"}],
                 ]
             },
             "Mood Triangle": {

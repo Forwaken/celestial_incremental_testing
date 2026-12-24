@@ -114,6 +114,7 @@
         player.uni["D1"].tickspeed = player.uni["D1"].tickspeed.mul(player.dt.timeCapsuleEffect)
         player.uni["D1"].tickspeed = player.uni["D1"].tickspeed.mul(buyableEffect("dt", 14))
         if (getLevelableTier("pu", 309, true)) player.uni["D1"].tickspeed = player.uni["D1"].tickspeed.mul(levelableEffect("pu", 309)[0])
+        if (player.pet.legPetTimers[0].active) player.uni["D1"].tickspeed = player.uni["D1"].tickspeed.mul(buyableEffect("funify", 13))
         if (hasMilestone("mci", 12)) player.uni["D1"].tickspeed = player.uni["D1"].tickspeed.mul(player.mci.flowEffects2[1])
             
         if (player.sma.inStarmetalChallenge) {

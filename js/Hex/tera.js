@@ -1651,7 +1651,7 @@ addLayer("tera", {
             }
         },
         "hex6": {
-            fullDisplay() {return "<h3>To Infinitum</h3><br>Unlock a new row of infinitum upgrades.<br><br>Cost: 1e6 ζ-Provenance<br><small>[REQ BEING IN HEX]</small>"},
+            fullDisplay() {return "<h3>Hexagonal Defense</h3><br>Increase base character DEF mult by +20%.<br><br>Cost: 1e6 ζ-Provenance<br><small>[REQ BEING IN HEX]</small>"},
             unlocked() {return player.tera.unsealed},
             canAfford() { return player.h.stage.eq(6) && player.hpr.rank[5].gte(1e6)},
             pay() {player.hpr.rank[5] = player.hpr.rank[5].sub(1e6)},
@@ -1769,7 +1769,7 @@ addLayer("tera", {
             }
         },
         "hept3": {
-            fullDisplay() {return "<h3>Familiar Feeling</h3><br>Unlock Rage in " + player.h.stageName[0] + " of Power<br>[NOT IMPLEMENTED]<br><br>Req: 42 Purities<br><small>[REQ BEING IN HEPT]</small>"},
+            fullDisplay() {return "<h3>Further Sinning</h3><br>[NOT IMPLEMENTED]<br><br>Req: 42 Purities<br><small>[REQ BEING IN HEPT]</small>"},
             unlocked() {return player.tera.unsealed && player.tera.trueHept.gte(1)},
             canAfford() { return player.h.stage.eq(7) && player.hpu.totalPurity.gte(42)},
             style() {
@@ -1777,7 +1777,7 @@ addLayer("tera", {
                 hasUpgrade(this.layer, this.id) ? look.background = "#77bf5f" : !canAffordUpgrade(this.layer, this.id) ? look.background =  "#bf8f8f" : look.background = "#85ADE6"
                 return look
             }
-        },
+        }, // ADDS THE ABILITY TO SIN MULTIPLE TIMES
         "hept4": {
             fullDisplay() {return "<h3>Crystalized Tiers</h3><br>Remove crystal effect's hardcap<br><br>Cost: 140 η-Provenance<br><small>[REQ BEING IN HEPT]</small>"},
             unlocked() {return player.tera.unsealed && player.tera.trueHept.gte(1)},
@@ -1801,10 +1801,14 @@ addLayer("tera", {
             }
         },
         "hept6": {
-            fullDisplay() {return "<h3>Missing Studies</h3><br>Unlock new grass studies<br>[COMING SOON]<br><br>Cost: 1e480 Curses<br><small>[REQ BEING IN HEPT]</small>"},
+            fullDisplay() {return "<h3>Familiar Feeling</h3><br>Boost emotions based on power<br>Currently: x" + formatSimple(upgradeEffect(this.layer, this.id)) + "<br><br>Req: 42 Purities<br><small>[REQ BEING IN HEPT]</small>"},
+            tooltip: "log10(Power+1)+1",
             unlocked() {return player.tera.unsealed && player.tera.trueHept.gte(1)},
             canAfford() { return player.h.stage.eq(7) && player.hcu.curses.gte("1e480")},
             pay() {player.hcu.curses = player.hcu.curses.sub("1e480")},
+            effect() {
+                return player.hpw.power.add(1).log(10).add(1)
+            },
             style() {
                 let look = {width: "140px", color: "rgba(0,0,0,0.8)", border: "3px solid rgba(0,0,0,0.5)", borderRadius: "15px", margin: "2px"}
                 hasUpgrade(this.layer, this.id) ? look.background = "#77bf5f" : !canAffordUpgrade(this.layer, this.id) ? look.background =  "#bf8f8f" : look.background = "#85ADE6"
@@ -2243,10 +2247,10 @@ addLayer("tera", {
                                 ["style-row", [["raw-html", "1e9", {color: "rgba(0,0,0,0.7)", fontSize: "14px", fontFamily: "monospace"}]], {width: "100px", height: "27px", borderRight: "3px solid rgba(0,0,0,0.5)"}],
                                 ["style-row", [["raw-html", () => {return "Boons: x" + formatSimple(player.tera.virtueEffects[2][2], 2)}, {color: "rgba(0,0,0,0.7)", fontSize: "14px", fontFamily: "monospace"}]], {width: "289px", height: "27px"}],
                             ], () => {let look = {width: "392px", height: "27px", background: "#77bf5f", border: "3px solid rgba(0,0,0,0.5)", marginTop: "-3px"};if (player.tera.virtueEssence[2].lt(1e9)) {look.background = "#bf8f8f"};return look}],
-                            ["style-row", [ // Blessing Booster Bulk Gain
+                            ["style-row", [
                                 ["style-row", [["raw-html", "1e16", {color: "rgba(0,0,0,0.7)", fontSize: "14px", fontFamily: "monospace"}]], {width: "100px", height: "27px", borderRight: "3px solid rgba(0,0,0,0.5)"}],
-                                ["style-row", [["raw-html", () => {return "[NOT IMPLEMENTED]"}, {color: "rgba(0,0,0,0.7)", fontSize: "14px", fontFamily: "monospace"}]], {width: "289px", height: "27px"}],
-                            ], () => {let look = {width: "392px", height: "27px", background: "#77bf5f", border: "3px solid rgba(0,0,0,0.5)", marginTop: "-3px"};if (!player.tera.virtueUnlocks2[2] && player.tera.virtueEssence[2].lt(1e16)) {look.background = "#bf8f8f"};return look}],
+                                ["style-row", [["raw-html", () => {return "Bulk gain blessing boosters<br><small>[NOT IMPLEMENTED]</small>"}, {color: "rgba(0,0,0,0.7)", fontSize: "14px", fontFamily: "monospace"}]], {width: "289px", height: "27px"}],
+                            ], () => {let look = {width: "392px", height: "27px", background: "#77bf5f", lineHeight: "0.75", border: "3px solid rgba(0,0,0,0.5)", marginTop: "-3px"};if (!player.tera.virtueUnlocks2[2] && player.tera.virtueEssence[2].lt(1e16)) {look.background = "#bf8f8f"};return look}],
                         ], {width: "398px", height: "194px", borderLeft: "3px solid #95A6DD", userSelect: "none"}],
                     ], {width: "576px", height: "194px", border: "3px solid #95A6DD", background: "#c59aa1", marginTop: "-3px"}],
                     ["style-row", [
@@ -2409,8 +2413,8 @@ addLayer("tera", {
                             ], () => {let look = {width: "392px", height: "27px", background: "#77bf5f", border: "3px solid rgba(0,0,0,0.5)", marginTop: "-3px"};if (player.tera.virtueEssence[6].lt(1e14)) {look.background = "#bf8f8f"};return look}],
                             ["style-row", [ // Unlock for a new dark OTF (idk which one to pick, there are so many)
                                 ["style-row", [["raw-html", "1e24", {color: "rgba(0,0,0,0.7)", fontSize: "14px", fontFamily: "monospace"}]], {width: "100px", height: "27px", borderRight: "3px solid rgba(0,0,0,0.5)"}],
-                                ["style-row", [["raw-html", () => {return "[NOT IMPLEMENTED]"}, {color: "rgba(0,0,0,0.7)", fontSize: "14px", fontFamily: "monospace"}]], {width: "289px", height: "27px"}],
-                            ], () => {let look = {width: "392px", height: "27px", background: "#77bf5f", border: "3px solid rgba(0,0,0,0.5)", marginTop: "-3px"};if (!player.tera.virtueUnlocks2[6] && player.tera.virtueEssence[6].lt(1e24)) {look.background = "#bf8f8f"};return look}],
+                                ["style-row", [["raw-html", () => {return "Unlock Rage in " + player.h.stageName[0] + " of Power<br><small>[NOT IMPLEMENTED]</small>"}, {color: "rgba(0,0,0,0.7)", fontSize: "14px", fontFamily: "monospace"}]], {width: "289px", height: "27px"}],
+                            ], () => {let look = {width: "392px", height: "27px", background: "#77bf5f", lineHeight: "0.75", border: "3px solid rgba(0,0,0,0.5)", marginTop: "-3px"};if (!player.tera.virtueUnlocks2[6] && player.tera.virtueEssence[6].lt(1e24)) {look.background = "#bf8f8f"};return look}],
                         ], {width: "398px", height: "194px", borderLeft: "3px solid #95A6DD", userSelect: "none"}],
                     ], {width: "576px", height: "194px", border: "3px solid #95A6DD", background: "#7e72a3", marginTop: "-3px"}],
                 ],
