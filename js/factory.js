@@ -72,6 +72,7 @@
         player.fa.chargeRate = player.fa.chargeRate.mul(player.i.postOTFMult)
         
         player.fa.chargeRate = player.fa.chargeRate.pow(buyableEffect("laboratory", 2))
+        if (hasMilestone("db", 204)) player.fa.chargeRate = player.fa.chargeRate.pow(player.db.permSmaMileEffect1)
 
         // AUTOMATION
         if (player.fa.buyables[13].gte(1)) player.fa.charge = player.fa.charge.add(player.fa.chargeRate.mul(delta))

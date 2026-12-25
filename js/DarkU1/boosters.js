@@ -26,6 +26,7 @@
         milestone9Effect: new Decimal(1),
 
         permaMilestone4Effect: new Decimal(1),
+        permSmaMileEffect1: new Decimal(1),
 
         milestoneTab: 0,
     }},
@@ -93,6 +94,8 @@
         player.db.milestone9Effect = player.pet.eclipseTimerTickspeedDivisor
 
         player.db.permaMilestone4Effect = player.db.bestBoosters.add(1).pow(0.35).div(10).add(1)
+
+        player.db.permSmaMileEffect1 = player.db.bestBoosters2.sub(100).pow(0.7).div(100).add(1)
 
         if (hasUpgrade("ani", 25) && player.du.points.gte(player.db.boosterReq) && (player.pet.legPetTimers[0].active || player.dotf.penumbral)) {
             player.db.boosters = player.db.boosters.add(1)
@@ -388,6 +391,56 @@
                 return look
             },
         },
+        202: {
+            requirementDescription: "110 Total Boosters",
+            effectDescription: "x2 to light gain.",
+            done() { return player.db.bestBoosters2.gte(110) },
+            style() {
+                let look = {width: "500px", minHeight: "75px", color: "white", border: "3px solid #9f98d4", borderTop: "0px", borderRadius: "0px"}
+                if (hasMilestone("db", this.id)) {look.backgroundColor = "#1a3b0f"} else {look.backgroundColor = "#361e1e"}
+                return look
+            },
+        },
+        203: {
+            requirementDescription: "120 Total Boosters",
+            effectDescription: "Unlock new booster milestones.<br>[NOT IMPLEMENTED]",
+            done() { return player.db.bestBoosters2.gte(120) },
+            style() {
+                let look = {width: "500px", minHeight: "75px", color: "white", border: "3px solid #9f98d4", borderTop: "0px", borderRadius: "0px"}
+                if (hasMilestone("db", this.id)) {look.backgroundColor = "#1a3b0f"} else {look.backgroundColor = "#361e1e"}
+                return look
+            },
+        },
+        204: {
+            requirementDescription: "130 Total Boosters",
+            effectDescription() {return "Best SMA boosters raise charge gain.<br>Currently: ^" + formatSimple(player.db.permSmaMileEffect1, 3)},
+            done() { return player.db.bestBoosters2.gte(130) },
+            style() {
+                let look = {width: "500px", minHeight: "75px", color: "white", border: "3px solid #9f98d4", borderTop: "0px", borderRadius: "0px"}
+                if (hasMilestone("db", this.id)) {look.backgroundColor = "#1a3b0f"} else {look.backgroundColor = "#361e1e"}
+                return look
+            },
+        },
+        205: {
+            requirementDescription: "140 Total Boosters",
+            effectDescription: "Slightly improve Tier and Tetr point effects.",
+            done() { return player.db.bestBoosters2.gte(140) },
+            style() {
+                let look = {width: "500px", minHeight: "75px", color: "white", border: "3px solid #9f98d4", borderTop: "0px", borderRadius: "0px"}
+                if (hasMilestone("db", this.id)) {look.backgroundColor = "#1a3b0f"} else {look.backgroundColor = "#361e1e"}
+                return look
+            },
+        },
+        206: {
+            requirementDescription: "150 Total Boosters",
+            effectDescription: "x1.2 to starmetal alloy and eclipse shard gain.",
+            done() { return player.db.bestBoosters2.gte(150) },
+            style() {
+                let look = {width: "500px", minHeight: "75px", color: "white", border: "3px solid #9f98d4", borderTop: "0px", borderRadius: "0px"}
+                if (hasMilestone("db", this.id)) {look.backgroundColor = "#1a3b0f"} else {look.backgroundColor = "#361e1e"}
+                return look
+            },
+        },
     },
     challenges: {},
     infoboxes: {},
@@ -641,6 +694,56 @@
                                         return look
                                     }],
                                     ["titleless-milestone", 201],
+                                ]],
+                                ["style-row", [
+                                    ["style-column", [
+                                        ["raw-html", "110", {color: "white", fontSize: "32px", fontFamily: "monospace"}],
+                                    ], () => {
+                                        let look =  {backgroundColor: "#6e64c4", border: "3px solid #9f98d4", borderRight: "0px", borderTop: "0px", borderRadius: "0px", width: "75px", height: "75px"}
+                                        look.display = tmp.db.milestones[202].unlocked ? "" : "none !important"
+                                        return look
+                                    }],
+                                    ["titleless-milestone", 202],
+                                ]],
+                                ["style-row", [
+                                    ["style-column", [
+                                        ["raw-html", "120", {color: "white", fontSize: "32px", fontFamily: "monospace"}],
+                                    ], () => {
+                                        let look =  {backgroundColor: "#6e64c4", border: "3px solid #9f98d4", borderRight: "0px", borderTop: "0px", borderRadius: "0px", width: "75px", height: "75px"}
+                                        look.display = tmp.db.milestones[203].unlocked ? "" : "none !important"
+                                        return look
+                                    }],
+                                    ["titleless-milestone", 203],
+                                ]],
+                                ["style-row", [
+                                    ["style-column", [
+                                        ["raw-html", "130", {color: "white", fontSize: "32px", fontFamily: "monospace"}],
+                                    ], () => {
+                                        let look =  {backgroundColor: "#6e64c4", border: "3px solid #9f98d4", borderRight: "0px", borderTop: "0px", borderRadius: "0px", width: "75px", height: "75px"}
+                                        look.display = tmp.db.milestones[204].unlocked ? "" : "none !important"
+                                        return look
+                                    }],
+                                    ["titleless-milestone", 204],
+                                ]],
+                                ["style-row", [
+                                    ["style-column", [
+                                        ["raw-html", "140", {color: "white", fontSize: "32px", fontFamily: "monospace"}],
+                                    ], () => {
+                                        let look =  {backgroundColor: "#6e64c4", border: "3px solid #9f98d4", borderRight: "0px", borderTop: "0px", borderRadius: "0px", width: "75px", height: "75px"}
+                                        look.display = tmp.db.milestones[205].unlocked ? "" : "none !important"
+                                        return look
+                                    }],
+                                    ["titleless-milestone", 205],
+                                ]],
+                                ["style-row", [
+                                    ["style-column", [
+                                        ["raw-html", "150", {color: "white", fontSize: "32px", fontFamily: "monospace"}],
+                                    ], () => {
+                                        let look =  {backgroundColor: "#6e64c4", border: "3px solid #9f98d4", borderRight: "0px", borderTop: "0px", borderRadius: "0px", width: "75px", height: "75px"}
+                                        look.display = tmp.db.milestones[206].unlocked ? "" : "none !important"
+                                        return look
+                                    }],
+                                    ["titleless-milestone", 206],
                                 ]],
 
                             ], () => {return player.db.milestoneTab == 2 ? {} : {display: "none !important"}}],

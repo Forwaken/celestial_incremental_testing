@@ -271,6 +271,7 @@
         player.wel.lightGain = player.wel.lightGain.mul(player.pri.fountains[4].completionEffect)
         player.wel.lightGain = player.wel.lightGain.mul(player.pri.fountains[7].completionEffect)
         if (hasMilestone("prj", 112)) player.wel.lightGain = player.wel.lightGain.mul(player.prj.milestone112Effect)
+        if (hasMilestone("db", 202)) player.wel.lightGain = player.wel.lightGain.mul(2)
 
         if (hasAchievement("achievements", 1203)) player.wel.lightGain = player.wel.lightGain.mul(1.05)
         if (hasAchievement("achievements", 1208)) player.wel.lightGain = player.wel.lightGain.mul(1.2)

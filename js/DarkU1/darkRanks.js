@@ -208,7 +208,8 @@
         player.dr.rankPointsPerSecond = player.dr.rankPointsPerSecond.mul(player.mme.meridian[5].effect[1])
 
         player.dr.tierPoints = player.dr.tierPoints.add(player.dr.tierPointsPerSecond.mul(delta))   
-        player.dr.tierPointsEffect = player.dr.tierPoints.pow(0.3).div(10).add(1)
+        if (hasMilestone("db", 205)) player.dr.tierPointsEffect = player.dr.tierPoints.pow(0.35).div(5).add(1)
+        else player.dr.tierPointsEffect = player.dr.tierPoints.pow(0.3).div(10).add(1)
 
         player.dr.tierPointsPerSecond = player.dr.tier.div(4).pow(1.25)
         player.dr.tierPointsPerSecond = player.dr.tierPointsPerSecond.mul(player.dr.tetrPointsEffect)
@@ -227,7 +228,8 @@
 
 
         player.dr.tetrPoints = player.dr.tetrPoints.add(player.dr.tetrPointsPerSecond.mul(delta))
-        player.dr.tetrPointsEffect = player.dr.tetrPoints.pow(0.25).div(10).add(1)
+        if (hasMilestone("db", 205)) player.dr.tetrPointsEffect = player.dr.tetrPoints.pow(0.3).div(5).add(1)
+        else player.dr.tetrPointsEffect = player.dr.tetrPoints.pow(0.25).div(10).add(1)
 
         player.dr.tetrPointsPerSecond = player.dr.tetr.div(5).pow(1.2)
         player.dr.tetrPointsPerSecond = player.dr.tetrPointsPerSecond.mul(player.dr.pentPointsEffect)
