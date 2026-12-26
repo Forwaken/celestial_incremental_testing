@@ -2576,7 +2576,7 @@ addLayer("fl", {
             onClick() {
                 for (let i = 101; i < 626; ) {
                     let tier = parseInt(i.toString()[1])+1
-                    if (!player.fl.gilding[i] && player.fl.goldenSeeds.gte(tier)) {
+                    if (!player.fl.gilding[i] && run(layers.fl.glossary[i].gildDisplay) && player.fl.goldenSeeds.gte(tier)) {
                         player.fl.gilding[i] = true
                         player.fl.goldenSeeds = player.fl.goldenSeeds.sub(tier)
                     }

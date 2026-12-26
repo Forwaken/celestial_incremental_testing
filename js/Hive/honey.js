@@ -175,8 +175,8 @@ addLayer("ho", {
         player.ho.effects.bread.req = Decimal.pow(100, player.ho.effects.bread.level).mul(1e92)
         player.ho.effects.bread.gain = player.ho.effects.bread.xp.div(1e92).add(1).log(100).sub(player.ho.effects.bread.level).max(1)
         if (player.bee.path != 2) {
-            player.ho.effects.bread.req = Decimal.pow(1000, player.ho.effects.bread.level).mul(1e270)
-            player.ho.effects.bread.gain = player.ho.effects.bread.xp.div(1e270).add(1).log(1000).sub(player.ho.effects.bread.level).max(1)
+            player.ho.effects.bread.req = Decimal.pow(1e10, player.ho.effects.bread.level).mul(1e270)
+            player.ho.effects.bread.gain = player.ho.effects.bread.xp.div(1e270).add(1).log(1e10).sub(player.ho.effects.bread.level).max(1)
         }
         if (hasUpgrade("al", 232)) player.ho.effects.bread.gain = player.ho.effects.bread.gain.min(Decimal.sub(30, player.ho.effects.bread.level))
         else player.ho.effects.bread.gain = player.ho.effects.bread.gain.min(Decimal.sub(20, player.ho.effects.bread.level))
