@@ -117,7 +117,7 @@ addLayer("bb", {
         player.bb.breadEffects[8] = amt.div(bbMilestone[player.bee.path][8]).mul(player.bb.breadTierMult).pow(0.3).add(1).log(10).add(0.7).max(1) // Nectar
         let eff9cap = hasUpgrade("al", 132) ? 1.4 : 1.25
         if (player.bee.path == 1) player.bb.breadEffects[9] = amt.div(bbMilestone[player.bee.path][8]).mul(player.bb.breadTierMult).add(1).log(10).div(50).sub(0.3).max(1).min(eff9cap) // Cell Base
-        else player.bb.breadEffects[9] = amt.div(bbMilestone[player.bee.path][8]).mul(player.bb.breadTierMult).add(1).log(10).div(500).add(0.69).max(1).min(eff9cap) // Cell Base
+        else player.bb.breadEffects[9] = amt.div(bbMilestone[player.bee.path][8]).mul(player.bb.breadTierMult).add(1).log(10).div(500).add(0.67).max(1).min(eff9cap) // Cell Base
 
         // Check for milestones
         let mile = 8
