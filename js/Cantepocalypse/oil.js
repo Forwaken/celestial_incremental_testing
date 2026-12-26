@@ -11,6 +11,7 @@
         oilEffect: new Decimal(1), //boosts trees
         oilToGet: new Decimal(0),
         oilPause: new Decimal(0),
+        oilAuto: false,
 
         linkingPower: [new Decimal(0),new Decimal(0),new Decimal(0),new Decimal(0),new Decimal(0),new Decimal(0),],
         linkingPowerPerSecond: [new Decimal(0),new Decimal(0),new Decimal(0),new Decimal(0),new Decimal(0),new Decimal(0),],
@@ -33,7 +34,7 @@
     }
     },
     automate() {
-        if (hasMilestone("s", 16) && !inChallenge("fu", 11) && (!inChallenge("fu", 12) || hasUpgrade("en", 18)))
+        if (player.oi.oilAuto)
         {
             buyBuyable('oi', 11)
             buyBuyable('oi', 12)
@@ -89,6 +90,8 @@
             layers.oi.oilReset();
         }
         player.oi.oilPause = player.oi.oilPause.sub(1)
+
+        player.oi.oilAuto = hasMilestone("s", 16) && !inChallenge("fu", 11) && (!inChallenge("fu", 12) || hasUpgrade("en", 18))
 
 
         player.oi.linkingPowerPerSecond[0] = player.points.abs().plus(1).log10().pow(0.21).mul(buyableEffect('oi', 11))
@@ -305,7 +308,7 @@
                     Cost: " + format(tmp[this.layer].buyables[this.id].cost) + " Oil"
             },
             buy(mult) {
-                if (mult != true && (!hasMilestone("s", 16) || inChallenge("fu", 11) || inChallenge("fu", 12))) {
+                if (mult != true && !player.oi.oilAuto) {
                     let buyonecost = new Decimal(this.costGrowth()).pow(getBuyableAmount(this.layer, this.id)).mul(this.costBase())
                     this.pay(buyonecost)
 
@@ -314,7 +317,7 @@
                     let max = Decimal.affordGeometricSeries(this.currency(), this.costBase(), this.costGrowth(), getBuyableAmount(this.layer, this.id))
                     if (max.gt(this.purchaseLimit().sub(getBuyableAmount(this.layer, this.id)))) { max = this.purchaseLimit().sub(getBuyableAmount(this.layer, this.id)) }
                     let cost = Decimal.sumGeometricSeries(max, this.costBase(), this.costGrowth(), getBuyableAmount(this.layer, this.id))
-                    if (!hasMilestone("s", 16) || inChallenge("fu", 11) || inChallenge("fu", 12)) this.pay(cost)
+                    if (!player.oi.oilAuto) this.pay(cost)
 
                     setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(max))
                 }
@@ -339,7 +342,7 @@
                     Cost: " + format(tmp[this.layer].buyables[this.id].cost) + " Oil"
             },
             buy(mult) {
-                if (mult != true && (!hasMilestone("s", 16) || inChallenge("fu", 11) || inChallenge("fu", 12))) {
+                if (mult != true && !player.oi.oilAuto) {
                     let buyonecost = new Decimal(this.costGrowth()).pow(getBuyableAmount(this.layer, this.id)).mul(this.costBase())
                     this.pay(buyonecost)
 
@@ -348,7 +351,7 @@
                     let max = Decimal.affordGeometricSeries(this.currency(), this.costBase(), this.costGrowth(), getBuyableAmount(this.layer, this.id))
                     if (max.gt(this.purchaseLimit().sub(getBuyableAmount(this.layer, this.id)))) { max = this.purchaseLimit().sub(getBuyableAmount(this.layer, this.id)) }
                     let cost = Decimal.sumGeometricSeries(max, this.costBase(), this.costGrowth(), getBuyableAmount(this.layer, this.id))
-                    if (!hasMilestone("s", 16) || inChallenge("fu", 11) || inChallenge("fu", 12)) this.pay(cost)
+                    if (!player.oi.oilAuto) this.pay(cost)
 
                     setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(max))
                 }
@@ -373,7 +376,7 @@
                     Cost: " + format(tmp[this.layer].buyables[this.id].cost) + " Oil"
             },
             buy(mult) {
-                if (mult != true && (!hasMilestone("s", 16) || inChallenge("fu", 11) || inChallenge("fu", 12))) {
+                if (mult != true && !player.oi.oilAuto) {
                     let buyonecost = new Decimal(this.costGrowth()).pow(getBuyableAmount(this.layer, this.id)).mul(this.costBase())
                     this.pay(buyonecost)
 
@@ -382,7 +385,7 @@
                     let max = Decimal.affordGeometricSeries(this.currency(), this.costBase(), this.costGrowth(), getBuyableAmount(this.layer, this.id))
                     if (max.gt(this.purchaseLimit().sub(getBuyableAmount(this.layer, this.id)))) { max = this.purchaseLimit().sub(getBuyableAmount(this.layer, this.id)) }
                     let cost = Decimal.sumGeometricSeries(max, this.costBase(), this.costGrowth(), getBuyableAmount(this.layer, this.id))
-                    if (!hasMilestone("s", 16) || inChallenge("fu", 11) || inChallenge("fu", 12)) this.pay(cost)
+                    if (!player.oi.oilAuto) this.pay(cost)
 
                     setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(max))
                 }
@@ -407,7 +410,7 @@
                     Cost: " + format(tmp[this.layer].buyables[this.id].cost) + " Oil"
             },
             buy(mult) {
-                if (mult != true && (!hasMilestone("s", 16) || inChallenge("fu", 11) || inChallenge("fu", 12))) {
+                if (mult != true && !player.oi.oilAuto) {
                     let buyonecost = new Decimal(this.costGrowth()).pow(getBuyableAmount(this.layer, this.id)).mul(this.costBase())
                     this.pay(buyonecost)
 
@@ -416,7 +419,7 @@
                     let max = Decimal.affordGeometricSeries(this.currency(), this.costBase(), this.costGrowth(), getBuyableAmount(this.layer, this.id))
                     if (max.gt(this.purchaseLimit().sub(getBuyableAmount(this.layer, this.id)))) { max = this.purchaseLimit().sub(getBuyableAmount(this.layer, this.id)) }
                     let cost = Decimal.sumGeometricSeries(max, this.costBase(), this.costGrowth(), getBuyableAmount(this.layer, this.id))
-                    if (!hasMilestone("s", 16) || inChallenge("fu", 11) || inChallenge("fu", 12)) this.pay(cost)
+                    if (!player.oi.oilAuto) this.pay(cost)
 
                     setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(max))
                 }
@@ -441,7 +444,7 @@
                     Cost: " + format(tmp[this.layer].buyables[this.id].cost) + " Oil"
             },
             buy(mult) {
-                if (mult != true && (!hasMilestone("s", 16) || inChallenge("fu", 11) || inChallenge("fu", 12))) {
+                if (mult != true && !player.oi.oilAuto) {
                     let buyonecost = new Decimal(this.costGrowth()).pow(getBuyableAmount(this.layer, this.id)).mul(this.costBase())
                     this.pay(buyonecost)
 
@@ -450,7 +453,7 @@
                     let max = Decimal.affordGeometricSeries(this.currency(), this.costBase(), this.costGrowth(), getBuyableAmount(this.layer, this.id))
                     if (max.gt(this.purchaseLimit().sub(getBuyableAmount(this.layer, this.id)))) { max = this.purchaseLimit().sub(getBuyableAmount(this.layer, this.id)) }
                     let cost = Decimal.sumGeometricSeries(max, this.costBase(), this.costGrowth(), getBuyableAmount(this.layer, this.id))
-                    if (!hasMilestone("s", 16) || inChallenge("fu", 11) || inChallenge("fu", 12)) this.pay(cost)
+                    if (!player.oi.oilAuto) this.pay(cost)
 
                     setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(max))
                 }
@@ -475,7 +478,7 @@
                     Cost: " + format(tmp[this.layer].buyables[this.id].cost) + " Oil"
             },
             buy(mult) {
-                if (mult != true && (!hasMilestone("s", 16) || inChallenge("fu", 11) || inChallenge("fu", 12))) {
+                if (mult != true && !player.oi.oilAuto) {
                     let buyonecost = new Decimal(this.costGrowth()).pow(getBuyableAmount(this.layer, this.id)).mul(this.costBase())
                     this.pay(buyonecost)
 
@@ -484,7 +487,7 @@
                     let max = Decimal.affordGeometricSeries(this.currency(), this.costBase(), this.costGrowth(), getBuyableAmount(this.layer, this.id))
                     if (max.gt(this.purchaseLimit().sub(getBuyableAmount(this.layer, this.id)))) { max = this.purchaseLimit().sub(getBuyableAmount(this.layer, this.id)) }
                     let cost = Decimal.sumGeometricSeries(max, this.costBase(), this.costGrowth(), getBuyableAmount(this.layer, this.id))
-                    if (!hasMilestone("s", 16) || inChallenge("fu", 11) || inChallenge("fu", 12)) this.pay(cost)
+                    if (!player.oi.oilAuto) this.pay(cost)
 
                     setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(max))
                 }
@@ -525,7 +528,7 @@
                     Cost: " + format(tmp[this.layer].buyables[this.id].cost) + " Proto Memories"
             },
             buy(mult) {
-                if (mult != true && (!hasMilestone("s", 16) || inChallenge("fu", 11) || inChallenge("fu", 12))) {
+                if (mult != true && !player.oi.oilAuto) {
                     let buyonecost = new Decimal(this.costGrowth()).pow(getBuyableAmount(this.layer, this.id)).mul(this.costBase())
                     this.pay(buyonecost)
 
@@ -534,7 +537,7 @@
                     let max = Decimal.affordGeometricSeries(this.currency(), this.costBase(), this.costGrowth(), getBuyableAmount(this.layer, this.id))
                     if (max.gt(this.purchaseLimit().sub(getBuyableAmount(this.layer, this.id)))) { max = this.purchaseLimit().sub(getBuyableAmount(this.layer, this.id)) }
                     let cost = Decimal.sumGeometricSeries(max, this.costBase(), this.costGrowth(), getBuyableAmount(this.layer, this.id))
-                    if (!hasMilestone("s", 16) || inChallenge("fu", 11) || inChallenge("fu", 12)) this.pay(cost)
+                    if (!player.oi.oilAuto) this.pay(cost)
 
                     setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(max))
                 }
@@ -575,7 +578,7 @@
                     Cost: " + format(tmp[this.layer].buyables[this.id].cost) + " Proto Memories"
             },
             buy(mult) {
-                if (mult != true && (!hasMilestone("s", 16) || inChallenge("fu", 11) || inChallenge("fu", 12))) {
+                if (mult != true && !player.oi.oilAuto) {
                     let buyonecost = new Decimal(this.costGrowth()).pow(getBuyableAmount(this.layer, this.id)).mul(this.costBase())
                     this.pay(buyonecost)
 
@@ -584,7 +587,7 @@
                     let max = Decimal.affordGeometricSeries(this.currency(), this.costBase(), this.costGrowth(), getBuyableAmount(this.layer, this.id))
                     if (max.gt(this.purchaseLimit().sub(getBuyableAmount(this.layer, this.id)))) { max = this.purchaseLimit().sub(getBuyableAmount(this.layer, this.id)) }
                     let cost = Decimal.sumGeometricSeries(max, this.costBase(), this.costGrowth(), getBuyableAmount(this.layer, this.id))
-                    if (!hasMilestone("s", 16) || inChallenge("fu", 11) || inChallenge("fu", 12)) this.pay(cost)
+                    if (!player.oi.oilAuto) this.pay(cost)
 
                     setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(max))
                 }
@@ -625,7 +628,7 @@
                     Cost: " + format(tmp[this.layer].buyables[this.id].cost) + " Proto Memories"
             },
             buy(mult) {
-                if (mult != true && (!hasMilestone("s", 16) || inChallenge("fu", 11) || inChallenge("fu", 12))) {
+                if (mult != true && !player.oi.oilAuto) {
                     let buyonecost = new Decimal(this.costGrowth()).pow(getBuyableAmount(this.layer, this.id)).mul(this.costBase())
                     this.pay(buyonecost)
 
@@ -634,7 +637,7 @@
                     let max = Decimal.affordGeometricSeries(this.currency(), this.costBase(), this.costGrowth(), getBuyableAmount(this.layer, this.id))
                     if (max.gt(this.purchaseLimit().sub(getBuyableAmount(this.layer, this.id)))) { max = this.purchaseLimit().sub(getBuyableAmount(this.layer, this.id)) }
                     let cost = Decimal.sumGeometricSeries(max, this.costBase(), this.costGrowth(), getBuyableAmount(this.layer, this.id))
-                    if (!hasMilestone("s", 16) || inChallenge("fu", 11) || inChallenge("fu", 12)) this.pay(cost)
+                    if (!player.oi.oilAuto) this.pay(cost)
 
                     setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(max))
                 }
@@ -675,7 +678,7 @@
                     Cost: " + format(tmp[this.layer].buyables[this.id].cost) + " Proto Memories"
             },
             buy(mult) {
-                if (mult != true && (!hasMilestone("s", 16) || inChallenge("fu", 11) || inChallenge("fu", 12))) {
+                if (mult != true && !player.oi.oilAuto) {
                     let buyonecost = new Decimal(this.costGrowth()).pow(getBuyableAmount(this.layer, this.id)).mul(this.costBase())
                     this.pay(buyonecost)
 
@@ -684,7 +687,7 @@
                     let max = Decimal.affordGeometricSeries(this.currency(), this.costBase(), this.costGrowth(), getBuyableAmount(this.layer, this.id))
                     if (max.gt(this.purchaseLimit().sub(getBuyableAmount(this.layer, this.id)))) { max = this.purchaseLimit().sub(getBuyableAmount(this.layer, this.id)) }
                     let cost = Decimal.sumGeometricSeries(max, this.costBase(), this.costGrowth(), getBuyableAmount(this.layer, this.id))
-                    if (!hasMilestone("s", 16) || inChallenge("fu", 11) || inChallenge("fu", 12)) this.pay(cost)
+                    if (!player.oi.oilAuto) this.pay(cost)
 
                     setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(max))
                 }

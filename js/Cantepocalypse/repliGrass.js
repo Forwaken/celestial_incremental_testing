@@ -15,12 +15,13 @@ addLayer("rg", {
         repliGrassReq: new Decimal(8),
         repliGrassTimer: new Decimal(0),
         repliGrassTimer2: new Decimal(0),
+        repliGrassAuto: false,
 
         repliGrassSoftcapEffect: new Decimal(1),
         repliGrassSoftcapStart: new Decimal(1000),
     }},
     automate() {
-        if (hasMilestone("s", 16) && !inChallenge("fu", 11) && (!inChallenge("fu", 12) || hasUpgrade("en", 18))) {
+        if (player.rg.repliGrassAuto) {
             buyBuyable('rg', 11)
             buyBuyable('rg', 12)
             buyBuyable('rg', 13)
@@ -79,6 +80,8 @@ addLayer("rg", {
         player.rg.repliGrassReq = new Decimal(8)
         player.rg.repliGrassReq = player.rg.repliGrassReq.div(buyableEffect("rg", 12))
         if (hasUpgrade("fu", 111)) player.rg.repliGrassReq = player.rg.repliGrassReq.div(2)
+
+        player.rg.repliGrassAuto = hasMilestone("s", 16) && !inChallenge("fu", 11) && (!inChallenge("fu", 12) || hasUpgrade("en", 18))
 
         // REPLI-GRASS GENERATION
         if (hasUpgrade("cp", 16)) player.rg.repliGrassTimer = player.rg.repliGrassTimer.sub(delta)
@@ -161,7 +164,7 @@ addLayer("rg", {
                     Cost: " + format(tmp[this.layer].buyables[this.id].cost) + " Repli-Grass"
             },
             buy(mult) {
-                if (mult != true && (!hasMilestone("s", 16) || inChallenge("fu", 11) || inChallenge("fu", 12))) {
+                if (mult != true && !player.rg.repliGrassAuto) {
                     let buyonecost = new Decimal(this.costGrowth()).pow(getBuyableAmount(this.layer, this.id)).mul(this.costBase())
                     this.pay(buyonecost)
 
@@ -170,7 +173,7 @@ addLayer("rg", {
                     let max = Decimal.affordGeometricSeries(this.currency(), this.costBase(), this.costGrowth(), getBuyableAmount(this.layer, this.id))
                     if (max.gt(this.purchaseLimit().sub(getBuyableAmount(this.layer, this.id)))) { max = this.purchaseLimit().sub(getBuyableAmount(this.layer, this.id)) }
                     let cost = Decimal.sumGeometricSeries(max, this.costBase(), this.costGrowth(), getBuyableAmount(this.layer, this.id))
-                    if (!hasMilestone("s", 16) || inChallenge("fu", 11) || inChallenge("fu", 12)) this.pay(cost)
+                    if (!player.rg.repliGrassAuto) this.pay(cost)
 
                     setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(max))
                 }
@@ -195,7 +198,7 @@ addLayer("rg", {
                     Cost: " + format(tmp[this.layer].buyables[this.id].cost) + " Repli-Grass"
             },
             buy(mult) {
-                if (mult != true && (!hasMilestone("s", 16) || inChallenge("fu", 11) || inChallenge("fu", 12))) {
+                if (mult != true && !player.rg.repliGrassAuto) {
                     let buyonecost = new Decimal(this.costGrowth()).pow(getBuyableAmount(this.layer, this.id)).mul(this.costBase())
                     this.pay(buyonecost)
 
@@ -204,7 +207,7 @@ addLayer("rg", {
                     let max = Decimal.affordGeometricSeries(this.currency(), this.costBase(), this.costGrowth(), getBuyableAmount(this.layer, this.id))
                     if (max.gt(this.purchaseLimit().sub(getBuyableAmount(this.layer, this.id)))) { max = this.purchaseLimit().sub(getBuyableAmount(this.layer, this.id)) }
                     let cost = Decimal.sumGeometricSeries(max, this.costBase(), this.costGrowth(), getBuyableAmount(this.layer, this.id))
-                    if (!hasMilestone("s", 16) || inChallenge("fu", 11) || inChallenge("fu", 12)) this.pay(cost)
+                    if (!player.rg.repliGrassAuto) this.pay(cost)
 
                     setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(max))
                 }
@@ -229,7 +232,7 @@ addLayer("rg", {
                     Cost: " + format(tmp[this.layer].buyables[this.id].cost) + " Repli-Grass"
             },
             buy(mult) {
-                if (mult != true && (!hasMilestone("s", 16) || inChallenge("fu", 11) || inChallenge("fu", 12))) {
+                if (mult != true && !player.rg.repliGrassAuto) {
                     let buyonecost = new Decimal(this.costGrowth()).pow(getBuyableAmount(this.layer, this.id)).mul(this.costBase())
                     this.pay(buyonecost)
 
@@ -238,7 +241,7 @@ addLayer("rg", {
                     let max = Decimal.affordGeometricSeries(this.currency(), this.costBase(), this.costGrowth(), getBuyableAmount(this.layer, this.id))
                     if (max.gt(this.purchaseLimit().sub(getBuyableAmount(this.layer, this.id)))) { max = this.purchaseLimit().sub(getBuyableAmount(this.layer, this.id)) }
                     let cost = Decimal.sumGeometricSeries(max, this.costBase(), this.costGrowth(), getBuyableAmount(this.layer, this.id))
-                    if (!hasMilestone("s", 16) || inChallenge("fu", 11) || inChallenge("fu", 12)) this.pay(cost)
+                    if (!player.rg.repliGrassAuto) this.pay(cost)
 
                     setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(max))
                 }
@@ -263,7 +266,7 @@ addLayer("rg", {
                     Cost: " + format(tmp[this.layer].buyables[this.id].cost) + " Repli-Grass"
             },
             buy(mult) {
-                if (mult != true && (!hasMilestone("s", 16) || inChallenge("fu", 11) || inChallenge("fu", 12))) {
+                if (mult != true && !player.rg.repliGrassAuto) {
                     let buyonecost = new Decimal(this.costGrowth()).pow(getBuyableAmount(this.layer, this.id)).mul(this.costBase())
                     this.pay(buyonecost)
 
@@ -272,7 +275,7 @@ addLayer("rg", {
                     let max = Decimal.affordGeometricSeries(this.currency(), this.costBase(), this.costGrowth(), getBuyableAmount(this.layer, this.id))
                     if (max.gt(this.purchaseLimit().sub(getBuyableAmount(this.layer, this.id)))) { max = this.purchaseLimit().sub(getBuyableAmount(this.layer, this.id)) }
                     let cost = Decimal.sumGeometricSeries(max, this.costBase(), this.costGrowth(), getBuyableAmount(this.layer, this.id))
-                    if (!hasMilestone("s", 16) || inChallenge("fu", 11) || inChallenge("fu", 12)) this.pay(cost)
+                    if (!player.rg.repliGrassAuto) this.pay(cost)
 
                     setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(max))
                 }
@@ -297,7 +300,7 @@ addLayer("rg", {
                     Cost: " + format(tmp[this.layer].buyables[this.id].cost) + " Repli-Grass"
             },
             buy(mult) {
-                if (mult != true && (!hasMilestone("s", 16) || inChallenge("fu", 11) || inChallenge("fu", 12))) {
+                if (mult != true && !player.rg.repliGrassAuto) {
                     let buyonecost = new Decimal(this.costGrowth()).pow(getBuyableAmount(this.layer, this.id)).mul(this.costBase())
                     this.pay(buyonecost)
 
@@ -306,7 +309,7 @@ addLayer("rg", {
                     let max = Decimal.affordGeometricSeries(this.currency(), this.costBase(), this.costGrowth(), getBuyableAmount(this.layer, this.id))
                     if (max.gt(this.purchaseLimit().sub(getBuyableAmount(this.layer, this.id)))) { max = this.purchaseLimit().sub(getBuyableAmount(this.layer, this.id)) }
                     let cost = Decimal.sumGeometricSeries(max, this.costBase(), this.costGrowth(), getBuyableAmount(this.layer, this.id))
-                    if (!hasMilestone("s", 16) || inChallenge("fu", 11) || inChallenge("fu", 12)) this.pay(cost)
+                    if (!player.rg.repliGrassAuto) this.pay(cost)
 
                     setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(max))
                 }
@@ -331,7 +334,7 @@ addLayer("rg", {
                     Cost: " + format(tmp[this.layer].buyables[this.id].cost) + " Repli-Grass"
             },
             buy(mult) {
-                if (mult != true && (!hasMilestone("s", 16) || inChallenge("fu", 11) || inChallenge("fu", 12))) {
+                if (mult != true && !player.rg.repliGrassAuto) {
                     let buyonecost = new Decimal(this.costGrowth()).pow(getBuyableAmount(this.layer, this.id)).mul(this.costBase())
                     this.pay(buyonecost)
 
@@ -340,7 +343,7 @@ addLayer("rg", {
                     let max = Decimal.affordGeometricSeries(this.currency(), this.costBase(), this.costGrowth(), getBuyableAmount(this.layer, this.id))
                     if (max.gt(this.purchaseLimit().sub(getBuyableAmount(this.layer, this.id)))) { max = this.purchaseLimit().sub(getBuyableAmount(this.layer, this.id)) }
                     let cost = Decimal.sumGeometricSeries(max, this.costBase(), this.costGrowth(), getBuyableAmount(this.layer, this.id))
-                    if (!hasMilestone("s", 16) || inChallenge("fu", 11) || inChallenge("fu", 12)) this.pay(cost)
+                    if (!player.rg.repliGrassAuto) this.pay(cost)
 
                     setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(max))
                 }
@@ -365,7 +368,7 @@ addLayer("rg", {
                     Cost: " + format(tmp[this.layer].buyables[this.id].cost) + " Repli-Grass"
             },
             buy(mult) {
-                if (mult != true && (!hasMilestone("s", 16) || inChallenge("fu", 11) || inChallenge("fu", 12))) {
+                if (mult != true && !player.rg.repliGrassAuto) {
                     let buyonecost = new Decimal(this.costGrowth()).pow(getBuyableAmount(this.layer, this.id)).mul(this.costBase())
                     this.pay(buyonecost)
 
@@ -374,7 +377,7 @@ addLayer("rg", {
                     let max = Decimal.affordGeometricSeries(this.currency(), this.costBase(), this.costGrowth(), getBuyableAmount(this.layer, this.id))
                     if (max.gt(this.purchaseLimit().sub(getBuyableAmount(this.layer, this.id)))) { max = this.purchaseLimit().sub(getBuyableAmount(this.layer, this.id)) }
                     let cost = Decimal.sumGeometricSeries(max, this.costBase(), this.costGrowth(), getBuyableAmount(this.layer, this.id))
-                    if (!hasMilestone("s", 16) || inChallenge("fu", 11) || inChallenge("fu", 12)) this.pay(cost)
+                    if (!player.rg.repliGrassAuto) this.pay(cost)
 
                     setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(max))
                 }
@@ -399,7 +402,7 @@ addLayer("rg", {
                     Cost: " + format(tmp[this.layer].buyables[this.id].cost) + " Repli-Grass"
             },
             buy(mult) {
-                if (mult != true && (!hasMilestone("s", 16) || inChallenge("fu", 11) || inChallenge("fu", 12))) {
+                if (mult != true && !player.rg.repliGrassAuto) {
                     let buyonecost = new Decimal(this.costGrowth()).pow(getBuyableAmount(this.layer, this.id)).mul(this.costBase())
                     this.pay(buyonecost)
 
@@ -408,7 +411,7 @@ addLayer("rg", {
                     let max = Decimal.affordGeometricSeries(this.currency(), this.costBase(), this.costGrowth(), getBuyableAmount(this.layer, this.id))
                     if (max.gt(this.purchaseLimit().sub(getBuyableAmount(this.layer, this.id)))) { max = this.purchaseLimit().sub(getBuyableAmount(this.layer, this.id)) }
                     let cost = Decimal.sumGeometricSeries(max, this.costBase(), this.costGrowth(), getBuyableAmount(this.layer, this.id))
-                    if (!hasMilestone("s", 16) || inChallenge("fu", 11) || inChallenge("fu", 12)) this.pay(cost)
+                    if (!player.rg.repliGrassAuto) this.pay(cost)
 
                     setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(max))
                 }
