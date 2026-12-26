@@ -165,7 +165,7 @@ addLayer("bpl", {
         player.bpl.roles.queen.effect = player.bpl.roles.queen.amount.add(1).log(10).add(1)
         if (hasUpgrade("al", 104)) player.bpl.roles.queen.effect = player.bpl.roles.queen.effect.add(player.bpl.roles.queen.amount.pow(0.15))
         player.bpl.roles.empress.effect = player.bpl.roles.empress.amount.add(1).log(10).div(4).add(1)
-        if (hasUpgrade("al", 134)) player.bpl.roles.empress.effect = player.bpl.roles.empress.effect.mul(player.bpl.roles.empress.amount.pow(0.04))
+        if (hasUpgrade("al", 134) && player.bpl.roles.empress.amount.gte(1)) player.bpl.roles.empress.effect = player.bpl.roles.empress.effect.mul(player.bpl.roles.empress.amount.pow(0.04).add(1))
 
         player.bpl.roles.mutated.effect = player.bpl.roles.mutated.amount.mul(10).pow(1.75).add(1)
         player.bpl.roles.mutated.effect2 = player.bpl.roles.mutated.amount.pow(0.4).div(3).add(1)

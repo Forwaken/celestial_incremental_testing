@@ -138,7 +138,7 @@ addLayer("ho", {
         if (!hasUpgrade("al", 208)) player.ho.effects.flower.gain = player.ho.effects.flower.gain.min(Decimal.sub(25, player.ho.effects.flower.level))
         player.ho.effects.flower.effect = player.ho.effects.flower.level.mul(Decimal.mul(0.1, base)).div(2)
         player.ho.effects.flower.effect2 = player.ho.effects.flower.level.mul(Decimal.mul(0.1, base)).div(2).add(1)
-        if (hasUpgrade("al", 234)) player.ho.effects.flower.effect2 = player.ho.effects.flower.effect2.mul(Decimal.pow(Decimal.mul(0.005, base).add(1), player.ho.effects.flower.level))
+        if (hasUpgrade("al", 234)) player.ho.effects.flower.effect2 = player.ho.effects.flower.effect2.mul(Decimal.pow(Decimal.mul(0.004, base).add(1), player.ho.effects.flower.level))
 
         if (player.ho.cell.gte(CELL_MILESTONES[player.bee.path][3])) player.ho.effects.alpha.xp = player.ho.effects.alpha.xp.add(player.ho.honey.mul(delta))
         player.ho.effects.alpha.req = Decimal.pow(5, player.ho.effects.alpha.level).mul(10000)
