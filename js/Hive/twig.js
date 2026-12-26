@@ -681,7 +681,7 @@ addLayer("tw", {
             purchaseLimit() { return new Decimal(10) },
             currency() { return player.tw.twigs },
             pay(amt) { player.tw.twigs = this.currency().sub(amt) },
-            effect(x) { return getBuyableAmount(this.layer, this.id).div(100).div(player.tw.twigsReq).add(1)},
+            effect(x) { return getBuyableAmount(this.layer, this.id).div(10).div(player.tw.twigsReq).add(1)},
             unlocked: true,
             cost(x) { return this.costGrowth().pow(x || getBuyableAmount(this.layer, this.id)).mul(this.costBase()).mul(10).floor().div(10) },
             canAfford() { return this.currency().gte(this.cost()) && getBuyableAmount("tw", 52).gt(0)},
@@ -691,8 +691,8 @@ addLayer("tw", {
                 "<h3>Brush Collectors</h3><br>(" + formatWhole(getBuyableAmount(this.layer, this.id)) + "/" + formatWhole(this.purchaseLimit()) + ")" + // TOP
                 "</div></div><div style='height:" + this.style().borderWidth + ";background-color:" + this.style().borderColor + "'></div><div style='padding-left:4px;padding-right:4px;height:64px;display:flex;align-items:center'><div>" + 
                 "Passively gain twigs based on tree cooldown<br>" + // MIDDLE
-                "Currently: +" + formatSimple(tmp[this.layer].buyables[this.id].effect.sub(1).mul(100), 2) + "%/s" +
-                "<br>Next: +" + formatSimple(getBuyableAmount(this.layer, this.id).add(1).min(10).div(player.tw.twigsReq), 2) + "%/s" +
+                "Currently: +" + formatSimple(tmp[this.layer].buyables[this.id].effect.sub(1).mul(100)) + "%/s" +
+                "<br>Next: +" + formatSimple(getBuyableAmount(this.layer, this.id).add(1).min(10).mul(10).div(player.tw.twigsReq)) + "%/s" +
                 "</div></div><div style='height:" + this.style().borderWidth + ";background-color:" + this.style().borderColor + "'></div><div style='height:25px;display:flex;align-items:center'><div>" + 
                 formatSimple(tmp[this.layer].buyables[this.id].cost) + " Twigs" + // BOTTOM
                 "</div></div>"

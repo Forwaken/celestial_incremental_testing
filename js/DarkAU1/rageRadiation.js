@@ -67,7 +67,7 @@
         player.rar.essence.req2 = player.rar.essence.amount.add(1).pow(Decimal.add(10, player.rar.essence.amount.mul(4))).mul("1e60")
 
         player.rar.essence.effect = player.rar.essence.amount.mul(3).pow(3).add(1)
-        player.rar.essence.effect2 = player.rar.essence.amount.add(1).pow(0.4)
+        player.rar.essence.effect2 = player.rar.essence.amount.add(1).pow(0.5)
     },
     rageEssenceReset() {
         for (let i = 0; i < 5; i++) {

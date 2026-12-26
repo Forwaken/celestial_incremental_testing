@@ -3476,7 +3476,7 @@
             purchaseLimit() { return new Decimal(100) },
             currency() { return player.fu.hope},
             pay(amt) { player.fu.hope = this.currency().sub(amt) },
-            effect(x) { return getBuyableAmount(this.layer, this.id).mul(15).pow(2.5).add(1) },
+            effect(x) { return getBuyableAmount(this.layer, this.id).div(1000).add(1) },
             unlocked: true,
             cost(x) { return this.costGrowth().pow(x || getBuyableAmount(this.layer, this.id)).mul(this.costBase()) },
             canAfford() { return this.currency().gte(this.cost()) },
@@ -3484,7 +3484,7 @@
                 return "Hopeful Bees"
             },
             display() {
-                return "which are boosting bee gain by x" + format(tmp[this.layer].buyables[this.id].effect) + ".\n\
+                return "which are boosting bee gain by ^" + format(tmp[this.layer].buyables[this.id].effect, 3) + ".\n\
                     Cost: " + format(tmp[this.layer].buyables[this.id].cost) + " Hope."
             },
             buy(mult) {

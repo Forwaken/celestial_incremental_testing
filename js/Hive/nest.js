@@ -728,12 +728,12 @@ addLayer("n", {
             },
         },
         81: {
-            costBase() { return new Decimal(25000) },
-            costGrowth() { return new Decimal(1.2) },
+            costBase() { return new Decimal(50000) },
+            costGrowth() { return new Decimal(1.25) },
             purchaseLimit() { return new Decimal(25) },
             currency() { return player.n.nest },
             pay(amt) { player.n.nest = this.currency().sub(amt) },
-            effect(x) { return getBuyableAmount(this.layer, this.id).pow(0.5).add(1)},
+            effect(x) { return Decimal.pow(1.5, getBuyableAmount(this.layer, this.id))},
             canAfford() { return hasMilestone("rar", 15) },
             cost(x) { return this.costGrowth().pow(x.pow(2) || getBuyableAmount(this.layer, this.id).pow(2)).mul(this.costBase()).mul(10).floor().div(10) },
             canAfford() { return this.currency().gte(this.cost()) && hasUpgrade("n", 75) },
@@ -744,7 +744,7 @@ addLayer("n", {
                 "</div></div><div style='height:" + this.style().borderWidth + ";background-color:" + this.style().borderColor + "'></div><div style='padding-left:4px;padding-right:4px;height:69px;display:flex;align-items:center'><div>" + 
                 "Boost nest gain<br>" + // MIDDLE
                 "Currently: x" + formatSimple(tmp[this.layer].buyables[this.id].effect) +
-                "<br>Next: x" + formatSimple(getBuyableAmount(this.layer, this.id).add(1).pow(0.5).add(1)) +
+                "<br>Next: x" + formatSimple(Decimal.pow(1.5, getBuyableAmount(this.layer, this.id).add(1))) +
                 "</div></div><div style='height:" + this.style().borderWidth + ";background-color:" + this.style().borderColor + "'></div><div style='height:25px;display:flex;align-items:center'><div>" + 
                 formatSimple(tmp[this.layer].buyables[this.id].cost) + " Nests" + // BOTTOM
                 "</div></div>"
@@ -760,7 +760,7 @@ addLayer("n", {
         },
         83: {
             costBase() { return new Decimal(100000) },
-            costGrowth() { return new Decimal(1.25) },
+            costGrowth() { return new Decimal(1.2) },
             purchaseLimit() { return new Decimal(50) },
             currency() { return player.n.nest },
             pay(amt) { player.n.nest = this.currency().sub(amt) },

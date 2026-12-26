@@ -84,6 +84,7 @@ addLayer("bee", {
         player.bee.bps = player.bee.bps.pow(buyableEffect("bee", 15))
         player.bee.bps = player.bee.bps.pow(buyableEffect("sme", 175))
         player.bee.bps = player.bee.bps.pow(levelableEffect("car", 312)[0])
+        player.bee.bps = player.bee.bps.pow(buyableEffect("fu", 104))
 
         player.bee.bees = player.bee.bees.add(player.bee.bps.mul(delta))
 
@@ -636,7 +637,7 @@ addLayer("bee", {
             limit: new Decimal(10),
             currency() { return player.bee.bees},
             pay(amt) { player.bee.bees = this.currency().sub(amt) },
-            effect(x) { return getBuyableAmount(this.layer, this.id).div(10) },
+            effect(x) { return getBuyableAmount(this.layer, this.id).div(10).add(1) },
             unlocked() { return hasUpgrade("al", 105) && tmp.bpl.layerShown},
             cost(x) { return this.costGrowth().pow(x || getBuyableAmount(this.layer, this.id)).mul(this.costBase()) },
             canAfford() {
@@ -852,7 +853,7 @@ addLayer("bee", {
             limit: new Decimal(10),
             currency() { return player.bee.bees},
             pay(amt) { player.bee.bees = this.currency().sub(amt) },
-            effect(x) { return getBuyableAmount(this.layer, this.id).div(10) },
+            effect(x) { return getBuyableAmount(this.layer, this.id).div(10).add(1) },
             unlocked() { return hasUpgrade("al", 205) && tmp.ne.layerShown},
             cost(x) { return this.costGrowth().pow(x || getBuyableAmount(this.layer, this.id)).mul(this.costBase()) },
             canAfford() {
@@ -1026,7 +1027,7 @@ addLayer("bee", {
             limit: new Decimal(5),
             currency() { return player.bee.bees},
             pay(amt) { player.bee.bees = this.currency().sub(amt) },
-            effect(x) { return getBuyableAmount(this.layer, this.id).div(10) },
+            effect(x) { return getBuyableAmount(this.layer, this.id).div(10).add(1) },
             unlocked() { return hasUpgrade("al", 117) && tmp.bb.layerShown},
             cost(x) { return this.costGrowth().pow(x || getBuyableAmount(this.layer, this.id)).mul(this.costBase()) },
             canAfford() {
@@ -1242,7 +1243,7 @@ addLayer("bee", {
             limit: new Decimal(5),
             currency() { return player.bee.bees},
             pay(amt) { player.bee.bees = this.currency().sub(amt) },
-            effect(x) { return getBuyableAmount(this.layer, this.id).div(10) },
+            effect(x) { return getBuyableAmount(this.layer, this.id).div(10).add(1) },
             unlocked() { return hasUpgrade("al", 217) && tmp.ho.layerShown},
             cost(x) { return this.costGrowth().pow(x || getBuyableAmount(this.layer, this.id)).mul(this.costBase()) },
             canAfford() {
@@ -1408,7 +1409,7 @@ addLayer("bee", {
                 ["style-row", [
                     ["style-column", [
                         ["raw-html", () => { return "More Anthers - " + formatWhole(getBuyableAmount("bee", 35)) + "/" + formatWhole(layers.bee.buyables[35].purchaseLimit())}, { color: "#312f17", fontSize: "24px", fontFamily: "monospace" }],
-                        ["raw-html", () => { return "Blue flowers are " + formatWhole(buyableEffect("bee", 35).mul(100)) + "% stronger"}, { color: "#312f17", fontSize: "16px", fontFamily: "monospace" }]
+                        ["raw-html", () => { return "Blue flowers are " + formatWhole(buyableEffect("bee", 35).sub(1).mul(100)) + "% stronger"}, { color: "#312f17", fontSize: "16px", fontFamily: "monospace" }]
                     ], {width: "396px"}],
                     ["style-row", [], {width: "4px", height: "60px", background: "#8e4200"}],
                     ["buyable", 35],
@@ -1455,7 +1456,7 @@ addLayer("bee", {
                 ["style-row", [
                     ["style-column", [
                         ["raw-html", () => { return "More Nectaries - " + formatWhole(getBuyableAmount("bee", 45)) + "/" + formatWhole(layers.bee.buyables[45].purchaseLimit())}, { color: "#312f17", fontSize: "24px", fontFamily: "monospace" }],
-                        ["raw-html", () => { return "Green flowers are " + formatWhole(buyableEffect("bee", 45).mul(100)) + "% stronger"}, { color: "#312f17", fontSize: "16px", fontFamily: "monospace" }]
+                        ["raw-html", () => { return "Green flowers are " + formatWhole(buyableEffect("bee", 45).sub(1).mul(100)) + "% stronger"}, { color: "#312f17", fontSize: "16px", fontFamily: "monospace" }]
                     ], {width: "396px"}],
                     ["style-row", [], {width: "4px", height: "60px", background: "#8e4200"}],
                     ["buyable", 45],
@@ -1495,7 +1496,7 @@ addLayer("bee", {
                 ["style-row", [
                     ["style-column", [
                         ["raw-html", () => { return "Enhanced Anthers - " + formatWhole(getBuyableAmount("bee", 54)) + "/" + formatWhole(layers.bee.buyables[54].purchaseLimit())}, { color: "#312f17", fontSize: "24px", fontFamily: "monospace" }],
-                        ["raw-html", () => { return "Pink flowers are " + formatWhole(buyableEffect("bee", 54).mul(100)) + "% stronger"}, { color: "#312f17", fontSize: "16px", fontFamily: "monospace" }]
+                        ["raw-html", () => { return "Pink flowers are " + formatWhole(buyableEffect("bee", 54).sub(1).mul(100)) + "% stronger"}, { color: "#312f17", fontSize: "16px", fontFamily: "monospace" }]
                     ], {width: "396px"}],
                     ["style-row", [], {width: "4px", height: "60px", background: "#8e4200"}],
                     ["buyable", 54],
@@ -1542,7 +1543,7 @@ addLayer("bee", {
                 ["style-row", [
                     ["style-column", [
                         ["raw-html", () => { return "Enhanced Nectaries - " + formatWhole(getBuyableAmount("bee", 65)) + "/" + formatWhole(layers.bee.buyables[65].purchaseLimit())}, { color: "#312f17", fontSize: "24px", fontFamily: "monospace" }],
-                        ["raw-html", () => { return "Yellow flowers are " + formatWhole(buyableEffect("bee", 65).mul(100)) + "% stronger"}, { color: "#312f17", fontSize: "16px", fontFamily: "monospace" }]
+                        ["raw-html", () => { return "Yellow flowers are " + formatWhole(buyableEffect("bee", 65).sub(1).mul(100)) + "% stronger"}, { color: "#312f17", fontSize: "16px", fontFamily: "monospace" }]
                     ], {width: "396px"}],
                     ["style-row", [], {width: "4px", height: "60px", background: "#8e4200"}],
                     ["buyable", 65],
