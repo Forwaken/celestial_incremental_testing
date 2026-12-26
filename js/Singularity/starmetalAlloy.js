@@ -103,23 +103,23 @@
                 layers.co.singularityReset()
                 setTimeout(() => {layers.co.singularityReset()}, 100)
 
-        }
+            }
         }
 
         if (player.sme.autoEnterToggle && !player.sma.inStarmetalChallenge) {
-            player.sma.inStarmetalChallenge = true
-            player.universe = "D1"
-            player.tab = "le"
-            changeTheme()
+            player.sma.inStarmetalChallenge = true;
+            player.universe = "D1";
+            player.tab = "le";
+            changeTheme();
 
-            layers.le.starmetalResetAgain()
+            layers.le.starmetalResetAgain();
 
             layers.pu.generateSelection();
 
-            player.subtabs["le"]["stuff"] = "Main"
-            player.subtabs.pu["stuff"] = "Selection"
+            player.subtabs["le"]["stuff"] = "Main";
+            player.subtabs.pu["stuff"] = "Selection";
 
-            pauseUniverseAll(["D1", "AD1", "DA", "A2", "SB", "BH"], "pause", true)
+            pauseUniverseAll(["D1", "U3", "A2", "A1", "SB", "UB", "BH", "DS"], "pause", true);
         }
 
         player.sma.exitTimeSpeed = new Decimal(1)
