@@ -93,9 +93,11 @@
         player.en.enhancersEffect[0] = player.en.enhancerLevels[0].pow(0.75).add(1)
         player.en.enhancersEffect[1] = player.en.enhancerLevels[1].pow(0.5).div(250).add(1)
         if (player.en.enhancersEffect[1].gt(5)) player.en.enhancersEffect[1] = player.en.enhancersEffect[1].div(5).pow(0.3).mul(5)
+        if (player.en.enhancersEffect[1].gt(10)) player.en.enhancersEffect[1] = player.en.enhancersEffect[1].div(10).pow(0.3).mul(10)
         player.en.enhancersEffect[2] = player.en.enhancerLevels[2].pow(2).add(1)
         player.en.enhancersEffect[3] = player.en.enhancerLevels[3].pow(0.15).add(1)
         if (player.en.enhancersEffect[3].gt(5)) player.en.enhancersEffect[3] = player.en.enhancersEffect[3].div(5).pow(0.3).mul(5)
+        if (player.en.enhancersEffect[3].gt(10)) player.en.enhancersEffect[33] = player.en.enhancersEffect[3].div(10).pow(0.3).mul(10)
         player.en.enhancersEffect[4] = player.en.enhancerLevels[4].pow(0.5).add(1)
         player.en.enhancersEffect[5] = player.en.enhancerLevels[5].mul(5).pow(1.15).add(1)
     },
@@ -846,7 +848,7 @@
                             ["style-column", [], {background: "#5c185e", width: "calc(100% - 12px)", height: "3px"}],
                             ["style-column", [
                                 ["raw-html", () => {return "Boosts the replicanti point hardcap by ^" + format(player.en.enhancersEffect[1]) + "."}, {color: "white", fontSize: "16px"}],
-                                ["raw-html", () => {return player.en.enhancersEffect[1].gt(5) ? "[SOFTCAPPED]" : ""}, {color: "#faa", fontSize: "16px"}],
+                                ["raw-html", () => {return player.en.enhancersEffect[1].gt(10) ? "[SOFTCAPPED<sup>2</sup>]" : player.en.enhancersEffect[1].gt(5) ? "[SOFTCAPPED]" : ""}, {color: "#faa", fontSize: "16px"}],
                             ], {width: "calc(100% - 24px)", height: "100px"}],
                             ["style-column", [], {background: "#5c185e", width: "calc(100% - 12px)", height: "3px"}],
                             ["blank", "6px"],
@@ -895,7 +897,7 @@
                             ["style-column", [], {background: "#5c185e", width: "calc(100%)", height: "3px"}],
                             ["style-column", [
                                 ["raw-html", () => {return "Boosts all linking power effects by ^" + format(player.en.enhancersEffect[3]) + "."}, {color: "white", fontSize: "16px"}],
-                                ["raw-html", () => {return player.en.enhancersEffect[3].gt(5) ? "[SOFTCAPPED]" : ""}, {color: "#faa", fontSize: "16px"}],
+                                ["raw-html", () => {return player.en.enhancersEffect[3].gt(10) ? "[SOFTCAPPED<sup>2</sup>]" : player.en.enhancersEffect[3].gt(5) ? "[SOFTCAPPED]" : ""}, {color: "#faa", fontSize: "16px"}],
                             ], {width: "calc(100% - 24px)", height: "100px"}],
                             ["style-column", [], {background: "#5c185e", width: "calc(100%)", height: "3px"}],
                             ["blank", "6px"],

@@ -2148,11 +2148,11 @@ addLayer("aniciffoLabyrinth", {
                     ["raw-html", "New radiation buyables (in U3 radiation)", {color: "var(--textColor)", fontSize: "18px", fontFamily: "monospace"}],
                     ["raw-html", "Room B", {color: "var(--textColor)", fontSize: "18px", fontFamily: "monospace"}],
                 ], () => {
-                    let look = {width: "410px", height: "344px", background: "linear-gradient(0deg, #27501d 0%, #4b5721 100%)", borderRadius: "0 0 0 0", border: "3px solid #606e2f", borderTop: "0px", borderRight: "0px"}
+                    let look = {width: "410px", height: "344px", background: "linear-gradient(0deg, #27501d 0%, #4b5721 100%)", borderRadius: "0 0 0 0"}
                     if (!player.anl.clearedRooms.roomA) {look.filter = "brightness(25%) blur(10px)"; look.userSelect = "none"}
                     return look
                 }],
-            ], () => {return player.anl.selectedRoom == "roomA" ? {borderRadius: "0 0 0 0", overflow: "hidden",} : {display: "none !important"} }],
+            ], () => {return player.anl.selectedRoom == "roomA" ? {borderRadius: "0 0 0 0", overflow: "hidden", border: "3px solid #606e2f", borderTop: "0px", borderRight: "0px"} : {display: "none !important"} }],
             
             ["style-column", [
                 ["top-column", [
@@ -2166,11 +2166,11 @@ addLayer("aniciffoLabyrinth", {
                     ["raw-html", "Room α", {color: "var(--textColor)", fontSize: "18px", fontFamily: "monospace"}],
 
                 ], () => {
-                    let look = {width: "410px", height: "344px", background: "linear-gradient(0deg, #27501d 0%, #4b5721 100%)", borderRadius: "0 0 0 0", border: "3px solid #606e2f", borderTop: "0px", borderRight: "0px"}
+                    let look = {width: "410px", height: "344px", background: "linear-gradient(0deg, #27501d 0%, #4b5721 100%)", borderRadius: "0 0 0 0"}
                     if (!player.anl.clearedRooms.roomB) {look.filter = "brightness(25%) blur(10px)"; look.userSelect = "none"}
                     return look
                 }],
-            ], () => {return player.anl.selectedRoom == "roomB" ? {borderRadius: "0 0 0 0", overflow: "hidden",} : {display: "none !important"} }],
+            ], () => {return player.anl.selectedRoom == "roomB" ? {borderRadius: "0 0 0 0", overflow: "hidden", border: "3px solid #606e2f", borderTop: "0px", borderRight: "0px"} : {display: "none !important"} }],
 
             ["style-column", [
                 ["top-column", [
@@ -2184,11 +2184,11 @@ addLayer("aniciffoLabyrinth", {
                     ["raw-html", "<u>???</u>", {color: "#226", fontSize: "20px", fontFamily: "monospace"}],
                     ["raw-html", "<i>Eclipse, Eclipse, Eclipse...<br>I only want Eclipse...</i>", {color: "#226", fontSize: "18px", fontFamily: "monospace"}],
                 ], () => {
-                    let look = {width: "410px", height: "344px", background: "linear-gradient(0deg, #27501d 0%, #4b5721 100%)", borderRadius: "0 0 0 0", border: "3px solid #606e2f", borderTop: "0px", borderRight: "0px"}
+                    let look = {width: "410px", height: "344px", background: "linear-gradient(0deg, #27501d 0%, #4b5721 100%)", borderRadius: "0 0 0 0"}
                     if (!player.anl.clearedRooms.roomC) {look.filter = "brightness(25%) blur(10px)"; look.userSelect = "none"}
                     return look
                 }],
-            ], () => {return player.anl.selectedRoom == "roomC" ? {borderRadius: "0 0 0 0", overflow: "hidden",} : {display: "none !important"} }],
+            ], () => {return player.anl.selectedRoom == "roomC" ? {borderRadius: "0 0 0 0", overflow: "hidden", border: "3px solid #606e2f", borderTop: "0px", borderRight: "0px"} : {display: "none !important"} }],
 
             ["style-column", [
                 ["top-column", [
@@ -2199,11 +2199,11 @@ addLayer("aniciffoLabyrinth", {
                     ["raw-html", "<u>Unlocks</u>", {color: "var(--textColor)", fontSize: "20px", fontFamily: "monospace"}],
                     ["raw-html", "New Eclipse Skill", {color: "var(--textColor)", fontSize: "18px", fontFamily: "monospace"}],
                 ], () => {
-                    let look = {width: "410px", height: "344px", background: "linear-gradient(0deg, #226 0%, rgb(12, 12, 37) 100%)", borderRadius: "0 0 0 0", border: "3px solid #226", borderTop: "0px", borderRight: "0px"}
+                    let look = {width: "410px", height: "344px", background: "linear-gradient(0deg, #226 0%, rgb(12, 12, 37) 100%)", borderRadius: "0 0 0 0"}
                     if (!player.anl.clearedRooms.roomTemple) {look.filter = "brightness(25%) blur(10px)"; look.userSelect = "none"}
                     return look
                 }],
-            ], () => {return player.anl.selectedRoom == "roomTemple" ? {borderRadius: "0 0 0 0", overflow: "hidden",} : {display: "none !important"} }],
+            ], () => {return player.anl.selectedRoom == "roomTemple" ? {borderRadius: "0 0 0 0", overflow: "hidden", border: "3px solid #226", borderTop: "0px", borderRight: "0px"} : {display: "none !important"} }],
 
             ["style-column", [
                 ["top-column", [
@@ -2217,11 +2217,11 @@ addLayer("aniciffoLabyrinth", {
                     ["raw-html", "Room β (also requires Room α to be cleared)", {color: "var(--textColor)", fontSize: "18px", fontFamily: "monospace"}],
                     ["blank", "10px"],
                 ], () => {
-                    let look = {width: "410px", height: "344px", background: "linear-gradient(0deg, #1d5048 0%, #355721 100%)", borderRadius: "0 0 0 0", border: "3px solid #606e2f", borderTop: "0px", borderRight: "0px"}
+                    let look = {width: "410px", height: "344px", background: "linear-gradient(0deg, #1d5048 0%, #355721 100%)", borderRadius: "0 0 0 0"}
                     if (!player.anl.clearedRooms.roomD) {look.filter = "brightness(25%) blur(10px)"; look.userSelect = "none"}
                     return look
                 }],
-            ], () => {return player.anl.selectedRoom == "roomD" ? {borderRadius: "0 0 0 0", overflow: "hidden",} : {display: "none !important"} }],
+            ], () => {return player.anl.selectedRoom == "roomD" ? {borderRadius: "0 0 0 0", overflow: "hidden", border: "3px solid #606e2f", borderTop: "0px", borderRight: "0px"} : {display: "none !important"} }],
 
             ["style-column", [
                 ["top-column", [
@@ -2234,11 +2234,11 @@ addLayer("aniciffoLabyrinth", {
                     ["raw-html", "New Radiation Challenges", {color: "var(--textColor)", fontSize: "18px", fontFamily: "monospace"}],
                     ["blank", "10px"],
                 ], () => {
-                    let look = {width: "410px", height: "344px", background: "linear-gradient(0deg, #1d5048 0%, #355721 100%)", borderRadius: "0 0 0 0", border: "3px solid #606e2f", borderTop: "0px", borderRight: "0px"}
+                    let look = {width: "410px", height: "344px", background: "linear-gradient(0deg, #1d5048 0%, #355721 100%)", borderRadius: "0 0 0 0"}
                     if (!player.anl.clearedRooms.roomE) {look.filter = "brightness(25%) blur(10px)"; look.userSelect = "none"}
                     return look
                 }],
-            ], () => {return player.anl.selectedRoom == "roomE" ? {borderRadius: "0 0 0 0", overflow: "hidden",} : {display: "none !important"} }],
+            ], () => {return player.anl.selectedRoom == "roomE" ? {borderRadius: "0 0 0 0", overflow: "hidden", border: "3px solid #606e2f", borderTop: "0px", borderRight: "0px"} : {display: "none !important"} }],
             
             ["style-column", [
                 ["top-column", [
@@ -2255,11 +2255,11 @@ addLayer("aniciffoLabyrinth", {
                     ["raw-html", "^1.1 to mastery score.", {color: "var(--textColor)", fontSize: "18px", fontFamily: "monospace"}],
                     ["blank", "10px"],
                 ], () => {
-                    let look = {width: "410px", height: "344px", background: "linear-gradient(135deg, #153942 0%, #1d5045 100%)", borderRadius: "0 0 0 0", border: "3px solid #606e2f", borderTop: "0px", borderRight: "0px"}
+                    let look = {width: "410px", height: "344px", background: "linear-gradient(135deg, #153942 0%, #1d5045 100%)", borderRadius: "0 0 0 0"}
                     if (!player.anl.clearedRooms.roomF) {look.filter = "brightness(25%) blur(10px)"; look.userSelect = "none"}
                     return look
                 }],
-            ], () => {return player.anl.selectedRoom == "roomF" ? {borderRadius: "0 0 0 0", overflow: "hidden",} : {display: "none !important"} }],
+            ], () => {return player.anl.selectedRoom == "roomF" ? {borderRadius: "0 0 0 0", overflow: "hidden", borderRadius: "0 0 0 0", border: "3px solid #606e2f", borderTop: "0px", borderRight: "0px"} : {display: "none !important"} }],
 
             ["style-column", [
                 ["top-column", [
@@ -2272,11 +2272,11 @@ addLayer("aniciffoLabyrinth", {
                     ["raw-html", "New Radiation Challenges", {color: "var(--textColor)", fontSize: "18px", fontFamily: "monospace"}],
                     ["blank", "10px"],
                 ], () => {
-                    let look = {width: "410px", height: "344px", background: "linear-gradient(135deg, #153942 0%, #1d5045 100%)", borderRadius: "0 0 0 0", border: "3px solid #606e2f", borderTop: "0px", borderRight: "0px"}
+                    let look = {width: "410px", height: "344px", background: "linear-gradient(135deg, #153942 0%, #1d5045 100%)", borderRadius: "0 0 0 0"}
                     if (!player.anl.clearedRooms.roomG) {look.filter = "brightness(25%) blur(10px)"; look.userSelect = "none"}
                     return look
                 }],
-            ], () => {return player.anl.selectedRoom == "roomG" ? {borderRadius: "0 0 0 0", overflow: "hidden",} : {display: "none !important"} }],
+            ], () => {return player.anl.selectedRoom == "roomG" ? {borderRadius: "0 0 0 0", overflow: "hidden", border: "3px solid #606e2f", borderTop: "0px", borderRight: "0px"} : {display: "none !important"} }],
 
             ["style-column", [
                 ["top-column", [
@@ -2290,11 +2290,11 @@ addLayer("aniciffoLabyrinth", {
                     ["raw-html", "Room γ (also requires Room β to be cleared)", {color: "var(--textColor)", fontSize: "18px", fontFamily: "monospace"}],
                     ["blank", "10px"],
                 ], () => {
-                    let look = {width: "410px", height: "344px", background: "linear-gradient(135deg, #153942 0%, #1d5045 100%)", borderRadius: "0 0 0 0", border: "3px solid #606e2f", borderTop: "0px", borderRight: "0px"}
+                    let look = {width: "410px", height: "344px", background: "linear-gradient(135deg, #153942 0%, #1d5045 100%)", borderRadius: "0 0 0 0"}
                     if (!player.anl.clearedRooms.roomH) {look.filter = "brightness(25%) blur(10px)"; look.userSelect = "none"}
                     return look
                 }],
-            ], () => {return player.anl.selectedRoom == "roomH" ? {borderRadius: "0 0 0 0", overflow: "hidden",} : {display: "none !important"} }],
+            ], () => {return player.anl.selectedRoom == "roomH" ? {borderRadius: "0 0 0 0", overflow: "hidden", border: "3px solid #606e2f", borderTop: "0px", borderRight: "0px"} : {display: "none !important"} }],
 
 
             ["style-column", [
@@ -2308,11 +2308,11 @@ addLayer("aniciffoLabyrinth", {
                     ["raw-html", "Room β (also requires Room D to be cleared)", {color: "var(--textColor)", fontSize: "18px", fontFamily: "monospace"}],
                     ["blank", "10px"],
                 ], () => {
-                    let look = {width: "410px", height: "344px", background: "radial-gradient(black,black, #215521)", borderRadius: "0 0 0 0", border: "3px solid #606e2f", borderTop: "0px", borderRight: "0px"}
+                    let look = {width: "410px", height: "344px", background: "radial-gradient(black,black, #215521)", borderRadius: "0 0 0 0"}
                     if (!player.anl.clearedRooms.roomAlpha) {look.filter = "brightness(25%) blur(10px)"; look.userSelect = "none"}
                     return look
                 }],
-            ], () => {return player.anl.selectedRoom == "roomAlpha" ? {borderRadius: "0 0 0 0", overflow: "hidden",} : {display: "none !important"} }],
+            ], () => {return player.anl.selectedRoom == "roomAlpha" ? {borderRadius: "0 0 0 0", overflow: "hidden", border: "3px solid #606e2f", borderTop: "0px", borderRight: "0px"} : {display: "none !important"} }],
 
             ["style-column", [
                 ["top-column", [
@@ -2326,11 +2326,11 @@ addLayer("aniciffoLabyrinth", {
                     ["raw-html", "New Epoch Fragment Upgrades", {color: "var(--textColor)", fontSize: "18px", fontFamily: "monospace"}],
                     ["blank", "10px"],
                 ], () => {
-                    let look = {width: "410px", height: "344px", background: "radial-gradient(black,black, #215355)", borderRadius: "0 0 0 0", border: "3px solid #606e2f", borderTop: "0px", borderRight: "0px"}
+                    let look = {width: "410px", height: "344px", background: "radial-gradient(black,black, #215355)", borderRadius: "0 0 0 0"}
                     if (!player.anl.clearedRooms.roomBeta) {look.filter = "brightness(25%) blur(10px)"; look.userSelect = "none"}
                     return look
                 }],
-            ], () => {return player.anl.selectedRoom == "roomBeta" ? {borderRadius: "0 0 0 0", overflow: "hidden",} : {display: "none !important"} }],
+            ], () => {return player.anl.selectedRoom == "roomBeta" ? {borderRadius: "0 0 0 0", overflow: "hidden", border: "3px solid #606e2f", borderTop: "0px", borderRight: "0px"} : {display: "none !important"} }],
 
             ["style-column", [
                 ["top-column", [
@@ -2342,11 +2342,11 @@ addLayer("aniciffoLabyrinth", {
                     ["raw-html", "???...", {color: "var(--textColor)", fontSize: "18px", fontFamily: "monospace"}],
                     ["blank", "10px"],
                 ], () => {
-                    let look = {width: "410px", height: "344px", background: "radial-gradient(black,black, #214055)", borderRadius: "0 0 0 0", border: "3px solid #606e2f", borderTop: "0px", borderRight: "0px"}
+                    let look = {width: "410px", height: "344px", background: "radial-gradient(black,black, #214055)", borderRadius: "0 0 0 0"}
                     if (!player.anl.clearedRooms.roomGamma) {look.filter = "brightness(25%) blur(10px)"; look.userSelect = "none"}
                     return look
                 }],
-            ], () => {return player.anl.selectedRoom == "roomGamma" ? {borderRadius: "0 0 0 0", overflow: "hidden",} : {display: "none !important"} }],
+            ], () => {return player.anl.selectedRoom == "roomGamma" ? {borderRadius: "0 0 0 0", overflow: "hidden", border: "3px solid #606e2f", borderTop: "0px", borderRight: "0px"} : {display: "none !important"} }],
 
             ["style-column", [
                 ["top-column", [
@@ -2366,11 +2366,11 @@ addLayer("aniciffoLabyrinth", {
                     ["raw-html", "x10 to time and space radiation gain", {color: "var(--textColor)", fontSize: "18px", fontFamily: "monospace"}],
                     ["raw-html", "x10 to mind and heart radiation gain", {color: "var(--textColor)", fontSize: "18px", fontFamily: "monospace"}],
                 ], () => {
-                    let look = {width: "410px", height: "344px", background: "linear-gradient(145deg, #156812 0%, #478040 100%)", borderRadius: "0 0 0 0", border: "3px solid #606e2f", borderTop: "0px", borderRight: "0px"}
+                    let look = {width: "410px", height: "344px", background: "linear-gradient(145deg, #156812 0%, #478040 100%)", borderRadius: "0 0 0 0"}
                     if (!player.anl.clearedRooms.roomBoss) {look.filter = "brightness(25%) blur(10px)"; look.userSelect = "none"}
                     return look
                 }],
-            ], () => {return player.anl.selectedRoom == "roomBoss" ? {borderRadius: "0 0 0 0", overflow: "hidden",} : {display: "none !important"} }],
+            ], () => {return player.anl.selectedRoom == "roomBoss" ? {borderRadius: "0 0 0 0", overflow: "hidden", border: "3px solid #606e2f", borderTop: "0px", borderRight: "0px"} : {display: "none !important"} }],
 
             ["style-column", [
                 ["style-column", [

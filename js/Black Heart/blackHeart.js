@@ -915,7 +915,7 @@ addLayer("bh", {
             player.bh.bulletHell = false
         }
 
-        if (BHS[player.bh.currentStage].darkExclusive) {
+        if (BHS[player.bh.currentStage].darkExclusive && !player.sma.inStarmetalChallenge) {
             bhAttack(new Decimal(1000), 3, 0, "allPlayer", "", "magic")
         }
 
