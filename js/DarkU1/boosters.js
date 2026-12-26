@@ -433,9 +433,9 @@
             },
         },
         202: {
-            requirementDescription: "115 Total Boosters",
+            requirementDescription: "120 Total Boosters",
             effectDescription: "x2 to light gain.",
-            done() { return player.db.bestBoosters2.gte(115) },
+            done() { return player.db.bestBoosters2.gte(120) },
             style() {
                 let look = {width: "500px", minHeight: "75px", color: "white", border: "3px solid #9f98d4", borderTop: "0px", borderRadius: "0px"}
                 if (hasMilestone("db", this.id)) {look.backgroundColor = "#1a3b0f"} else {look.backgroundColor = "#361e1e"}
@@ -443,9 +443,9 @@
             },
         },
         203: {
-            requirementDescription: "130 Total Boosters",
+            requirementDescription: "140 Total Boosters",
             effectDescription: "Unlock new booster milestones.<br>[NOT IMPLEMENTED]",
-            done() { return player.db.bestBoosters2.gte(130) },
+            done() { return player.db.bestBoosters2.gte(140) },
             style() {
                 let look = {width: "500px", minHeight: "75px", color: "white", border: "3px solid #9f98d4", borderTop: "0px", borderRadius: "0px"}
                 if (hasMilestone("db", this.id)) {look.backgroundColor = "#1a3b0f"} else {look.backgroundColor = "#361e1e"}
@@ -453,18 +453,8 @@
             },
         },
         204: {
-            requirementDescription: "145 Total Boosters",
-            effectDescription() {return "Best SMA boosters raise charge gain.<br>Currently: ^" + formatSimple(player.db.permSmaMileEffect1, 3)},
-            done() { return player.db.bestBoosters2.gte(145) },
-            style() {
-                let look = {width: "500px", minHeight: "75px", color: "white", border: "3px solid #9f98d4", borderTop: "0px", borderRadius: "0px"}
-                if (hasMilestone("db", this.id)) {look.backgroundColor = "#1a3b0f"} else {look.backgroundColor = "#361e1e"}
-                return look
-            },
-        },
-        205: {
             requirementDescription: "160 Total Boosters",
-            effectDescription: "Slightly improve Tier and Tetr point effects.",
+            effectDescription() {return "Best SMA boosters raise charge gain.<br>Currently: ^" + formatSimple(player.db.permSmaMileEffect1, 3)},
             done() { return player.db.bestBoosters2.gte(160) },
             style() {
                 let look = {width: "500px", minHeight: "75px", color: "white", border: "3px solid #9f98d4", borderTop: "0px", borderRadius: "0px"}
@@ -472,10 +462,20 @@
                 return look
             },
         },
+        205: {
+            requirementDescription: "180 Total Boosters",
+            effectDescription: "Slightly improve Tier and Tetr point effects.",
+            done() { return player.db.bestBoosters2.gte(180) },
+            style() {
+                let look = {width: "500px", minHeight: "75px", color: "white", border: "3px solid #9f98d4", borderTop: "0px", borderRadius: "0px"}
+                if (hasMilestone("db", this.id)) {look.backgroundColor = "#1a3b0f"} else {look.backgroundColor = "#361e1e"}
+                return look
+            },
+        },
         206: {
-            requirementDescription: "175 Total Boosters",
+            requirementDescription: "200 Total Boosters",
             effectDescription: "x1.2 to starmetal alloy and eclipse shard gain.",
-            done() { return player.db.bestBoosters2.gte(175) },
+            done() { return player.db.bestBoosters2.gte(200) },
             style() {
                 let look = {width: "500px", minHeight: "75px", color: "white", border: "3px solid #9f98d4", borderTop: "0px", borderRadius: "0px"}
                 if (hasMilestone("db", this.id)) {look.backgroundColor = "#1a3b0f"} else {look.backgroundColor = "#361e1e"}
@@ -768,7 +768,7 @@
                                 ]],
                                 ["style-row", [
                                     ["style-column", [
-                                        ["raw-html", "115", {color: "white", fontSize: "32px", fontFamily: "monospace"}],
+                                        ["raw-html", "120", {color: "white", fontSize: "32px", fontFamily: "monospace"}],
                                     ], () => {
                                         let look =  {backgroundColor: "#6e64c4", border: "3px solid #9f98d4", borderRight: "0px", borderTop: "0px", borderRadius: "0px", width: "75px", height: "75px"}
                                         look.display = tmp.db.milestones[202].unlocked ? "" : "none !important"
@@ -778,7 +778,7 @@
                                 ]],
                                 ["style-row", [
                                     ["style-column", [
-                                        ["raw-html", "130", {color: "white", fontSize: "32px", fontFamily: "monospace"}],
+                                        ["raw-html", "140", {color: "white", fontSize: "32px", fontFamily: "monospace"}],
                                     ], () => {
                                         let look =  {backgroundColor: "#6e64c4", border: "3px solid #9f98d4", borderRight: "0px", borderTop: "0px", borderRadius: "0px", width: "75px", height: "75px"}
                                         look.display = tmp.db.milestones[203].unlocked ? "" : "none !important"
@@ -788,7 +788,7 @@
                                 ]],
                                 ["style-row", [
                                     ["style-column", [
-                                        ["raw-html", "145", {color: "white", fontSize: "32px", fontFamily: "monospace"}],
+                                        ["raw-html", "160", {color: "white", fontSize: "32px", fontFamily: "monospace"}],
                                     ], () => {
                                         let look =  {backgroundColor: "#6e64c4", border: "3px solid #9f98d4", borderRight: "0px", borderTop: "0px", borderRadius: "0px", width: "75px", height: "75px"}
                                         look.display = tmp.db.milestones[204].unlocked ? "" : "none !important"
@@ -798,7 +798,7 @@
                                 ]],
                                 ["style-row", [
                                     ["style-column", [
-                                        ["raw-html", "160", {color: "white", fontSize: "32px", fontFamily: "monospace"}],
+                                        ["raw-html", "180", {color: "white", fontSize: "32px", fontFamily: "monospace"}],
                                     ], () => {
                                         let look =  {backgroundColor: "#6e64c4", border: "3px solid #9f98d4", borderRight: "0px", borderTop: "0px", borderRadius: "0px", width: "75px", height: "75px"}
                                         look.display = tmp.db.milestones[205].unlocked ? "" : "none !important"
@@ -808,7 +808,7 @@
                                 ]],
                                 ["style-row", [
                                     ["style-column", [
-                                        ["raw-html", "175", {color: "white", fontSize: "32px", fontFamily: "monospace"}],
+                                        ["raw-html", "200", {color: "white", fontSize: "32px", fontFamily: "monospace"}],
                                     ], () => {
                                         let look =  {backgroundColor: "#6e64c4", border: "3px solid #9f98d4", borderRight: "0px", borderTop: "0px", borderRadius: "0px", width: "75px", height: "75px"}
                                         look.display = tmp.db.milestones[206].unlocked ? "" : "none !important"
