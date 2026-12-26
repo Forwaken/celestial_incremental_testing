@@ -742,8 +742,7 @@ addLayer("tw", {
             costBase() { return new Decimal(500) },
             costGrowth() { return new Decimal(5) },
             purchaseLimit() {
-                if (getBuyableAmount("n", 51).gte(3)) return new Decimal(10)
-                return new Decimal(9)
+                return new Decimal(9).add(getBuyableAmount("n", 51).div(3).floor())
             },
             currency() { return player.tw.twigs },
             pay(amt) { player.tw.twigs = this.currency().sub(amt) },
@@ -776,8 +775,7 @@ addLayer("tw", {
             costBase() { return new Decimal(500) },
             costGrowth() { return new Decimal(5) },
             purchaseLimit() {
-                if (getBuyableAmount("n", 51).gte(3)) return new Decimal(10)
-                return new Decimal(9)
+                return new Decimal(9).add(getBuyableAmount("n", 51).div(3).floor())
             },
             currency() { return player.tw.twigs },
             pay(amt) { player.tw.twigs = this.currency().sub(amt) },
