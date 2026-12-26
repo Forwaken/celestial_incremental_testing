@@ -3841,7 +3841,7 @@
                     ["raw-html", () => {
                         if (!inChallenge("fu", 12) || !hasUpgrade("fu", 106)) return ""
                         let str = "^" + formatSimple(upgradeEffect("fu", 106), 3) + " to replicanti softcaps"
-                        if (upgradeEffect("fu", 106).lte(0.5)) str = str + "<small style='color:red'>[HARDCAPPED]</small>"
+                        if (upgradeEffect("fu", 106).lte(0.5)) str = str + "<small style='color:red;margin-left:8px'>[HARDCAPPED]</small>"
                         return str
                     }, {fontSize: "20px", color: "white", fontFamily: "monospace"}],                    
                     ["blank", "10px"],

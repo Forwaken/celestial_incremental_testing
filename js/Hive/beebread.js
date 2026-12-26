@@ -71,6 +71,8 @@ addLayer("bb", {
         player.bb.beeBreadGain = player.bb.beeBreadGain.mul(buyableEffect("tw", 43))
         player.bb.beeBreadGain = player.bb.beeBreadGain.mul(player.bpl.roles.mutated.effect)
 
+        if (hasUpgrade("al", 135)) player.bb.beeBreadGain = player.bb.beeBreadGain.pow(1.01)
+
         // Per Second Gain
         if (hasUpgrade("al", 130)) player.bb.beeBreadPerSecond = player.bb.beeBreadPerSecond.add(player.bb.beeBreadGain.div(100).mul(delta))
 
@@ -113,7 +115,8 @@ addLayer("bb", {
         player.bb.breadEffects[6] = amt.div(bbMilestone[player.bee.path][6]).mul(player.bb.breadTierMult).pow(0.5).add(1).log(100).add(1).floor().min(5) // Pentagonal Pink Flowers
         player.bb.breadEffects[7] = amt.div(bbMilestone[player.bee.path][7]).mul(player.bb.breadTierMult).pow(0.1).add(1).log(10).add(0.7).max(1).min(2) // Pink Flower Growth
         player.bb.breadEffects[8] = amt.div(bbMilestone[player.bee.path][8]).mul(player.bb.breadTierMult).pow(0.3).add(1).log(10).add(0.7).max(1) // Nectar
-        player.bb.breadEffects[9] = amt.div(bbMilestone[player.bee.path][8]).mul(player.bb.breadTierMult).add(1).log(10).div(50).sub(0.3).max(1).min(1.25) // Cell Base
+        let eff9cap = hasUpgrade("al", 132) ? 1.4 : 1.25
+        player.bb.breadEffects[9] = amt.div(bbMilestone[player.bee.path][8]).mul(player.bb.breadTierMult).add(1).log(10).div(50).sub(0.3).max(1).min(eff9cap) // Cell Base
 
         // Check for milestones
         let mile = 8
@@ -258,7 +261,10 @@ addLayer("bb", {
             ["color-text", [() => {return "Unlock +" + formatWhole(player.bb.breadEffects[6]) + " pentagonal pink flowers <small>[Cap +5]</small>"}, () => {return player.bb.breadMilestoneHighest >= 6}, "white", () => {return player.bb.breadMilestone >= 7}, "gray"]],
             ["color-text", [() => {return "Pink Flower Growth Speed: /" + formatSimple(player.bb.breadEffects[7], 2) + " <small>[Cap /2]</small>"}, () => {return player.bb.breadMilestoneHighest >= 7}, "white", () => {return player.bb.breadMilestone >= 8}, "gray"]],
             ["color-text", [() => {return "Nectar: x" + formatSimple(player.bb.breadEffects[8], 2)}, () => {return player.bb.breadMilestoneHighest >= 8 && hasUpgrade("al", 114)}, "white", () => {return player.bb.breadMilestone >= 9}, "gray"]],
-            ["color-text", [() => {return "Cell Effect Bases: x" + formatSimple(player.bb.breadEffects[9], 2) + " <small>[Cap x1.25]</small>"}, () => {return player.bb.breadMilestoneHighest >= 9 && hasUpgrade("al", 122)}, "white", () => {return player.bb.breadMilestone >= 10}, "gray"]],
+            ["color-text", [() => {
+                let eff9cap = hasUpgrade("al", 132) ? 1.4 : 1.25
+                return "Cell Effect Bases: x" + formatSimple(player.bb.breadEffects[9], 2) + " <small>[Cap x" + format(eff9cap) + "]</small>"
+            }, () => {return player.bb.breadMilestoneHighest >= 9 && hasUpgrade("al", 122)}, "white", () => {return player.bb.breadMilestone >= 10}, "gray"]],
         ], {height: "210px", border: "3px solid #1e160f", backgroundColor: "#3c2c1e"}],
     ],
     layerShown() { return player.startedGame && ((player.bee.totalResearch.gte(60) && player.bee.path == 1) || (hasChallenge("fu", 12) && player.bee.totalResearch.gte(170) && player.bee.path == 2))},

@@ -409,7 +409,8 @@
                     ["row", [["clickable", 11]]],
                     ["blank", "25px"],
                     ["style-row", [["dark-buyable", 11], ["dark-buyable", 12], ["dark-buyable", 13],
-                        ["dark-buyable", 14], ["dark-buyable", 15], ["dark-buyable", 16]], {maxWidth: "900px"}],
+                        ["dark-buyable", 14], ["dark-buyable", 15], ["dark-buyable", 16],
+                        ["dark-buyable", 17],], {maxWidth: "900px"}],
                 ]
             },
         },

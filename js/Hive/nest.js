@@ -326,7 +326,7 @@ addLayer("n", {
                 return "<div style='height:25px;display:flex;align-items:center'><div>" +
                 "<h3>Nest Upgrade 10:1</h3>" + // TOP
                 "</div></div><div style='height:" + this.style().borderWidth + ";background-color:" + this.style().borderColor + "'></div><div style='padding-left:4px;padding-right:4px;height:69px;display:flex;align-items:center'><div>" + 
-                "Bulk gain honey layer cell levels" + // MIDDLE
+                "Boost twigs based on tree damage<br>Currently: x" + formatSimple(player.tw.twigsDmg.pow(0.7)) + // MIDDLE
                 "</div></div><div style='height:" + this.style().borderWidth + ";background-color:" + this.style().borderColor + "'></div><div style='height:25px;display:flex;align-items:center'><div>" + 
                 "10,000 Nests" + // BOTTOM
                 "</div></div>"
@@ -579,7 +579,7 @@ addLayer("n", {
         51: {
             costBase() { return new Decimal(16) },
             costGrowth() { return new Decimal(1.3) },
-            purchaseLimit() { return new Decimal(3) },
+            purchaseLimit() { return new Decimal(9) },
             currency() { return player.n.nest },
             pay(amt) { player.n.nest = this.currency().sub(amt) },
             effect(x) { return getBuyableAmount(this.layer, this.id).mul(2)},
@@ -592,8 +592,7 @@ addLayer("n", {
                 "</div></div><div style='height:" + this.style().borderWidth + ";background-color:" + this.style().borderColor + "'></div><div style='padding-left:4px;padding-right:4px;height:69px;display:flex;align-items:center'><div>" + 
                 "Unlock new aleph researches<br>" + // MIDDLE
                 "Currently: +" + formatSimple(tmp[this.layer].buyables[this.id].effect) +
-                "<br>Next: +" + formatSimple(getBuyableAmount(this.layer, this.id).add(1).mul(2)) +
-                "<br><small>[MORE WILL BE ADDED]</small>" +
+                "<br>Next: +" + formatSimple(getBuyableAmount(this.layer, this.id).add(1).min(9).mul(2)) +
                 "</div></div><div style='height:" + this.style().borderWidth + ";background-color:" + this.style().borderColor + "'></div><div style='height:25px;display:flex;align-items:center'><div>" + 
                 formatSimple(tmp[this.layer].buyables[this.id].cost) + " Nests" + // BOTTOM
                 "</div></div>"
@@ -1024,7 +1023,7 @@ addLayer("n", {
                     ["upgrade", 75],
                     // ANICIFFO CONTENT
                     ["row", [["buyable", 81], ["upgrade", 82], ["buyable", 83]]],
-                    ["row", [["upgrade", 91],["upgrade", 92],]],
+                    ["row", [["upgrade", 91], ["upgrade", 92]]],
                 ],
             },
             "Milestones": {

@@ -142,7 +142,7 @@ addLayer("bpl", {
             player.bpl.roles.worker.gain = player.bpl.pollen.pow(0.5).div(1e6).mul(eff)
             player.bpl.roles.queen.gain = player.bpl.pollen.pow(0.5).div(1.25e10).mul(eff)
             player.bpl.roles.empress.gain = player.bpl.pollen.div("1e525").mul(eff).pow(0.1)
-            player.bpl.roles.mutated.gain = player.bpl.pollen.div("1e1500").mul(eff).pow(0.08).div(1e5)
+            player.bpl.roles.mutated.gain = player.bpl.pollen.div("1e900").mul(eff).pow(0.05).div(1e5)
         }
 
         if (hasUpgrade("ne", 601)) player.bpl.roles.mutated.gain = player.bpl.roles.mutated.gain.mul(upgradeEffect("ne", 601))
@@ -165,6 +165,7 @@ addLayer("bpl", {
         player.bpl.roles.queen.effect = player.bpl.roles.queen.amount.add(1).log(10).add(1)
         if (hasUpgrade("al", 104)) player.bpl.roles.queen.effect = player.bpl.roles.queen.effect.add(player.bpl.roles.queen.amount.pow(0.15))
         player.bpl.roles.empress.effect = player.bpl.roles.empress.amount.add(1).log(10).div(4).add(1)
+        if (hasUpgrade("al", 134)) player.bpl.roles.empress.effect = player.bpl.roles.empress.effect.mul(player.bpl.roles.empress.amount.pow(0.04))
 
         player.bpl.roles.mutated.effect = player.bpl.roles.mutated.amount.mul(10).pow(1.75).add(1)
         player.bpl.roles.mutated.effect2 = player.bpl.roles.mutated.amount.pow(0.4).div(3).add(1)

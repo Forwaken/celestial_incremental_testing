@@ -70,7 +70,7 @@ addLayer("ho", {
         },
     }},
     automate() {
-        if (hasUpgrade("al", 218) && player.bee.path == 2) {
+        if ((hasUpgrade("al", 218) && player.bee.path == 2) || (hasUpgrade("al", 133) && player.bee.path == 1)) {
             buyUpgrade("ho", 1)
             buyUpgrade("ho", 2)
             buyUpgrade("ho", 3)
@@ -97,6 +97,8 @@ addLayer("ho", {
         player.ho.cellGain = player.ho.cellGain.mul(player.bee.preAlephMult)
         player.ho.cellGain = player.ho.cellGain.mul(buyableEffect("tw", 44))
         player.ho.cellGain = player.ho.cellGain.mul(player.ne.zeta.effect)
+
+        if (hasUpgrade("al", 235)) player.ho.cellGain = player.ho.cellGain.pow(1.01)
 
         //FLOOR VALUE
         player.ho.cellGain = player.ho.cellGain.floor()
@@ -136,6 +138,7 @@ addLayer("ho", {
         if (!hasUpgrade("al", 208)) player.ho.effects.flower.gain = player.ho.effects.flower.gain.min(Decimal.sub(25, player.ho.effects.flower.level))
         player.ho.effects.flower.effect = player.ho.effects.flower.level.mul(Decimal.mul(0.1, base)).div(2)
         player.ho.effects.flower.effect2 = player.ho.effects.flower.level.mul(Decimal.mul(0.1, base)).div(2).add(1)
+        if (hasUpgrade("al", 234)) player.ho.effects.flower.effect2 = player.ho.effects.flower.effect2.mul(Decimal.pow(Decimal.mul(0.005, base).add(1), player.ho.effects.flower.level))
 
         if (player.ho.cell.gte(CELL_MILESTONES[player.bee.path][3])) player.ho.effects.alpha.xp = player.ho.effects.alpha.xp.add(player.ho.honey.mul(delta))
         player.ho.effects.alpha.req = Decimal.pow(5, player.ho.effects.alpha.level).mul(10000)
@@ -170,18 +173,20 @@ addLayer("ho", {
 
         if (hasUpgrade("al", 222) && player.ho.cell.gte(CELL_MILESTONES[player.bee.path][9])) player.ho.effects.bread.xp = player.ho.effects.bread.xp.add(player.ho.honey.mul(delta))
         player.ho.effects.bread.req = Decimal.pow(100, player.ho.effects.bread.level).mul(1e92)
-        player.ho.effects.bread.gain = player.ho.effects.bread.xp.div(1e92).add(1).log(100).sub(player.ho.effects.bread.level).min(Decimal.sub(20, player.ho.effects.bread.level)).max(1)
+        player.ho.effects.bread.gain = player.ho.effects.bread.xp.div(1e92).add(1).log(100).sub(player.ho.effects.bread.level).max(1)
         if (player.bee.path != 2) {
             player.ho.effects.bread.req = Decimal.pow(1000, player.ho.effects.bread.level).mul(1e270)
-            player.ho.effects.bread.gain = player.ho.effects.bread.xp.div(1e270).add(1).log(1000).sub(player.ho.effects.bread.level).min(Decimal.sub(20, player.ho.effects.bread.level)).max(1)
+            player.ho.effects.bread.gain = player.ho.effects.bread.xp.div(1e270).add(1).log(1000).sub(player.ho.effects.bread.level).max(1)
         }
+        if (hasUpgrade("al", 232)) player.ho.effects.bread.gain = player.ho.effects.bread.gain.min(Decimal.sub(30, player.ho.effects.bread.level))
+        else player.ho.effects.bread.gain = player.ho.effects.bread.gain.min(Decimal.sub(20, player.ho.effects.bread.level))
         player.ho.effects.bread.effect = player.ho.effects.bread.level.mul(Decimal.mul(0.005, base)).add(1)
         
         for (let i in player.ho.effects) {
-            if (!hasUpgrade("n", 75)) player.ho.effects[i].gain = new Decimal(1)
+            if (!hasUpgrade("al", 233)) player.ho.effects[i].gain = new Decimal(1)
             if (player.ho.effects[i].xp.gte(player.ho.effects[i].req)) {
                 if (i == "flower" && !hasUpgrade("al", 208) && player.ho.effects[i].level.eq(25)) continue
-                if (i == "bread" && player.ho.effects[i].level.gte(20)) continue
+                if (i == "bread" && (player.ho.effects[i].level.gte(30) || (!hasUpgrade("al", 232) && player.ho.effects[i].level.gte(20)))) continue
                 player.ho.effects[i].level = player.ho.effects[i].level.add(player.ho.effects[i].gain)
                 player.ho.effects[i].xp = new Decimal(0)
             }
@@ -216,7 +221,12 @@ addLayer("ho", {
                 player.ne.epsilon.amount = new Decimal(0)
                 player.ne.epsilon.gain = new Decimal(0)
                 player.ne.epsilon.effect = new Decimal(1)
-                player.ne.upgrades.splice(0, player.ne.upgrades.length)
+                for (let i = 0; i < player.ne.upgrades.length; i++) {
+                    if (+player.ne.upgrades[i] < 600) {
+                        player.ne.upgrades.splice(i, 1);
+                        i--;
+                    }
+                }
             },
             style: {width: "250px", minHeight: "97px", fontSize: "12px", lineHeight: "1.1", border: "3px solid rgba(0,0,0,0.3)", borderRadius: "0px 0px 17px 0px"},
         },
@@ -316,7 +326,8 @@ addLayer("ho", {
             width: 500,
             height: 50,
             progress() {
-                if (player.ho.effects.bread.level.gte(20)) return new Decimal(1)
+                let max = hasUpgrade("al", 232) ? 30 : 20
+                if (player.ho.effects.bread.level.gte(max)) return new Decimal(1)
                 return player.ho.effects.bread.xp.div(player.ho.effects.bread.req)
             },
             baseStyle: {background: "rgba(0,0,0,0.5)"},
@@ -324,8 +335,9 @@ addLayer("ho", {
             borderStyle: {border: "3px solid white", borderRadius: "25px"},
             textStyle: {userSelect: "none"},
             display() {
-                if (player.ho.effects.bread.level.gte(20)) return "Bee Bread Cell Lv." + formatWhole(player.ho.effects.bread.level) + "/20 | [MAX] | ^" + format(player.ho.effects.bread.effect) + " Effective BB"
-                return "Bee Bread Cell Lv." + formatWhole(player.ho.effects.bread.level) + "/20 | [" + format(player.ho.effects.bread.xp) + "/" + format(player.ho.effects.bread.req) + "] | ^" + commaFormat(player.ho.effects.bread.effect, 2) + " Effective BB"
+                let max = hasUpgrade("al", 232) ? 30 : 20
+                if (player.ho.effects.bread.level.gte(max)) return "Bee Bread Cell Lv." + formatWhole(player.ho.effects.bread.level) + "/" + formatWhole(max) + " | [MAX] | ^" + format(player.ho.effects.bread.effect) + " Effective BB"
+                return "Bee Bread Cell Lv." + formatWhole(player.ho.effects.bread.level) + "/" + formatWhole(max) + " | [" + format(player.ho.effects.bread.xp) + "/" + format(player.ho.effects.bread.req) + "] | ^" + commaFormat(player.ho.effects.bread.effect, 2) + " Effective BB"
             },
         },
         cellBar: {

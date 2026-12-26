@@ -57,7 +57,10 @@ addLayer("al", {
         // FLOOR HONEYCOMBS
         player.al.honeycombGain = player.al.honeycombGain.floor()
 
-        if (hasMilestone("rar", 11)) player.al.honeycomb = player.al.honeycomb.add(player.al.honeycombGain.mul(Decimal.mul(0.01, delta)))
+        let hcps = 0
+        if (hasMilestone("rar", 11)) hcps += 0.01
+        if (hasUpgrade("al", 136)) hcps += 0.1
+        if (hcps > 0) player.al.honeycomb = player.al.honeycomb.add(player.al.honeycombGain.mul(Decimal.mul(hcps, delta)))
 
         // HONEYCOMB EFFECT
         player.al.honeycombEffect = hasUpgrade("n", 21) ? Decimal.pow(1.5, player.al.honeycomb.add(1).log(10)) : new Decimal(1)
@@ -76,7 +79,10 @@ addLayer("al", {
         // FLOOR ROYAL JELLY
         player.al.royalJellyGain = player.al.royalJellyGain.floor()
 
-        if (hasMilestone("rar", 11)) player.al.royalJelly = player.al.royalJelly.add(player.al.royalJellyGain.mul(Decimal.mul(0.01, delta)))
+        let rjps = 0
+        if (hasMilestone("rar", 11)) rjps += 0.01
+        if (hasUpgrade("al", 236)) rjps += 0.1
+        if (rjps > 0) player.al.royalJelly = player.al.royalJelly.add(player.al.royalJellyGain.mul(Decimal.mul(rjps, delta)))
 
         // ROYAL JELLY EFFECT
         player.al.royalJellyEffect = hasUpgrade("n", 22) ? Decimal.pow(1.1, player.al.royalJelly.add(1).log(10)) : new Decimal(1)
@@ -560,7 +566,9 @@ addLayer("al", {
             currencyDisplayName: "Honeycombs",
             currencyInternalName: "honeycomb",
             effect() {
-                return player.ho.honey.add(1).log(10).add(1).pow(0.5)
+                let eff = player.ho.honey.add(1).log(10).add(1).pow(0.5)
+                if (hasUpgrade("al", 131)) eff = eff.pow(2.5)
+                return eff
             },
             effectDisplay() { return "x" + formatSimple(upgradeEffect(this.layer, this.id), 2) }, // Add formatting to the effect
             style() {
@@ -723,8 +731,90 @@ addLayer("al", {
                 return look
             },
         },
-        // Improve honeycomb 7:1
-        // Automate honey upgrades on pollen path
+        131: {
+            title: "Honeycomb <small>(11, 1)</small>",
+            unlocked() {return getBuyableAmount("n", 51).gte(4)},
+            description: "Improve honeycomb 7:1.",
+            cost: new Decimal(1e45),
+            currencyLocation() { return player.al },
+            currencyDisplayName: "Honeycombs",
+            currencyInternalName: "honeycomb",
+            style() {
+                let look = {minHeight: "100px", color: "rgba(0,0,0,0.8)", border: "3px solid rgba(0,0,0,0.5)", borderRadius: "15px", margin: "2px"}
+                hasUpgrade(this.layer, this.id) ? look.background = "#77bf5f" : !canAffordUpgrade(this.layer, this.id) ? look.background = "#bf8f8f" : look.background = "#e5bd3f"
+                return look
+            },
+        },
+        132: {
+            title: "Honeycomb <small>(11, 2)</small>",
+            unlocked() {return getBuyableAmount("n", 51).gte(5)},
+            description: "Increase 10th BB milestone cap by +x0.15.",
+            cost: new Decimal(1e50),
+            currencyLocation() { return player.al },
+            currencyDisplayName: "Honeycombs",
+            currencyInternalName: "honeycomb",
+            style() {
+                let look = {minHeight: "100px", color: "rgba(0,0,0,0.8)", border: "3px solid rgba(0,0,0,0.5)", borderRadius: "15px", margin: "2px"}
+                hasUpgrade(this.layer, this.id) ? look.background = "#77bf5f" : !canAffordUpgrade(this.layer, this.id) ? look.background = "#bf8f8f" : look.background = "#e5bd3f"
+                return look
+            },
+        },
+        133: {
+            title: "Honeycomb <small>(11, 3)</small>",
+            unlocked() {return getBuyableAmount("n", 51).gte(6)},
+            description: "Automate honey upgrades on pollen path.",
+            cost: new Decimal(1e55),
+            currencyLocation() { return player.al },
+            currencyDisplayName: "Honeycombs",
+            currencyInternalName: "honeycomb",
+            style() {
+                let look = {minHeight: "100px", color: "rgba(0,0,0,0.8)", border: "3px solid rgba(0,0,0,0.5)", borderRadius: "15px", margin: "2px"}
+                hasUpgrade(this.layer, this.id) ? look.background = "#77bf5f" : !canAffordUpgrade(this.layer, this.id) ? look.background = "#bf8f8f" : look.background = "#e5bd3f"
+                return look
+            },
+        },
+        134: {
+            title: "Honeycomb <small>(12, 1)</small>",
+            unlocked() {return getBuyableAmount("n", 51).gte(7)},
+            description: "Improve empress bee effect.",
+            cost: new Decimal(1e60),
+            currencyLocation() { return player.al },
+            currencyDisplayName: "Honeycombs",
+            currencyInternalName: "honeycomb",
+            style() {
+                let look = {minHeight: "100px", color: "rgba(0,0,0,0.8)", border: "3px solid rgba(0,0,0,0.5)", borderRadius: "15px", margin: "2px"}
+                hasUpgrade(this.layer, this.id) ? look.background = "#77bf5f" : !canAffordUpgrade(this.layer, this.id) ? look.background = "#bf8f8f" : look.background = "#e5bd3f"
+                return look
+            },
+        },
+        135: {
+            title: "Honeycomb <small>(12, 2)</small>",
+            unlocked() {return getBuyableAmount("n", 51).gte(8)},
+            description: "Raise bee bread gain by ^1.01.",
+            cost: new Decimal(1e70),
+            currencyLocation() { return player.al },
+            currencyDisplayName: "Honeycombs",
+            currencyInternalName: "honeycomb",
+            style() {
+                let look = {minHeight: "100px", color: "rgba(0,0,0,0.8)", border: "3px solid rgba(0,0,0,0.5)", borderRadius: "15px", margin: "2px"}
+                hasUpgrade(this.layer, this.id) ? look.background = "#77bf5f" : !canAffordUpgrade(this.layer, this.id) ? look.background = "#bf8f8f" : look.background = "#e5bd3f"
+                return look
+            },
+        },
+        136: {
+            title: "Honeycomb <small>(12, 3)</small>",
+            unlocked() {return getBuyableAmount("n", 51).gte(9)},
+            description: "Gain +10%/s honeycombs.",
+            cost: new Decimal(1e80),
+            currencyLocation() { return player.al },
+            currencyDisplayName: "Honeycombs",
+            currencyInternalName: "honeycomb",
+            style() {
+                let look = {minHeight: "100px", color: "rgba(0,0,0,0.8)", border: "3px solid rgba(0,0,0,0.5)", borderRadius: "15px", margin: "2px"}
+                hasUpgrade(this.layer, this.id) ? look.background = "#77bf5f" : !canAffordUpgrade(this.layer, this.id) ? look.background = "#bf8f8f" : look.background = "#e5bd3f"
+                return look
+            },
+        },
 
         201: {
             title: "Royal J. <small>(1, 1)</small>",
@@ -991,7 +1081,9 @@ addLayer("al", {
             currencyDisplayName: "Royal Jelly",
             currencyInternalName: "royalJelly",
             effect() {
-                return player.bb.beeBread.add(1).log(10).add(1).pow(0.5)
+                let eff = player.bb.beeBread.add(1).log(10).add(1).pow(0.5)
+                if (hasUpgrade("al", 231)) eff = eff.pow(2.5)
+                return eff
             },
             effectDisplay() { return "x" + formatSimple(upgradeEffect(this.layer, this.id), 2) }, // Add formatting to the effect
             style() {
@@ -1154,8 +1246,90 @@ addLayer("al", {
                 return look
             },
         },
-        // Improve royal jelly 7:1
-        // Cells level instantly
+        231: {
+            title: "Royal J. <small>(11, 1)</small>",
+            unlocked() {return getBuyableAmount("n", 51).gte(4)},
+            description: "Improve Royal Jelly 7:1.",
+            cost: new Decimal(1e45),
+            currencyLocation() { return player.al },
+            currencyDisplayName: "Royal Jelly",
+            currencyInternalName: "royalJelly",
+            style() {
+                let look = {minHeight: "100px", color: "rgba(0,0,0,0.8)", border: "3px solid rgba(0,0,0,0.5)", borderRadius: "15px", margin: "2px"}
+                hasUpgrade(this.layer, this.id) ? look.background = "#77bf5f" : !canAffordUpgrade(this.layer, this.id) ? look.background = "#bf8f8f" : look.background = "#e172b5"
+                return look
+            },
+        },
+        232: {
+            title: "Royal J. <small>(11, 2)</small>",
+            unlocked() {return getBuyableAmount("n", 51).gte(5)},
+            description: "Increase bee bread cell level cap by +10.",
+            cost: new Decimal(1e50),
+            currencyLocation() { return player.al },
+            currencyDisplayName: "Royal Jelly",
+            currencyInternalName: "royalJelly",
+            style() {
+                let look = {minHeight: "100px", color: "rgba(0,0,0,0.8)", border: "3px solid rgba(0,0,0,0.5)", borderRadius: "15px", margin: "2px"}
+                hasUpgrade(this.layer, this.id) ? look.background = "#77bf5f" : !canAffordUpgrade(this.layer, this.id) ? look.background = "#bf8f8f" : look.background = "#e172b5"
+                return look
+            },
+        },
+        233: {
+            title: "Royal J. <small>(11, 3)</small>",
+            unlocked() {return getBuyableAmount("n", 51).gte(6)},
+            description: "Bulk gain honey layer cell levels.",
+            cost: new Decimal(1e55),
+            currencyLocation() { return player.al },
+            currencyDisplayName: "Royal Jelly",
+            currencyInternalName: "royalJelly",
+            style() {
+                let look = {minHeight: "100px", color: "rgba(0,0,0,0.8)", border: "3px solid rgba(0,0,0,0.5)", borderRadius: "15px", margin: "2px"}
+                hasUpgrade(this.layer, this.id) ? look.background = "#77bf5f" : !canAffordUpgrade(this.layer, this.id) ? look.background = "#bf8f8f" : look.background = "#e172b5"
+                return look
+            },
+        },
+        234: {
+            title: "Royal J. <small>(12, 1)</small>",
+            unlocked() {return getBuyableAmount("n", 51).gte(7)},
+            description: "Improve flower cells second effect.",
+            cost: new Decimal(1e60),
+            currencyLocation() { return player.al },
+            currencyDisplayName: "Royal Jelly",
+            currencyInternalName: "royalJelly",
+            style() {
+                let look = {minHeight: "100px", color: "rgba(0,0,0,0.8)", border: "3px solid rgba(0,0,0,0.5)", borderRadius: "15px", margin: "2px"}
+                hasUpgrade(this.layer, this.id) ? look.background = "#77bf5f" : !canAffordUpgrade(this.layer, this.id) ? look.background = "#bf8f8f" : look.background = "#e172b5"
+                return look
+            },
+        },
+        235: {
+            title: "Royal J. <small>(12, 2)</small>",
+            unlocked() {return getBuyableAmount("n", 51).gte(8)},
+            description: "Raise honey-cell gain by ^1.01.",
+            cost: new Decimal(1e70),
+            currencyLocation() { return player.al },
+            currencyDisplayName: "Royal Jelly",
+            currencyInternalName: "royalJelly",
+            style() {
+                let look = {minHeight: "100px", color: "rgba(0,0,0,0.8)", border: "3px solid rgba(0,0,0,0.5)", borderRadius: "15px", margin: "2px"}
+                hasUpgrade(this.layer, this.id) ? look.background = "#77bf5f" : !canAffordUpgrade(this.layer, this.id) ? look.background = "#bf8f8f" : look.background = "#e172b5"
+                return look
+            },
+        },
+        236: {
+            title: "Royal J. <small>(12, 3)</small>",
+            unlocked() {return getBuyableAmount("n", 51).gte(9)},
+            description: "Gain +10%/s royal jelly.",
+            cost: new Decimal(1e80),
+            currencyLocation() { return player.al },
+            currencyDisplayName: "Royal Jelly",
+            currencyInternalName: "royalJelly",
+            style() {
+                let look = {minHeight: "100px", color: "rgba(0,0,0,0.8)", border: "3px solid rgba(0,0,0,0.5)", borderRadius: "15px", margin: "2px"}
+                hasUpgrade(this.layer, this.id) ? look.background = "#77bf5f" : !canAffordUpgrade(this.layer, this.id) ? look.background = "#bf8f8f" : look.background = "#e172b5"
+                return look
+            },
+        },
     },
     buyables: {
         101: {
@@ -1577,6 +1751,8 @@ addLayer("al", {
                                 ["row", [["upgrade", 122], ["upgrade", 123], ["upgrade", 124]]],
                                 ["row", [["upgrade", 125], ["upgrade", 126], ["upgrade", 127]]],
                                 ["row", [["upgrade", 128], ["upgrade", 129], ["upgrade", 130]]],
+                                ["row", [["upgrade", 131], ["upgrade", 132], ["upgrade", 133]]],
+                                ["row", [["upgrade", 134], ["upgrade", 135], ["upgrade", 136]]],
                                 ["blank", "5px"],
                             ], {width: "400px", height: "327px", borderBottom: "3px solid #a900a9"}],
                             ["style-row", [
@@ -1607,6 +1783,8 @@ addLayer("al", {
                                 ["row", [["upgrade", 222], ["upgrade", 223], ["upgrade", 224]]],
                                 ["row", [["upgrade", 225], ["upgrade", 226], ["upgrade", 227]]],
                                 ["row", [["upgrade", 228], ["upgrade", 229], ["upgrade", 230]]],
+                                ["row", [["upgrade", 231], ["upgrade", 232], ["upgrade", 233]]],
+                                ["row", [["upgrade", 234], ["upgrade", 235], ["upgrade", 236]]],
                                 ["blank", "5px"],
                             ], {width: "400px", height: "327px", borderBottom: "3px solid #a900a9"}],
                             ["style-row", [
