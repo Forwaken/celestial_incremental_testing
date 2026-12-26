@@ -28,12 +28,14 @@ addLayer("ho", {
                 level: new Decimal(0),
                 xp: new Decimal(0),
                 req: new Decimal(1),
+                gain: new Decimal(1),
                 effect: new Decimal(1),
             },
             flower: {
                 level: new Decimal(0),
                 xp: new Decimal(0),
                 req: new Decimal(1),
+                gain: new Decimal(1),
                 effect: new Decimal(1),
                 effect2: new Decimal(1),
             },
@@ -41,24 +43,28 @@ addLayer("ho", {
                 level: new Decimal(0),
                 xp: new Decimal(0),
                 req: new Decimal(1),
+                gain: new Decimal(1),
                 effect: new Decimal(1),
             },
             nectar: {
                 level: new Decimal(0),
                 xp: new Decimal(0),
                 req: new Decimal(1),
+                gain: new Decimal(1),
                 effect: new Decimal(1),
             },
             pollen: {
                 level: new Decimal(0),
                 xp: new Decimal(0),
                 req: new Decimal(1),
+                gain: new Decimal(1),
                 effect: new Decimal(1),
             },
             bread: {
                 level: new Decimal(0),
                 xp: new Decimal(0),
                 req: new Decimal(1),
+                gain: new Decimal(1),
                 effect: new Decimal(1),
             },
         },
@@ -112,23 +118,41 @@ addLayer("ho", {
 
         if (player.ho.cell.gte(CELL_MILESTONES[player.bee.path][0])) player.ho.effects.bee.xp = player.ho.effects.bee.xp.add(player.ho.honey.mul(delta))
         player.ho.effects.bee.req = Decimal.pow(3, player.ho.effects.bee.level).mul(10)
-        if (player.bee.path != 2) player.ho.effects.bee.req = Decimal.pow(5, player.ho.effects.bee.level).mul(100)
+        player.ho.effects.bee.gain = player.ho.effects.bee.xp.div(10).add(1).log(3).sub(player.ho.effects.bee.level).max(1)
+        if (player.bee.path != 2) {
+            player.ho.effects.bee.req = Decimal.pow(5, player.ho.effects.bee.level).mul(100)
+            player.ho.effects.bee.gain = player.ho.effects.bee.xp.div(100).add(1).log(5).sub(player.ho.effects.bee.level).max(1)
+        }
+
         player.ho.effects.bee.effect = Decimal.pow(Decimal.mul(0.3, base).add(1), player.ho.effects.bee.level)
 
         if (player.ho.cell.gte(CELL_MILESTONES[player.bee.path][1])) player.ho.effects.flower.xp = player.ho.effects.flower.xp.add(player.ho.honey.mul(delta))
         player.ho.effects.flower.req = Decimal.pow(4, player.ho.effects.flower.level).mul(1000)
-        if (player.bee.path != 2) player.ho.effects.flower.req = Decimal.pow(8, player.ho.effects.flower.level).mul(10000)
+        player.ho.effects.flower.gain = player.ho.effects.flower.xp.div(1000).add(1).log(4).sub(player.ho.effects.flower.level).max(1)
+        if (player.bee.path != 2) {
+            player.ho.effects.flower.req = Decimal.pow(8, player.ho.effects.flower.level).mul(10000)
+            player.ho.effects.flower.gain = player.ho.effects.flower.xp.div(10000).add(1).log(8).sub(player.ho.effects.flower.level).max(1)
+        }
+        if (!hasUpgrade("al", 208)) player.ho.effects.flower.gain = player.ho.effects.flower.gain.min(Decimal.sub(25, player.ho.effects.flower.level))
         player.ho.effects.flower.effect = player.ho.effects.flower.level.mul(Decimal.mul(0.1, base)).div(2)
         player.ho.effects.flower.effect2 = player.ho.effects.flower.level.mul(Decimal.mul(0.1, base)).div(2).add(1)
 
         if (player.ho.cell.gte(CELL_MILESTONES[player.bee.path][3])) player.ho.effects.alpha.xp = player.ho.effects.alpha.xp.add(player.ho.honey.mul(delta))
         player.ho.effects.alpha.req = Decimal.pow(5, player.ho.effects.alpha.level).mul(10000)
-        if (player.bee.path != 2) player.ho.effects.alpha.req = Decimal.pow(12, player.ho.effects.alpha.level).mul(1e7)
+        player.ho.effects.alpha.gain = player.ho.effects.alpha.xp.div(10000).add(1).log(5).sub(player.ho.effects.alpha.level).max(1)
+        if (player.bee.path != 2) {
+            player.ho.effects.alpha.req = Decimal.pow(12, player.ho.effects.alpha.level).mul(1e7)
+            player.ho.effects.alpha.gain = player.ho.effects.alpha.xp.div(1e7).add(1).log(12).sub(player.ho.effects.alpha.level).max(1)
+        }
         player.ho.effects.alpha.effect = Decimal.pow(Decimal.mul(0.25, base).add(1), player.ho.effects.alpha.level)
 
         if (player.ho.cell.gte(CELL_MILESTONES[player.bee.path][5])) player.ho.effects.nectar.xp = player.ho.effects.nectar.xp.add(player.ho.honey.mul(delta))
         player.ho.effects.nectar.req = Decimal.pow(6, player.ho.effects.nectar.level).mul(100000)
-        if (player.bee.path != 2) player.ho.effects.nectar.req = Decimal.pow(15, player.ho.effects.nectar.level).mul(1e9)
+        player.ho.effects.nectar.gain = player.ho.effects.nectar.xp.div(100000).add(1).log(6).sub(player.ho.effects.nectar.level).max(1)
+        if (player.bee.path != 2) {
+            player.ho.effects.nectar.req = Decimal.pow(15, player.ho.effects.nectar.level).mul(1e9)
+            player.ho.effects.nectar.gain = player.ho.effects.nectar.xp.div(1e9).add(1).log(15).sub(player.ho.effects.nectar.level).max(1)
+        }
         if (!hasUpgrade("ne", 502)) {
             player.ho.effects.nectar.effect = Decimal.pow(Decimal.mul(0.1, base).add(1), player.ho.effects.nectar.level)
         } else {
@@ -137,19 +161,28 @@ addLayer("ho", {
 
         if (hasUpgrade("al", 214) && player.ho.cell.gte(CELL_MILESTONES[player.bee.path][8])) player.ho.effects.pollen.xp = player.ho.effects.pollen.xp.add(player.ho.honey.mul(delta))
         player.ho.effects.pollen.req = Decimal.pow(10, player.ho.effects.pollen.level).mul(1e35)
-        if (player.bee.path != 2) player.ho.effects.pollen.req = Decimal.pow(32, player.ho.effects.pollen.level).mul(1e100)
+        player.ho.effects.pollen.gain = player.ho.effects.pollen.xp.div(1e35).add(1).log(10).sub(player.ho.effects.pollen.level).max(1)
+        if (player.bee.path != 2) {
+            player.ho.effects.pollen.req = Decimal.pow(32, player.ho.effects.pollen.level).mul(1e100)
+            player.ho.effects.pollen.gain = player.ho.effects.pollen.xp.div(1e100).add(1).log(32).sub(player.ho.effects.pollen.level).max(1)
+        }
         player.ho.effects.pollen.effect = Decimal.pow(Decimal.mul(0.1, base).add(1), player.ho.effects.pollen.level)
 
         if (hasUpgrade("al", 222) && player.ho.cell.gte(CELL_MILESTONES[player.bee.path][9])) player.ho.effects.bread.xp = player.ho.effects.bread.xp.add(player.ho.honey.mul(delta))
         player.ho.effects.bread.req = Decimal.pow(100, player.ho.effects.bread.level).mul(1e92)
-        if (player.bee.path != 2) player.ho.effects.bread.req = Decimal.pow(1000, player.ho.effects.bread.level).mul(1e270)
+        player.ho.effects.bread.gain = player.ho.effects.bread.xp.div(1e92).add(1).log(100).sub(player.ho.effects.bread.level).min(Decimal.sub(20, player.ho.effects.bread.level)).max(1)
+        if (player.bee.path != 2) {
+            player.ho.effects.bread.req = Decimal.pow(1000, player.ho.effects.bread.level).mul(1e270)
+            player.ho.effects.bread.gain = player.ho.effects.bread.xp.div(1e270).add(1).log(1000).sub(player.ho.effects.bread.level).min(Decimal.sub(20, player.ho.effects.bread.level)).max(1)
+        }
         player.ho.effects.bread.effect = player.ho.effects.bread.level.mul(Decimal.mul(0.005, base)).add(1)
         
         for (let i in player.ho.effects) {
+            if (!hasUpgrade("n", 75)) player.ho.effects[i].gain = new Decimal(1)
             if (player.ho.effects[i].xp.gte(player.ho.effects[i].req)) {
                 if (i == "flower" && !hasUpgrade("al", 208) && player.ho.effects[i].level.eq(25)) continue
                 if (i == "bread" && player.ho.effects[i].level.gte(20)) continue
-                player.ho.effects[i].level = player.ho.effects[i].level.add(1)
+                player.ho.effects[i].level = player.ho.effects[i].level.add(player.ho.effects[i].gain)
                 player.ho.effects[i].xp = new Decimal(0)
             }
         }

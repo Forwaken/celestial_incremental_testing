@@ -56,6 +56,7 @@
         player.dn.normalityToGet = player.dn.normalityToGet.mul(levelableEffect("car", 407)[0])
         if (getLevelableTier("pu", 403, true)) player.dn.normalityToGet = player.dn.normalityToGet.mul(player.sr.radiation.effect)
         if (getLevelableTier("pu", 403, true)) player.dn.normalityToGet = player.dn.normalityToGet.mul(player.dec.dysprosium154Effect)
+        if (hasMilestone("db", 19)) player.dn.normalityToGet = player.dn.normalityToGet.mul(3)
 
         //normality softcap
         if (player.dn.normalityToGet.gte(1e120)) player.dn.normalityToGet = player.dn.normalityToGet.div(1e120).pow(0.5).mul(1e120)
@@ -100,6 +101,7 @@
         player.dg.buyables[14] = new Decimal(0)
         player.dg.buyables[15] = new Decimal(0)
         player.dg.buyables[16] = new Decimal(0)
+        player.dg.buyables[17] = new Decimal(0)
     },
     upgrades: {
         11: {

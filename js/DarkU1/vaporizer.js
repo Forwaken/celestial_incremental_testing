@@ -180,7 +180,11 @@
             purchaseLimit() { return new Decimal(1000) },
             currency() { return player.dv.clouds},
             pay(amt) { player.dv.clouds = this.currency().sub(amt) },
-            effect(x) { return getBuyableAmount(this.layer, this.id).add(1) },
+            effect(x) {
+                let eff = getBuyableAmount(this.layer, this.id).add(1)
+                if (hasMilestone("db", 19)) eff = eff.pow(1.15)
+                return eff
+            },
             unlocked() { return true },
             cost(x) { return this.costGrowth().pow(x || getBuyableAmount(this.layer, this.id)).mul(this.costBase()) },
             canAfford() { return this.currency().gte(this.cost()) },

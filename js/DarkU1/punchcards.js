@@ -1130,7 +1130,7 @@ addLayer("pu", {
                 let str = [
                     !getLevelableTier(this.layer, this.id, true) ? "<span style='color:gray'>" : "",
                     "<u>Active</u><br>",
-                    "/" + format(this.effect()[0]) + " to booster requirement <small>(Based on boosters)</small><br>",
+                    "^" + format(this.effect()[0]) + " to booster requirement <small>(Based on boosters)</small><br>",
                     "/" + format(this.effect()[1]) + " to booster requirement <small>(Based on ES on leave)</small><br>",
                     !getLevelableTier(this.layer, this.id, true) ? "</span>" : "",
                     "<u>Passive</u><br>",
@@ -1148,7 +1148,7 @@ addLayer("pu", {
             },
             effect() {
                 let eff = [new Decimal(1), new Decimal(1)]
-                eff[0] = player.db.boosters.pow(2).add(1).pow(this.effectScale()).pow(player.pu.commonRaise)
+                eff[0] = Decimal.div(1, player.db.boosters.pow(0.5).div(150).add(1)).pow(this.effectScale()).pow(player.pu.commonRaise)
                 eff[1] = player.le.eclipseShardsToGetTrue.floor().div(0.5).add(1).pow(0.5).pow(this.effectScale()).pow(player.pu.commonRaise)
                 if (getLevelableAmount(this.layer, this.id).lt(10)) eff[2] = getLevelableAmount(this.layer, this.id).mul(0.1).add(1)
                 if (getLevelableAmount(this.layer, this.id).gte(10)) eff[2] = getLevelableAmount(this.layer, this.id).mul(0.05).add(1.5)
@@ -1893,7 +1893,7 @@ addLayer("pu", {
                 let str = [
                     !getLevelableTier(this.layer, this.id, true) ? "<span style='color:gray'>" : "",
                     "<u>Active</u><br>",
-                    "/" + format(this.effect()[0]) + " to booster requirement <small>(Based on prestige)</small><br>",
+                    "^" + format(this.effect()[0]) + " to booster requirement <small>(Based on prestige)</small><br>",
                     "Unlock a new prestige buyable<br>",
                     !getLevelableTier(this.layer, this.id, true) ? "</span>" : "",
                     "<u>Passive</u><br>",
@@ -1911,7 +1911,7 @@ addLayer("pu", {
             },
             effect() {
                 let eff = [new Decimal(1), new Decimal(1)]
-                eff[0] = player.dp.prestigePoints.pow(0.08).add(1).pow(this.effectScale()).pow(player.pu.rareRaise)
+                eff[0] = Decimal.div(1, player.dp.prestigePoints.add(1).log(10).div(5000).add(1)).pow(this.effectScale()).pow(player.pu.rareRaise)
                 if (getLevelableAmount(this.layer, this.id).lt(10)) eff[1] = getLevelableAmount(this.layer, this.id).add(1).pow(2)
                 if (getLevelableAmount(this.layer, this.id).gte(10)) eff[1] = getLevelableAmount(this.layer, this.id).add(1).pow(1.5).mul(3.32)
                 return eff
@@ -2327,7 +2327,8 @@ addLayer("pu", {
                 let str = [
                     !getLevelableTier(this.layer, this.id, true) ? "<span style='color:gray'>" : "",
                     "<u>Active</u><br>",
-                    "/" + format(this.effect()[0]) + " to booster requirement. <small>(Based on generators)</small><br>",
+                    "^" + format(this.effect()[0]) + " to booster requirement. <small>(Based on generators)</small><br>",
+                    "Unlock a new generator buyable<br>",
                     !getLevelableTier(this.layer, this.id, true) ? "</span>" : "",
                     "<u>Passive</u><br>",
                     "/" + format(this.effect()[1]) + " to vex requirement",
@@ -2344,7 +2345,7 @@ addLayer("pu", {
             },
             effect() {
                 let eff = [new Decimal(1), new Decimal(1)]
-                eff[0] = player.dg.generators.pow(0.12).add(1).pow(this.effectScale()).pow(player.pu.rareRaise)
+                eff[0] = Decimal.div(1, player.dg.generators.add(1).log(10).div(2500).add(1)).pow(this.effectScale()).pow(player.pu.rareRaise)
                 if (getLevelableAmount(this.layer, this.id).lt(10)) eff[1] = Decimal.pow(10, getLevelableAmount(this.layer, this.id))
                 else eff[1] = Decimal.pow(3, getLevelableAmount(this.layer, this.id).sub(10)).mul(1e10)
                 return eff

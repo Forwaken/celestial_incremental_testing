@@ -25,6 +25,7 @@
             buyBuyable("dg", 14)
             buyBuyable("dg", 15)
             buyBuyable("dg", 16)
+            buyBuyable("dg", 17)
         }
     },
     nodeStyle() {
@@ -313,6 +314,40 @@
             },
             display() {
                 return "which are multiplying grass value and cap by x" + format(tmp[this.layer].buyables[this.id].effect) + ".\n\
+                    Cost: " + format(tmp[this.layer].buyables[this.id].cost) + " Generator Power"
+            },
+            buy(mult) {
+                if (mult != true && !hasUpgrade("dn", 12)) {
+                    let buyonecost = new Decimal(this.costGrowth()).pow(getBuyableAmount(this.layer, this.id)).mul(this.costBase())
+                    this.pay(buyonecost)
+
+                    setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
+                } else {
+                    let max = Decimal.affordGeometricSeries(this.currency(), this.costBase(), this.costGrowth(), getBuyableAmount(this.layer, this.id))
+                    if (max.gt(this.purchaseLimit().sub(getBuyableAmount(this.layer, this.id)))) { max = this.purchaseLimit().sub(getBuyableAmount(this.layer, this.id)) }
+                    let cost = Decimal.sumGeometricSeries(max, this.costBase(), this.costGrowth(), getBuyableAmount(this.layer, this.id))
+                    if (!hasUpgrade("dn", 12)) this.pay(cost)
+
+                    setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(max))
+                }
+            },
+            style: { width: '275px', height: '150px', color: "white", backgroundColor: "#052c1e", borderColor: "#0a593c" }
+        },
+        17: {
+            costBase() { return new Decimal(1e100) },
+            costGrowth() { return new Decimal(1e50) },
+            purchaseLimit() { return new Decimal(200) },
+            currency() { return player.dg.generatorPower},
+            pay(amt) { player.dg.generatorPower = this.currency().sub(amt) },
+            effect(x) { return Decimal.pow(1e10, getBuyableAmount(this.layer, this.id)) },
+            unlocked() { return getLevelableTier("pu", 216, true) },
+            cost(x) { return this.costGrowth().pow(x || getBuyableAmount(this.layer, this.id)).mul(this.costBase()) },
+            canAfford() { return this.currency().gte(this.cost()) },
+            title() {
+                return "Booster Gen Booster"
+            },
+            display() {
+                return "which are dividing booster requirement by /" + format(tmp[this.layer].buyables[this.id].effect) + ".\n\
                     Cost: " + format(tmp[this.layer].buyables[this.id].cost) + " Generator Power"
             },
             buy(mult) {

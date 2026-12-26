@@ -114,7 +114,10 @@
 
         //buyable
         player.ds.buyableBoost = new Decimal(1)
+        player.ds.buyableBoost = player.ds.buyableBoost.mul(buyableEffect("ds", 107))
+        if (hasMilestone("db", 22)) player.ds.buyableBoost = player.ds.buyableBoost.mul(1.1)
         if (getLevelableTier("pu", 403, true)) player.ds.buyableBoost = player.ds.buyableBoost.mul(player.mr.radiation.effect2)
+
         if (hasMilestone("prj", 104)) player.ds.storedSpaceEnergyToGet = player.ds.storedSpaceEnergyToGet.mul(player.sma.starmetalExitTime.min(21600).div(900).add(1).pow(0.4));
         player.ds.storedSpaceEnergyToGet = player.ds.storedSpaceEnergyToGet.mul(buyableEffect("st", 207))
 
@@ -344,7 +347,7 @@
             purchaseLimit() { return new Decimal(1000) },
             currency() { return player.ds.space},
             pay(amt) { player.ds.space = this.currency().sub(amt) },
-            effect(x) { return getBuyableAmount(this.layer, this.id).mul(20).pow(2.8).add(1).pow(buyableEffect("ds", 107)).pow(player.ds.buyableBoost) },
+            effect(x) { return getBuyableAmount(this.layer, this.id).mul(20).pow(2.8).add(1).pow(player.ds.buyableBoost) },
             unlocked() { return true },
             cost(x) { return this.costGrowth().pow(x || getBuyableAmount(this.layer, this.id)).mul(this.costBase()) },
             canAfford() { return this.currency().gte(this.cost()) },
@@ -388,7 +391,7 @@
             purchaseLimit() { return new Decimal(1000) },
             currency() { return player.ds.space},
             pay(amt) { player.ds.space = this.currency().sub(amt) },
-            effect(x) { return getBuyableAmount(this.layer, this.id).mul(15).pow(2.5).add(1).pow(buyableEffect("ds", 107)).pow(player.ds.buyableBoost) },
+            effect(x) { return getBuyableAmount(this.layer, this.id).mul(15).pow(2.5).add(1).pow(player.ds.buyableBoost) },
             unlocked() { return true },
             cost(x) { return this.costGrowth().pow(x || getBuyableAmount(this.layer, this.id)).mul(this.costBase()) },
             canAfford() { return this.currency().gte(this.cost()) },
@@ -432,7 +435,7 @@
             purchaseLimit() { return new Decimal(1000) },
             currency() { return player.ds.space},
             pay(amt) { player.ds.space = this.currency().sub(amt) },
-            effect(x) { return getBuyableAmount(this.layer, this.id).mul(10).pow(1.8).add(1).pow(buyableEffect("ds", 107)).pow(player.ds.buyableBoost) },
+            effect(x) { return getBuyableAmount(this.layer, this.id).mul(10).pow(1.8).add(1).pow(player.ds.buyableBoost) },
             unlocked() { return true },
             cost(x) { return this.costGrowth().pow(x || getBuyableAmount(this.layer, this.id)).mul(this.costBase()) },
             canAfford() { return this.currency().gte(this.cost()) },
@@ -476,7 +479,7 @@
             purchaseLimit() { return new Decimal(1000) },
             currency() { return player.ds.space},
             pay(amt) { player.ds.space = this.currency().sub(amt) },
-            effect(x) { return getBuyableAmount(this.layer, this.id).mul(8).pow(1.6).add(1).pow(buyableEffect("ds", 107)).pow(player.ds.buyableBoost) },
+            effect(x) { return getBuyableAmount(this.layer, this.id).mul(8).pow(1.6).add(1).pow(player.ds.buyableBoost) },
             unlocked() { return true },
             cost(x) { return this.costGrowth().pow(x || getBuyableAmount(this.layer, this.id)).mul(this.costBase()) },
             canAfford() { return this.currency().gte(this.cost()) },
@@ -520,7 +523,7 @@
             purchaseLimit() { return new Decimal(1000) },
             currency() { return player.ds.space},
             pay(amt) { player.ds.space = this.currency().sub(amt) },
-            effect(x) { return getBuyableAmount(this.layer, this.id).pow(1.2).mul(0.5).add(1).pow(buyableEffect("ds", 107)).pow(player.ds.buyableBoost) },
+            effect(x) { return getBuyableAmount(this.layer, this.id).pow(1.2).mul(0.5).add(1).pow(player.ds.buyableBoost) },
             unlocked() { return true },
             cost(x) { return this.costGrowth().pow(x || getBuyableAmount(this.layer, this.id)).mul(this.costBase()) },
             canAfford() { return this.currency().gte(this.cost()) },
@@ -564,7 +567,7 @@
             purchaseLimit() { return new Decimal(1000) },
             currency() { return player.ds.space},
             pay(amt) { player.ds.space = this.currency().sub(amt) },
-            effect(x) { return getBuyableAmount(this.layer, this.id).pow(1.2).mul(0.5).add(1).pow(buyableEffect("ds", 107)).pow(player.ds.buyableBoost) },
+            effect(x) { return getBuyableAmount(this.layer, this.id).pow(1.2).mul(0.5).add(1).pow(player.ds.buyableBoost) },
             unlocked() { return true },
             cost(x) { return this.costGrowth().pow(x || getBuyableAmount(this.layer, this.id)).mul(this.costBase()) },
             canAfford() { return this.currency().gte(this.cost()) },
