@@ -18,6 +18,7 @@ addLayer("anl", {
     symbol: "<h4>L", // This appears on the layer's node. Default is the id with the first letter capitalized
     row: 1,
     position: 0, // Horizontal position within a row. By default it uses the layer id and sorts in alphabetical order
+    innerNodes: [["roomA",], ["roomB"], ["roomC", "roomTemple", "roomAlpha"], ["roomD", "roomBeta"], ["roomE"], ["roomF",],["roomG", "roomGamma"], ["roomH", "roomBoss"]],
     startData() { return {
         unlocked: true,
         selectedRoom: "roomA",  
@@ -551,7 +552,7 @@ addLayer("anl", {
             },
             style() {
                 let look = {width: "120px", height: "120px", color: "white", border: "3px solid rgba(0,0,0,0.5)", borderRadius: "15px", margin: "2px"}
-                getBuyableAmount(this.layer, this.id).gte(this.purchaseLimit()) ? look.background = "#77bf5f" : !this.canAfford() ? look.background =  "#bf8f8f" : look.background = "#455541"
+                getBuyableAmount(this.layer, this.id).gte(this.purchaseLimit()) ? look.background = "#1a3b0f" : !this.canAfford() ? look.background =  "#361e1e" : look.background = "#455541"
                 return look
             },
         },
@@ -577,7 +578,7 @@ addLayer("anl", {
             },
             style() {
                 let look = {width: "120px", height: "120px", color: "white", border: "3px solid rgba(0,0,0,0.5)", borderRadius: "15px", margin: "2px", fontSize: "9px"}
-                getBuyableAmount(this.layer, this.id).gte(this.purchaseLimit()) ? look.background = "#77bf5f" : !this.canAfford() ? look.background =  "#bf8f8f" : look.background = "#455541"
+                getBuyableAmount(this.layer, this.id).gte(this.purchaseLimit()) ? look.background = "#1a3b0f" : !this.canAfford() ? look.background =  "#361e1e" : look.background = "#455541"
                 return look
             },
         },
@@ -604,7 +605,7 @@ addLayer("anl", {
             },
             style() {
                 let look = {borderRadius: "15px", width: "120px", height: "120px", color: "white", border: "3px solid rgba(0,0,0,0.5)", fontSize: "9px", margin: "2px", borderRadius: "15px",}
-                getBuyableAmount(this.layer, this.id).gte(this.purchaseLimit()) ? look.background = "#77bf5f" : !this.canAfford() ? look.background =  "#bf8f8f" : look.background = "#455541"
+                getBuyableAmount(this.layer, this.id).gte(this.purchaseLimit()) ? look.background = "#1a3b0f" : !this.canAfford() ? look.background =  "#361e1e" : look.background = "#455541"
                 if (!player.anl.clearedRooms.roomC) {look.background = "black";look.borderColor = "#3d4d39"}
                 return look
             },
@@ -632,7 +633,7 @@ addLayer("anl", {
             },
             style() {
                 let look = {borderRadius: "15px", width: "120px", height: "120px", color: "white", border: "3px solid rgba(0,0,0,0.5)", fontSize: "9px", margin: "2px", borderRadius: "15px",}
-                getBuyableAmount(this.layer, this.id).gte(this.purchaseLimit()) ? look.background = "#77bf5f" : !this.canAfford() ? look.background =  "#bf8f8f" : look.background = "#455541"
+                getBuyableAmount(this.layer, this.id).gte(this.purchaseLimit()) ? look.background = "#1a3b0f" : !this.canAfford() ? look.background =  "#361e1e" : look.background = "#455541"
                 if (!player.anl.clearedRooms.roomD) {look.background = "black";look.borderColor = "#3d4d39"}
                 return look
             },
@@ -660,7 +661,7 @@ addLayer("anl", {
             },
             style() {
                 let look = {borderRadius: "15px", width: "120px", height: "120px", color: "white", border: "3px solid rgba(0,0,0,0.5)", fontSize: "9px", margin: "2px", borderRadius: "15px",}
-                getBuyableAmount(this.layer, this.id).gte(this.purchaseLimit()) ? look.background = "#77bf5f" : !this.canAfford() ? look.background =  "#bf8f8f" : look.background = "#455541"
+                getBuyableAmount(this.layer, this.id).gte(this.purchaseLimit()) ? look.background = "#1a3b0f" : !this.canAfford() ? look.background =  "#361e1e" : look.background = "#455541"
                 if (!player.anl.clearedRooms.roomD) {look.background = "black";look.borderColor = "#3d4d39"}
                 return look
             },
@@ -689,7 +690,7 @@ addLayer("anl", {
             },
             style() {
                 let look = {borderRadius: "15px", width: "120px", height: "120px", color: "white", border: "3px solid rgba(0,0,0,0.5)", fontSize: "9px", margin: "2px", borderRadius: "15px",}
-                getBuyableAmount(this.layer, this.id).gte(this.purchaseLimit()) ? look.background = "#77bf5f" : !this.canAfford() ? look.background =  "#bf8f8f" : look.background = "#455541"
+                getBuyableAmount(this.layer, this.id).gte(this.purchaseLimit()) ? look.background = "#1a3b0f" : !this.canAfford() ? look.background =  "#361e1e" : look.background = "#455541"
                 if (!player.anl.clearedRooms.roomE) {look.background = "black";look.borderColor = "#3d4d39"}
                 return look
             },
@@ -717,7 +718,7 @@ addLayer("anl", {
             },
             style() {
                 let look = {borderRadius: "15px", width: "120px", height: "120px", color: "white", border: "3px solid rgba(0,0,0,0.5)", fontSize: "9px", margin: "2px", borderRadius: "15px",}
-                getBuyableAmount(this.layer, this.id).gte(this.purchaseLimit()) ? look.background = "#77bf5f" : !this.canAfford() ? look.background =  "#bf8f8f" : look.background = "#455541"
+                getBuyableAmount(this.layer, this.id).gte(this.purchaseLimit()) ? look.background = "#1a3b0f" : !this.canAfford() ? look.background =  "#361e1e" : look.background = "#455541"
                 if (!player.anl.clearedRooms.roomF) {look.background = "black";look.borderColor = "#3d4d39"}
                 return look
             },
@@ -745,7 +746,7 @@ addLayer("anl", {
             },
             style() {
                 let look = {borderRadius: "15px", width: "120px", height: "120px", color: "white", border: "3px solid rgba(0,0,0,0.5)", fontSize: "9px", margin: "2px", borderRadius: "15px",}
-                getBuyableAmount(this.layer, this.id).gte(this.purchaseLimit()) ? look.background = "#77bf5f" : !this.canAfford() ? look.background =  "#bf8f8f" : look.background = "#455541"
+                getBuyableAmount(this.layer, this.id).gte(this.purchaseLimit()) ? look.background = "#1a3b0f" : !this.canAfford() ? look.background =  "#361e1e" : look.background = "#455541"
                 if (!player.anl.clearedRooms.roomF) {look.background = "black";look.borderColor = "#3d4d39"}
                 return look
             },
@@ -773,7 +774,7 @@ addLayer("anl", {
             },
             style() {
                 let look = {borderRadius: "15px", width: "120px", height: "120px", color: "white", border: "3px solid rgba(0,0,0,0.5)", fontSize: "9px", margin: "2px", borderRadius: "15px",}
-                getBuyableAmount(this.layer, this.id).gte(this.purchaseLimit()) ? look.background = "#77bf5f" : !this.canAfford() ? look.background =  "#bf8f8f" : look.background = "#455541"
+                getBuyableAmount(this.layer, this.id).gte(this.purchaseLimit()) ? look.background = "#1a3b0f" : !this.canAfford() ? look.background =  "#361e1e" : look.background = "#455541"
                 if (!player.anl.clearedRooms.roomG) {look.background = "black";look.borderColor = "#3d4d39"}
                 return look
             },
@@ -801,7 +802,7 @@ addLayer("anl", {
             },
             style() {
                 let look = {borderRadius: "15px", width: "120px", height: "120px", color: "white", border: "3px solid rgba(0,0,0,0.5)", fontSize: "9px", margin: "2px", borderRadius: "15px",}
-                getBuyableAmount(this.layer, this.id).gte(this.purchaseLimit()) ? look.background = "#77bf5f" : !this.canAfford() ? look.background =  "#bf8f8f" : look.background = "#455541"
+                getBuyableAmount(this.layer, this.id).gte(this.purchaseLimit()) ? look.background = "#1a3b0f" : !this.canAfford() ? look.background =  "#361e1e" : look.background = "#455541"
                 if (!player.anl.clearedRooms.roomH) {look.background = "black";look.borderColor = "#3d4d39"}
                 return look
             },
@@ -829,7 +830,7 @@ addLayer("anl", {
             },
             style() {
                 let look = {borderRadius: "15px", width: "120px", height: "120px", color: "white", border: "3px solid rgba(0,0,0,0.5)", fontSize: "9px", margin: "2px", borderRadius: "15px",}
-                getBuyableAmount(this.layer, this.id).gte(this.purchaseLimit()) ? look.background = "#77bf5f" : !this.canAfford() ? look.background =  "#bf8f8f" : look.background = "#455541"
+                getBuyableAmount(this.layer, this.id).gte(this.purchaseLimit()) ? look.background = "#1a3b0f" : !this.canAfford() ? look.background =  "#361e1e" : look.background = "#455541"
                 if (!player.anl.clearedRooms.roomH) {look.background = "black";look.borderColor = "#3d4d39"}
                 return look
             },
@@ -1420,9 +1421,9 @@ addLayer("anl", {
                 content: [
                     ["blank", "25px"],
                     ["style-row", [
-                    ["theme-scroll-row", [
-                                ["row-tree", universes.BH.treeL],
-                    ], () => {return layerShown("roomTemple") ? {width: "891px", height: "260px", background: "radial-gradient(#113, black)", border: "3px solid #226", borderRadius: "25px 25px 0px 0px", padding: "5px"} : {width: "891px", height: "260px", background: "linear-gradient(180deg, #10220c 0%, #1f240f 100%)", border: "3px solid #606e2f", borderRadius: "25px 25px 0px 0px", padding: "5px"}}],
+                        ["theme-scroll-row", [
+                            ["row-tree", universes.BH.treeL],
+                        ], () => {return layerShown("roomTemple") ? {width: "891px", height: "260px", background: "radial-gradient(#113b, #000b)", border: "3px solid #226", borderRadius: "25px 25px 0px 0px", padding: "5px"} : {width: "891px", height: "260px", background: "linear-gradient(180deg, #10220cbb 0%, #1f240fbb 100%)", border: "3px solid #606e2f", borderRadius: "25px 25px 0px 0px", padding: "5px"}}],
                     ], {width: "891px", height: "260px",borderRadius: "25px 25px 0px 0px", padding: "5px"}],
                     ["buttonless-microtabs", "stages", {borderWidth: "0"}],
                 ]

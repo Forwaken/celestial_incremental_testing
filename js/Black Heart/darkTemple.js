@@ -1867,7 +1867,7 @@ addLayer("darkTemple", {
                                         str = str + "<br>"
                                     }
                                     if (player.darkTemple.celStageCurMult.gt(1) || futureEffects.clc) {
-                                        str = str + "x" + formatShortSimple(player.darkTemple.celStageCurMult) + " <div style='display:inline-block;font-size:10px'>Celestial<br>Stage SPVs</div>"
+                                        str = str + "x" + formatShortSimple(player.darkTemple.celStageCurMult) + " <div style='display:inline-block;font-size:10px'>Artificial<br>Celestial SPVs</div>"
                                         if (futureEffects.clc) str = str + " <small style='color:#88f'>(+" + formatShortSimple(futureEffects.clc) + ")</small>"
                                         str = str + "<br>"
                                     }

@@ -4981,8 +4981,10 @@ addLayer("bh", {
                     ["bar", "timer"],
                     ["row", [
                         ["column", [
-                                    ["row", [["raw-html", () => {return player.bh.characterData["creation"].used || player.bh.characterData["nox"].used ? "You have <h3>" + format(player.creation.incrementalEnergy) + "</h3> incremental energy." : ""}, {color: "#c9acff", fontSize: "18px", fontFamily: "monospace"}]]],
-                                    ["row", [["raw-html", () => {return player.creation.incrementalEnergy.gte(player.creation.softcapStart) ? "After " + format(player.creation.softcapStart) + " incremental energy, gain is divided by /" + format(player.creation.softcap) + "." : ""}, {color: "red", fontSize: "12px", fontFamily: "monospace"}]]],
+                            ["style-column", [
+                                ["raw-html", () => {return player.bh.characterData["creation"].used || player.bh.characterData["nox"].used ? "You have <h3>" + format(player.creation.incrementalEnergy) + "</h3> incremental energy." : ""}, {color: "#c9acff", fontSize: "18px", fontFamily: "monospace"}],
+                                ["raw-html", () => {return player.creation.incrementalEnergy.gte(player.creation.softcapStart) ? "After " + format(player.creation.softcapStart) + " incremental energy, gain is divided by /" + format(player.creation.softcap) + "." : "<div style='height:12px'></div>"}, {color: "red", fontSize: "12px", fontFamily: "monospace"}],
+                            ], () => {return player.bh.characterData["creation"].used || player.bh.characterData["nox"].used ? {width: "400px", height: "35px", lineHeight: "0.9"} : {display: "none !important"}}],
                             ["row", [
                                 ["style-column", [
                                     ["clickable", "C0-Icon"], 

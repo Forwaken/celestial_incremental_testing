@@ -127,7 +127,7 @@ BHA.general_scream = {
     description(char) {
         let effect = new Decimal(0.5).add(player.bh.skillData["general_scream"].level.mul(0.1))
         if (player.alephsChamber.milestone[25] >= 2) effect = effect.mul(Decimal.div(char.potency.add(100), 100))
-        return "Taunt damage and buffs towards yourself and give yourself " + formatSimple(effect, 2) + " regen for 10 seconds"
+        return "Taunt damage towards yourself and give yourself " + formatSimple(effect, 2) + " regen for 10 seconds"
     },
     passiveText() {return "+" + formatSimple(player.bh.skillData["general_scream"].maxLevel.div(40), 2) + " RGN"},
     char: "general",
@@ -977,8 +977,9 @@ BHA.eclipse_syzygy = {
         let effect = new Decimal(25).add(player.bh.skillData["eclipse_syzygy"].level.mul(5))
         if (player.bh.flipside) effect = new Decimal(10).add(player.bh.skillData["eclipse_syzygy"].level.mul(3))
         if (player.alephsChamber.milestone[25] >= 2) effect = effect.mul(Decimal.div(char.potency.add(100), 100))
+        if (player.bh.flipside) return "Slow down time by " + formatSimple(effect) + "%, and increase eclipse's damage by +" + formatSimple(effect.mul(2.5)) + "%"
         if (hasUpgrade("sma", 227)) return "Speed up time by +" + formatSimple(effect) + "%, and increase eclipse's agility by +" + formatSimple(effect) + "%"
-        return player.bh.flipside ? "Slow down time by " + formatSimple(effect) + "%, and increase eclipse's damage by +" + formatSimple(effect.mul(2.5)) + "%" : "Speed up time by +" + formatSimple(effect) + "%"
+        return "Speed up time by +" + formatSimple(effect) + "%"
     },
     passiveText() {return "+" + formatSimple(player.bh.skillData["eclipse_syzygy"].maxLevel.div(2)) + " AGI"},
     char: "eclipse",
@@ -1006,7 +1007,6 @@ BHA.eclipse_syzygy = {
             borderColor: "#f1cd6a",
         } : {
             background: "#b68c18",
-    
         }
     },
     cooldown: new Decimal(Infinity),
@@ -1021,9 +1021,9 @@ BHA.eclipse_flipside = {
     passiveText() {return "+" + formatSimple(player.bh.skillData["eclipse_flipside"].maxLevel.div(5)) + " AGI"},
     char: "eclipse",
     spCost: new Decimal(18),
-    curCostBase: new Decimal(250),
-    curCostScale: new Decimal(3),
-    currency: "paragonShards",
+    curCostBase: new Decimal(1000),
+    curCostScale: new Decimal(10),
+    currency: "eclipseShards",
     unlocked() {return player.anl.clearedRooms.roomTemple},
     instant: true,
     type: "function",

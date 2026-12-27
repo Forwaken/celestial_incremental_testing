@@ -540,7 +540,7 @@
                     setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(max))
                 }
             },
-            style: { width: '275px', height: '150px', background: "#55142a"}
+            style: { width: '275px', height: '150px', background: "#55142a", color: "white"}
         },
         26: {
             costBase() { return new Decimal(1e85) },
