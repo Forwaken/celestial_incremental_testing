@@ -4390,10 +4390,10 @@ BHB.greenSpearRain = {
                     ctx.rotate(b.angle);
                     // Blue spears pulse white when in parry range (visual cue to press key/click)
                     const parryPulse = b.blue && b._inParryRange && (Math.floor(Date.now() / 80) % 2 === 0);
-                    const shaftColor  = b.yellow ? "#ff0"               : b.red ? "#f44"            : b.blue ? (parryPulse ? "#fff" : "#44f")  : "#0f0";
-                    const shaftFade   = b.yellow ? "rgba(255,255,0,0)"  : b.red ? "rgba(255,40,40,0)": b.blue ? (parryPulse ? "rgba(255,255,255,0)" : "rgba(40,40,255,0)") : "rgba(0,255,80,0)";
-                    const tipColor    = b.yellow ? "#ffe566"             : b.red ? "#f88"            : b.blue ? (parryPulse ? "#fff" : "#88f")  : "#4f4";
-                    const glowColor   = b.yellow ? "#ffcc00"             : b.red ? "#f44"            : b.blue ? (parryPulse ? "#fff" : "#44f")  : "#0f0";
+                    const shaftColor  = b.yellow && b._yellowState == "approaching" ? "#ff0"              : b.yellow ? "#bf0"              : b.red ? "#f44"            : b.blue ? (parryPulse ? "#fff" : "#44f")  : "#0f0";
+                    const shaftFade   = b.yellow && b._yellowState == "approaching" ? "rgba(255,255,0,0)" : b.yellow ? "rgba(195,255,0,0)" : b.red ? "rgba(255,40,40,0)": b.blue ? (parryPulse ? "rgba(255,255,255,0)" : "rgba(40,40,255,0)") : "rgba(0,255,80,0)";
+                    const tipColor    = b.yellow && b._yellowState == "approaching" ? "#ffe566"           : b.yellow ? "#bbe566"           : b.red ? "#f88"            : b.blue ? (parryPulse ? "#fff" : "#88f")  : "#4f4";
+                    const glowColor   = b.yellow && b._yellowState == "approaching" ? "#ffcc00"           : b.yellow ? "#bbcc00"           : b.red ? "#f44"            : b.blue ? (parryPulse ? "#fff" : "#44f")  : "#0f0";
                     const grad = ctx.createLinearGradient(-b.r * 0.5, 0, b.r * 0.5, 0);
                     grad.addColorStop(0,   shaftFade);
                     grad.addColorStop(0.3, shaftColor);
@@ -4586,10 +4586,10 @@ BHB.greenSpearChoreography = {
                     ctx.rotate(b.angle);
                     // Blue spears pulse white when in parry range (visual cue to press key/click)
                     const parryPulse = b.blue && b._inParryRange && (Math.floor(Date.now() / 80) % 2 === 0);
-                    const shaftColor  = b.yellow ? "#ff0"               : b.red ? "#f44"             : b.blue ? (parryPulse ? "#fff" : "#44f")  : "#0f0";
-                    const shaftFade   = b.yellow ? "rgba(255,255,0,0)"  : b.red ? "rgba(255,40,40,0)" : b.blue ? (parryPulse ? "rgba(255,255,255,0)" : "rgba(40,40,255,0)") : "rgba(0,255,80,0)";
-                    const tipColor    = b.yellow ? "#ffe566"             : b.red ? "#f88"             : b.blue ? (parryPulse ? "#fff" : "#88f")  : "#4f4";
-                    const glowColor   = b.yellow ? "#ffcc00"             : b.red ? "#f44"             : b.blue ? (parryPulse ? "#fff" : "#44f")  : "#0f0";
+                    const shaftColor  = b.yellow && b._yellowState == "approaching" ? "#ff0"              : b.yellow ? "#bf0"              : b.red ? "#f44"            : b.blue ? (parryPulse ? "#fff" : "#44f")  : "#0f0";
+                    const shaftFade   = b.yellow && b._yellowState == "approaching" ? "rgba(255,255,0,0)" : b.yellow ? "rgba(195,255,0,0)" : b.red ? "rgba(255,40,40,0)": b.blue ? (parryPulse ? "rgba(255,255,255,0)" : "rgba(40,40,255,0)") : "rgba(0,255,80,0)";
+                    const tipColor    = b.yellow && b._yellowState == "approaching" ? "#ffe566"           : b.yellow ? "#bbe566"           : b.red ? "#f88"            : b.blue ? (parryPulse ? "#fff" : "#88f")  : "#4f4";
+                    const glowColor   = b.yellow && b._yellowState == "approaching" ? "#ffcc00"           : b.yellow ? "#bbcc00"           : b.red ? "#f44"            : b.blue ? (parryPulse ? "#fff" : "#44f")  : "#0f0";
                     const grad = ctx.createLinearGradient(-b.r * 0.5, 0, b.r * 0.5, 0);
                     grad.addColorStop(0,   shaftFade);
                     grad.addColorStop(0.3, shaftColor);
@@ -4777,24 +4777,28 @@ BHB.yellowSpearRain = {
                     ctx.save();
                     ctx.translate(b.x, b.y);
                     ctx.rotate(b.angle);
+                    const shaftColor  = b._yellowState == "approaching" ? "#ff0"              : "#bf0"
+                    const shaftFade   = b._yellowState == "approaching" ? "rgba(255,255,0,0)" : "rgba(195,255,0,0)"
+                    const tipColor    = b._yellowState == "approaching" ? "#ffe566"           : "#bbe566"
+                    const glowColor   = b._yellowState == "approaching" ? "#ffcc00"           : "#bbcc00"
                     const grad = ctx.createLinearGradient(-b.r * 0.5, 0, b.r * 0.5, 0);
-                    grad.addColorStop(0,   "rgba(255,255,0,0)");
-                    grad.addColorStop(0.3, "#ff0");
+                    grad.addColorStop(0,   shaftFade);
+                    grad.addColorStop(0.3, shaftColor);
                     grad.addColorStop(1,   "#fff");
                     ctx.beginPath();
                     ctx.moveTo(-b.r * 0.5, 0);
                     ctx.lineTo( b.r * 0.4, 0);
                     ctx.lineWidth   = b.width;
                     ctx.strokeStyle = grad;
-                    if (!options.performanceMode) { ctx.shadowColor = "#ffcc00"; ctx.shadowBlur = 12; }
+                    if (!options.performanceMode) { ctx.shadowColor = glowColor; ctx.shadowBlur = 12; }
                     ctx.stroke();
                     ctx.beginPath();
                     ctx.moveTo(b.r * 0.65, 0);
                     ctx.lineTo(b.r * 0.3, -b.width * 0.7);
                     ctx.lineTo(b.r * 0.3,  b.width * 0.7);
                     ctx.closePath();
-                    ctx.fillStyle = "#ffe566";
-                    if (!options.performanceMode) { ctx.shadowColor = "#ffcc00"; ctx.shadowBlur = 16; }
+                    ctx.fillStyle = tipColor;
+                    if (!options.performanceMode) { ctx.shadowColor = glowColor; ctx.shadowBlur = 16; }
                     ctx.fill();
                     ctx.restore();
                 }
@@ -6700,11 +6704,13 @@ const BHB_AniciffoProjectiles = {
         ctx.rotate(b.angle);
 
         const isR = b.colorType === "red";
-        const isY = b.colorType === "yellow";
+        const isY = b.colorType === "yellow" && !b._yellowDeflected;
+        const isYD = b.colorType === "yellow" && b._yellowDeflected;
 
-        const shaftCol = isR ? "#f43f5e" : isY ? "#facc15" : "#22c55e";
-        const tipCol   = isR ? "#fda4af" : isY ? "#fef08a" : "#86efac";
-        const glowCol  = isR ? "#e11d48" : isY ? "#eab308" : "#16a34a";
+
+        const shaftCol = isR ? "#f43f5e" : isY ? "#facc15" : isYD ? "#bacc15" : "#22c55e";
+        const tipCol   = isR ? "#fda4af" : isY ? "#fef08a" : isYD ? "#bef08a" : "#86efac";
+        const glowCol  = isR ? "#e11d48" : isY ? "#eab308" : isYD ? "#aab308" : "#16a34a";
 
         // Shaft
         const shaftBack = -b.arrowLength * 0.5;
