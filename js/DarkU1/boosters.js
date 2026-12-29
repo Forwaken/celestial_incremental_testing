@@ -64,10 +64,14 @@
         if (getLevelableTier("pu", 208, true)) player.db.boosterReqRoot = player.db.boosterReqRoot.div(levelableEffect("pu", 208)[0])
         if (getLevelableTier("pu", 216, true)) player.db.boosterReqRoot = player.db.boosterReqRoot.div(levelableEffect("pu", 216)[0])
     
-        player.db.boosterBulk = player.du.points.pow(player.db.boosterReqRoot).add(1).div(1e8).mul(player.db.boosterReqDivisor).log(4).sub(player.db.boosters).max(0).floor();
-        if (player.db.boosters.add(player.db.boosterBulk).gte(3)) player.db.boosterBulk = player.du.points.pow(player.db.boosterReqRoot).add(1).div(1e10).mul(player.db.boosterReqDivisor).log(6).sub(1).root(1.25).add(1).sub(player.db.boosters).max(new Decimal(3).sub(player.db.boosters)).max(0).floor();
-        if (player.db.boosters.add(player.db.boosterBulk).gte(7)) player.db.boosterBulk = player.du.points.pow(player.db.boosterReqRoot).add(1).div(1e10).mul(player.db.boosterReqDivisor).log(9).sub(1).root(1.4).add(1).sub(player.db.boosters).max(new Decimal(7).sub(player.db.boosters)).max(0).floor();
-        if (player.db.boosters.add(player.db.boosterBulk).gte(100)) player.db.boosterBulk = player.du.points.pow(player.db.boosterReqRoot).root(player.db.boosters.sub(100).mul(0.05).add(1)).add(1).div(1e10).mul(player.db.boosterReqDivisor).log(9).sub(1).root(1.4).add(1).sub(player.db.boosters).max(new Decimal(7).sub(player.db.boosters)).max(0).floor();
+        player.db.boosterBulk = player.du.points.pow(player.db.boosterReqRoot).add(1).div(1e8).mul(player.db.boosterReqDivisor).log(4).sub(player.db.boosters).max(1).floor();
+        if (player.db.boosters.add(player.db.boosterBulk).gte(3)) player.db.boosterBulk = player.du.points.pow(player.db.boosterReqRoot).add(1).div(1e10).mul(player.db.boosterReqDivisor).log(6).sub(1).root(1.25).add(1).sub(player.db.boosters).max(new Decimal(3).sub(player.db.boosters)).max(1).floor();
+        if (player.db.boosters.add(player.db.boosterBulk).gte(7)) player.db.boosterBulk = player.du.points.pow(player.db.boosterReqRoot).add(1).div(1e10).mul(player.db.boosterReqDivisor).log(9).sub(1).root(1.4).add(1).sub(player.db.boosters).max(new Decimal(7).sub(player.db.boosters)).max(1).floor();
+        if (player.db.boosters.add(player.db.boosterBulk).gte(100)) {
+            // Cheap-out solution, but it *should* work
+            let preBulk = player.du.points.pow(player.db.boosterReqRoot).root(player.db.boosters.sub(100).mul(0.05).add(1)).add(1).div(1e10).mul(player.db.boosterReqDivisor).log(9).sub(1).root(1.4).add(1).sub(player.db.boosters).max(1).floor()
+            player.db.boosterBulk = player.du.points.pow(player.db.boosterReqRoot).root(player.db.boosters.add(preBulk).sub(100).mul(0.05).add(1)).add(1).div(1e10).mul(player.db.boosterReqDivisor).log(9).sub(1).root(1.4).add(1).sub(player.db.boosters).max(new Decimal(100).sub(player.db.boosters)).max(1).floor()
+        };
         if (!hasUpgrade("dv", 13)) player.db.boosterBulk = player.db.boosterBulk.min(1);
 
         player.db.boosterReq = player.db.boosterReq.div(player.db.boosterReqDivisor).root(player.db.boosterReqRoot)

@@ -256,9 +256,9 @@ addLayer("anl", {
                 } else if (random == 2) {
                     bulletHellGreen({"greenSpearRain": {spearPerSec: 1, spearSpeed: 4, spearLength: 80, spearWidth: 12, yellowChance: 1, fourDir: false}}, {width:500, height:500, duration:16})
                 } else if (random == 3) {
-                    bulletHellGreen({"greenSpearRain": {spearPerSec: 3, spearSpeed: 4, spearLength: 80, spearWidth: 12, redChance: 0.5, yellowChance: 0.2, noRepeatDir: true, fourDir: false}}, {width:500, height:500, duration:15})
+                    bulletHellGreen({"greenSpearRain": {spearPerSec: 3, spearSpeed: 4, spearLength: 80, spearWidth: 12, redChance: 0.5, yellowChance: 0.2, orbitSpeed: 0.1, noRepeatDir: true, fourDir: false}}, {width:500, height:500, duration:15})
                 } else if (random == 4) {
-                    bulletHellGreen({"greenSpearRain": {spearPerSec: 4, spearSpeed: 3, spearLength: 80, spearWidth: 12, noRepeatDir: true, fourDir: true}}, {width:500, height:500, duration:15})
+                    bulletHellGreen({"greenSpearRain": {spearPerSec: 2.5, spearSpeed: 3, spearLength: 80, spearWidth: 12, noRepeatDir: true, fourDir: true}}, {width:500, height:500, duration:15})
                 }
             }
         }
