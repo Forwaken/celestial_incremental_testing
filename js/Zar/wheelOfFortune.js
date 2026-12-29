@@ -29,7 +29,7 @@
         wheelPointsMult: new Decimal(1),
 
         autoSpin: false,
-        generateSpin: true,
+        generateSpin: false,
     }},
     automate() {
         if (hasUpgrade("car", 17))
@@ -134,7 +134,7 @@
             }
         }
         
-        if (player.wof.generateSpin) player.wof.wheelsSpinned = player.wof.wheelsSpinned.add(buyableEffect("sm", 112).mul(delta))
+        if (player.wof.generateSpin && player.sm.buyables[112].gte(1)) player.wof.wheelsSpinned = player.wof.wheelsSpinned.add(buyableEffect("sm", 112).mul(delta))
 
         player.wof.reductionCooldown = player.wof.reductionCooldown.sub(delta)
     },
