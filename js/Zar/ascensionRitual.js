@@ -2421,8 +2421,6 @@ class RitualArena extends SpaceArena {
 
                         player.cbs.inBattle = false
                         player.cbs.ritualSpiritActive = false
-
-                        if (player.tempPaused) pauseUniverseAll(["DS", "A2"], "unpause", true)
                     }
                 }
             }

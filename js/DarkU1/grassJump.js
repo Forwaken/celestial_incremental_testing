@@ -490,7 +490,6 @@ addLayer("dgj", {
         if(hasUpgrade("le", 202)) return true
         else return "ghost"
      },
-    deactivated() { return !player.sma.inStarmetalChallenge},
     hotkeys: [
         {
             key: "j", 

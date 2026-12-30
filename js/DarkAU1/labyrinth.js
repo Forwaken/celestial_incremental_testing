@@ -16,6 +16,7 @@
 addLayer("anl", {
     name: "Aniciffo's Labyrinth", // This is optional, only used in a few places, If absent it just uses the layer id.
     symbol: "<h4>L", // This appears on the layer's node. Default is the id with the first letter capitalized
+    universe: "AD1",
     row: 1,
     position: 0, // Horizontal position within a row. By default it uses the layer id and sorts in alphabetical order
     innerNodes: [["roomA",], ["roomB"], ["roomC", "roomTemple", "roomAlpha"], ["roomD", "roomBeta"], ["roomE"], ["roomF",],["roomG", "roomGamma"], ["roomH", "roomBoss"]],
@@ -274,7 +275,7 @@ addLayer("anl", {
             player.anl.selectedRoomDisplay = "???"
         }
 
-        if (player.universe == "U3" && player.sma.inStarmetalChallenge) {
+        if (player.universe == "U3" && player.realm == "dimensionalDark") {
             player.universe = "AD1" //lazy fix
         }
 
@@ -1950,8 +1951,7 @@ addLayer("anl", {
       //  ["raw-html", () => { return "You have <h3>" + format(player.ani.darkRadiation) + "</h3> dark radiation. (+" + format(player.ani.darkRadiationToGet) + "/" + formatTime(player.ani.timer.max) + ")" }, {color: "#ffffff", fontSize: "24px", fontFamily: "monospace"}],
         ["microtabs", "stuff", { 'border-width': '0px' }],
     ],
-    layerShown() { return player.sma.inStarmetalChallenge && hasMilestone("rar", 16) && hasMilestone("hor", 16)},
-    deactivated() { return !player.sma.inStarmetalChallenge},
+    layerShown() { return player.realm == "dimensionalDark" && hasMilestone("rar", 16) && hasMilestone("hor", 16)},
 })
 
 addLayer("anld", {

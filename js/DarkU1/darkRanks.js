@@ -512,7 +512,6 @@
         ["blank", "25px"],
     ],
     layerShown() { return hasUpgrade("le", 11) ? true : 'ghost'  },
-    deactivated() { return !player.sma.inStarmetalChallenge},
     hotkeys: [
         {
             key: "2", 

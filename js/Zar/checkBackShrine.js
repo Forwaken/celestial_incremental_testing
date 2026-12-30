@@ -202,8 +202,6 @@ addLayer("cbs", {
 
                 player.cbs.inBattle = false
                 player.cbs.ritualSpiritActive = false
-
-                if (player.tempPaused) pauseUniverseAll(["DS", "A2"], "unpause", true)
             },
             style: {width: "200px", minHeight: '100px', color: "white", border: "3px solid rgba(0,0,0,0.5)", borderRadius: "15px"},
         },
@@ -2070,5 +2068,5 @@ addLayer("cbs", {
         }],
         ["microtabs", "stuff", { 'border-width': '0px' }],
     ],
-    layerShown() { return player.startedGame == true && hasUpgrade("za", 19) && !player.sma.inStarmetalChallenge}
+    layerShown() { return player.startedGame == true && hasUpgrade("za", 19) && player.realm != "dimensionalDark"}
 })

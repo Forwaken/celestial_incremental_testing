@@ -422,7 +422,7 @@ var colors = {
 }
 function changeTheme() {
 	colors_theme = colors[options.theme || "default"];
-	if (!player.sma.inStarmetalChallenge && !options.themeDarken) {
+	if (player.realm != "dimensionalDark" && !options.themeDarken) {
 		document.body.style.setProperty('--regBorder', colors_theme["regBorder"]);
 		document.body.style.setProperty('--menuBackground', colors_theme["menuBackground"]);
 		document.body.style.setProperty('--layerBackground', colors_theme["layerBackground"]);

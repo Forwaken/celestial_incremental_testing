@@ -902,7 +902,6 @@ addLayer("bh", {
             player.bh.bulletHell = true
             if (!bulletHellNeo) {
                 player.subtabs["bh"]["stuff"] = "battle"
-                if (player.tempPaused) pauseUniverseAll(["BH"], "unpause", true)
                 player.universe = "U3"
                 options.fullscreen = false
                 player.bh.bulletHell = false
@@ -915,7 +914,7 @@ addLayer("bh", {
             player.bh.bulletHell = false
         }
 
-        if (BHS[player.bh.currentStage].darkExclusive && !player.sma.inStarmetalChallenge) {
+        if (BHS[player.bh.currentStage].darkExclusive && player.realm != "dimensionalDark") {
             bhAttack(new Decimal(1000), 3, 0, "allPlayer", "", "magic")
         }
 

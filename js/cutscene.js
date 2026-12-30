@@ -1912,7 +1912,7 @@
             background: "#000000",
             portrait: "resources/secret.png",
             music: "music/singularityWaltzPiano.mp3",
-            trigger() {return player.sma.inStarmetalChallenge},
+            trigger() {return player.realm == "dimensionalDark"},
             dialogue: [
                 { text: "You place scrap metal into the machine, and turn it on." },
                 { text: "The machine starts buzzing violently." },

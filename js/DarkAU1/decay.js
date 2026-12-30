@@ -1,6 +1,7 @@
 ﻿addLayer("dec", {
     name: "Decay", // This is optional, only used in a few places, If absent it just uses the layer id.
     symbol: "D",
+    universe: "AD1",
     row: 1,
     position: 0, // Horizontal position within a row. By default it uses the layer id and sorts in alphabetical order
     startData() { return {
@@ -1503,6 +1504,5 @@
         ["microtabs", "stuff", { 'border-width': '0px' }],
         ["blank", "25px"],
     ],
-    layerShown() { return player.sma.inStarmetalChallenge && hasUpgrade("ani", 26)},
-    deactivated() { return !player.sma.inStarmetalChallenge},
+    layerShown() { return player.realm == "dimensionalDark" && hasUpgrade("ani", 26)},
 })

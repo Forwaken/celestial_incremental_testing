@@ -1232,5 +1232,4 @@ addLayer("mme", {
         ["blank", "25px"],
     ],
     layerShown() { return hasUpgrade("mcu", 16) ? true : 'ghost' },
-    deactivated() { return !player.sma.inStarmetalChallenge},
 });

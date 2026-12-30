@@ -8,8 +8,6 @@ function shipBattleSkip(level = new Decimal(0), upgEffect = {}) {
         arena = new SpaceArena(1200, 600);
         arena.spawnArena();
         localStorage.setItem('arenaActive', 'true');
-
-        pauseUniverseAll(["U3", "A2", "SB", "DS", "D1"], "pause", true)
     } else {
         player.subtabs["bl"]['stuff'] = 'Battle'
 
@@ -247,7 +245,7 @@ const SB_AUTO_DATA = {//player.ir.shipBattleSaves[0].shipType = 8
 addLayer("ir", {
     name: "Iridite",
     symbol: "✦",
-    universe: "A2",
+    universe: "SB",
     row: 1,
     position: 0,
     innerLayer() {return player.subtabs["ir"]["stages"]},

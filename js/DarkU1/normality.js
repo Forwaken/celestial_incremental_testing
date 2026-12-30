@@ -377,7 +377,6 @@
         if(hasUpgrade("le", 23)) return true
         else return "ghost"
      },
-    deactivated() { return !player.sma.inStarmetalChallenge},
     hotkeys: [
         {
             key: "n", 

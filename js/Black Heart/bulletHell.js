@@ -71,7 +71,6 @@ function bulletHellOld(actions, values = {}, exitAction = () => {}) {
     if (player.subtabs["bh"]["stuff"] != "bullet") {
         if (player.bh.celestialite.health.lte(0)) return
         player.subtabs["bh"]["stuff"] = "bullet";
-        pauseUniverseAll(["BH"], "pause", true)
         options.fullscreen = true
     }
 
@@ -895,7 +894,6 @@ window.bhAttack = function(damage, index = 3, slot = 0, target = "randomPlayer",
         bhState.active = false;
         info.active = false;
         player.subtabs["bh"]["stuff"] = nextStuff;
-        pauseUniverseAll(["BH"], "unpause", true)
         player.universe = "U3"
         options.fullscreen = info.full;
         if (dealTimeoutDamage && info.timed) bhAttack(Decimal.mul(player.bh.celestialite.damage, 3), 3, 0, "allPlayer")
@@ -1847,7 +1845,6 @@ if (storedInfo && storedInfo != "") {
             setTimeout(() => {
                 if (storedInfo.exitAction) storedInfo.exitAction()
                 player.subtabs["bh"]["stuff"] = "battle";
-                if (player.tempPaused) pauseUniverseAll(["BH"], "unpause", true)
                 player.universe = "U3"
                 bhState.active = false;
                 options.fullscreen = bhState.full;
@@ -1862,7 +1859,6 @@ if (storedInfo && storedInfo != "") {
             if (player && player.subtabs && player.subtabs["bh"]["stuff"] == "bullet") {
                 if (storedInfo.exitAction) storedInfo.exitAction()
                 player.subtabs["bh"]["stuff"] = "battle";
-                if (player.tempPaused) pauseUniverseAll(["BH"], "unpause", true)
                 player.universe = "U3"
                 if (player.bh && player.bh.currentStage && player.bh.currentStage !== "none") {
                     bhState.active = false;

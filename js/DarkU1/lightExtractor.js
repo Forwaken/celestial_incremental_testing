@@ -71,7 +71,7 @@
     update(delta) {
         let onepersec = new Decimal(1)
         
-        if (player.sma.inStarmetalChallenge) {
+        if (player.realm == "dimensionalDark") {
             player.le.timeSinceEnter = player.le.timeSinceEnter.add(delta)
             player.le.timeSinceReset = player.le.timeSinceReset.add(delta)
         }
@@ -189,7 +189,6 @@
             player.le.starmetalAlloyToGet = player.le.starmetalAlloyToGet.add(player.le.starmetalAlloyToGetToGet)
         }
         if (player.sme.autoLeaveToggle && player.le.starmetalAlloyToGetTrue.gte(player.sme.leaveAmount) && !player.pet.legPetTimers[0].active) {
-            if (player.tempPaused) pauseUniverseAll(["D1", "AD1", "DA", "A2", "SB", "BH"], "unpause", true)
             player.sb.storedSpaceEnergy = player.sb.storedSpaceEnergy.add(player.ds.storedSpaceEnergyToGet)
             player.prj.storedTimeCapsules = player.prj.storedTimeCapsules.add(player.dt.storedToGet)
             if (!hasAchievement("achievements", 1204) && player.dt.storedToGet.gte(1)) completeAchievement("achievements", 1204);
@@ -210,7 +209,7 @@
 
             player.pu.storedSelections = new Decimal(1)
 
-            player.sma.inStarmetalChallenge = false
+            player.realm = "dimensional"
             player.universe = "U3"
             player.tab = "sma"
             player.subtabs.pu["stuff"] = "Collection"
@@ -282,7 +281,6 @@
             canClick() { return player.le.starmetalAlloyToGet.gte(1) },
             unlocked() { return true },
             onClick() {
-                if (player.tempPaused) pauseUniverseAll(["D1", "AD1", "DA", "A2", "SB", "BH"], "unpause", true)
                 player.sb.storedSpaceEnergy = player.sb.storedSpaceEnergy.add(player.ds.storedSpaceEnergyToGet)
 
                 player.sma.starmetalAlloy = player.sma.starmetalAlloy.add(player.le.starmetalAlloyToGetTrue.mul(10).floor().div(10))
@@ -301,7 +299,7 @@
 
                 player.pu.storedSelections = new Decimal(1)
 
-                player.sma.inStarmetalChallenge = false
+                player.realm = "dimensional"
                 player.universe = "U3"
                 player.tab = "sma"
                 player.subtabs.pu["stuff"] = "Collection"
@@ -348,7 +346,6 @@
             canClick() { return player.le.eclipseShardsToGet.gte(1) },
             unlocked() { return true },
             onClick() {
-                if (player.tempPaused) pauseUniverseAll(["D1", "AD1", "DA", "A2", "SB", "BH"], "unpause", true)
                 player.prj.storedTimeCapsules = player.prj.storedTimeCapsules.add(player.dt.storedToGet)
                 if (!hasAchievement("achievements", 1204) && player.dt.storedToGet.gte(1)) completeAchievement("achievements", 1204);
                 if (!hasAchievement("achievements", 1206) && player.dt.storedToGet.gte(7)) completeAchievement("achievements", 1206);
@@ -370,7 +367,7 @@
 
                 player.pu.storedSelections = new Decimal(1)
 
-                player.sma.inStarmetalChallenge = false
+                player.realm = "dimensional"
                 player.universe = "U3"
                 player.tab = "sma"
                 player.subtabs.pu["stuff"] = "Collection"
@@ -1397,8 +1394,7 @@
         ["microtabs", "stuff", { 'border-width': '0px' }],
         ["blank", "25px"],
     ],
-    layerShown() { return player.sma.inStarmetalChallenge },
-    deactivated() { return !player.sma.inStarmetalChallenge},
+    layerShown() { return player.realm == "dimensionalDark" },
     hotkeys: [
         {
             key: "x", 

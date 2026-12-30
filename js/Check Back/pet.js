@@ -1155,13 +1155,11 @@ addLayer("pet", {
             if (!hasUpgrade("sma", 15)) player.pu.storedSelections = new Decimal(0)
             if (hasUpgrade("sma", 15)) player.pu.storedSelections = new Decimal(1)
 
-            player.sma.inStarmetalChallenge = false
+            player.realm = "dimensional"
             player.universe = "U3"
             player.tab = "sma"
             player.subtabs.pu["stuff"] = "Collection"
             changeTheme()
-
-            if (player.tempPaused) pauseUniverseAll(["D1", "DA", "U3", "A2", "DS", "SB"], "unpause", true)
 
             layers.pu.generateSelection();
         }
@@ -1440,7 +1438,7 @@ addLayer("pet", {
                 player.pet.legPetTimers[0].current = player.pet.legPetTimers[0].max
                 player.pet.legPetTimers[0].active
 
-                player.sma.inStarmetalChallenge = true
+                player.realm = "dimensionalDark"
                 player.universe = "D1"
                 player.tab = "le"
                 changeTheme()
@@ -1450,7 +1448,6 @@ addLayer("pet", {
 
                 player.subtabs.le["stuff"] = "Shards"
                 player.subtabs.pu["stuff"] = "Selection"
-                pauseUniverseAll(["D1", "DA", "U3", "A2", "DS", "SB"], "pause", true)
             },
             style() {
                 let look = {width: '125px', minHeight: '40px', borderRadius: '0px', fontSize: '8px'}

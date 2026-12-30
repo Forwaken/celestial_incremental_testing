@@ -73,7 +73,7 @@ addLayer("mse", {
         player.mse.kiPerSec = player.mse.kiPerSec.pow(buyableEffect("mcl", 13))
 
         player.mse.kiPerSec = player.mse.kiPerSec.mul(player.mcu.tickspeed)
-        if (player.sma.inStarmetalChallenge && player.dotf.miasmata) player.mse.ki = player.mse.ki.add(player.mse.kiPerSec.mul(delta))
+        if (player.realm == "dimensionalDark" && player.dotf.miasmata) player.mse.ki = player.mse.ki.add(player.mse.kiPerSec.mul(delta))
         if (player.mse.ki.gt(player.mse.highestKi)) player.mse.highestKi = player.mse.ki
 
         // ENERGY GAINS (MAKE SURE TO UPDATE IN RESET CHECK ALSO)
@@ -3165,6 +3165,5 @@ addLayer("mse", {
         ], {width: "800px", height: "37px", background: "#87d2d044", border: "3px solid #5ab28c", borderRadius: "0 0 20px 20px", marginTop: "-3px"}],
         ["blank", "25px"],
     ],
-    layerShown() { return player.sma.inStarmetalChallenge },
-    deactivated() { return !player.sma.inStarmetalChallenge},
+    layerShown() { return player.realm == "dimensionalDark" },
 });

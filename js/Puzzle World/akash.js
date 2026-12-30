@@ -165,7 +165,7 @@ addLayer("ak", {
                 ["raw-html", function () { return "You have <h3>" + format(player.ak.puzzlePoints) + "</h3> puzzle points. (+" + format(player.ak.puzzlePointsPerSecond) + "/s)" }, { "color": "white", "font-size": "24px", "font-family": "monospace" }],
         ["microtabs", "stuff", { 'border-width': '0px' }],
     ],
-    layerShown() { return player.startedGame == true && !player.sma.inStarmetalChallenge},
+    layerShown() { return player.startedGame == true && player.realm != "dimensionalDark"},
 })
 
 function logPrintOne(line) {

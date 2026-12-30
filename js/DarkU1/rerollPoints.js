@@ -293,7 +293,6 @@
         ["blank", "25px"],
     ],
     layerShown() { return getLevelableTier("pu", 402, true) },
-    deactivated() { return !player.sma.inStarmetalChallenge},
     hotkeys: [
         {
             key: "r", 

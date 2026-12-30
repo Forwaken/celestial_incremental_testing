@@ -1,6 +1,7 @@
 ﻿addLayer("ani", {
     name: "Aniciffo, the Celestial of Radioactivity", // This is optional, only used in a few places, If absent it just uses the layer id.
     symbol: "<img src='resources/radiation/whiteRadiation.png' style='width:calc(60%);height:calc(60%);margin:-12.5%'></img>",
+    universe: "AD1",
     row: 1,
     position: 0, // Horizontal position within a row. By default it uses the layer id and sorts in alphabetical order
     startData() { return {
@@ -1433,8 +1434,7 @@
         ["microtabs", "stuff", { 'border-width': '0px' }],
         ["blank", "25px"],
     ],
-    layerShown() { return player.sma.inStarmetalChallenge && getLevelableTier("pu", 403, true)},
-    deactivated() { return false},
+    layerShown() { return player.realm == "dimensionalDark" && getLevelableTier("pu", 403, true)},
 })
 const darkRadiation = {
     image: "resources/radiation/darkRadiation.png",

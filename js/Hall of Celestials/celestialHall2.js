@@ -127,5 +127,5 @@
         ["buttonless-microtabs", "stuff", { 'border-width': '0px' }],
         ["blank", "25px"],
     ],
-    layerShown() { return player.startedGame && player.anl.aniciffoDefeated && !player.sma.inStarmetalChallenge}
+    layerShown() { return player.startedGame && player.anl.aniciffoDefeated && player.realm != "dimensionalDark"}
 })

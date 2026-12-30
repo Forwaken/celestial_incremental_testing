@@ -127,7 +127,7 @@ addLayer("sme", {
             },
             style() {
                 let look = {width: "131px", minHeight: "97px", fontSize: "12px", color: "white", border: "3px solid rgba(0,0,0,0.3)", borderRadius: "0 0 0 12px"}
-                if (player.sma.inStarmetalChallenge) {
+                if (player.realm == "dimensionalDark") {
                     if (player.sme.starmetalResetToggle) {look.backgroundColor = "#2c3451"} else {look.backgroundColor = "#21273d"}
                 } else {
                     if (player.sme.starmetalResetToggle) {look.backgroundColor = "#6a3075"} else {look.backgroundColor = "#54265e"}
@@ -144,7 +144,7 @@ addLayer("sme", {
             },
             style() {
                 let look = {width: "131px", minHeight: "97px", fontSize: "12px", color: "white", border: "3px solid rgba(0,0,0,0.3)", borderRadius: "0px"}
-                if (player.sma.inStarmetalChallenge) {
+                if (player.realm == "dimensionalDark") {
                     if (player.sme.autoLeaveToggle) {look.backgroundColor = "#2c3451"} else {look.backgroundColor = "#21273d"}
                 } else {
                     if (player.sme.autoLeaveToggle) {look.backgroundColor = "#6a3075"} else {look.backgroundColor = "#54265e"}
@@ -161,7 +161,7 @@ addLayer("sme", {
             },
             style() {
                 let look = {width: "131px", minHeight: "97px", fontSize: "12px", color: "white", border: "3px solid rgba(0,0,0,0.3)", borderRadius: "0 0 12px 0"}
-                if (player.sma.inStarmetalChallenge) {
+                if (player.realm == "dimensionalDark") {
                     if (player.sme.autoEnterToggle) {look.backgroundColor = "#2c3451"} else {look.backgroundColor = "#21273d"}
                 } else {
                     if (player.sme.autoEnterToggle) {look.backgroundColor = "#6a3075"} else {look.backgroundColor = "#54265e"}

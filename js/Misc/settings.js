@@ -330,7 +330,7 @@ addLayer("settings", {
             },
             style() {
                 let look = {width: '100px', minHeight: '45px', color: "white", borderRadius: '0'}
-                if (!player.sma.inStarmetalChallenge && !options.themeDarken) {
+                if (player.realm != "dimensionalDark" && !options.themeDarken) {
                     if (this.canClick()) {
                         look.background = colors["default"].miscButton;look.border = "3px solid " + colors["default"].miscButtonDisable
                     } else {
@@ -357,7 +357,7 @@ addLayer("settings", {
             },
             style() {
                 let look = {width: '100px', minHeight: '45px', color: "white", borderRadius: '0'}
-                if (!player.sma.inStarmetalChallenge && !options.themeDarken) {
+                if (player.realm != "dimensionalDark" && !options.themeDarken) {
                     if (this.canClick()) {
                         look.background = colors["bright"].miscButton;look.border = "3px solid " + colors["bright"].miscButtonDisable
                     } else {
@@ -384,7 +384,7 @@ addLayer("settings", {
             },
             style() {
                 let look = {width: '100px', minHeight: '45px', color: "white", borderRadius: '0'}
-                if (!player.sma.inStarmetalChallenge && !options.themeDarken) {
+                if (player.realm != "dimensionalDark" && !options.themeDarken) {
                     if (this.canClick()) {
                         look.background = colors["dark"].miscButton;look.border = "3px solid " + colors["dark"].miscButtonDisable
                     } else {
@@ -412,7 +412,7 @@ addLayer("settings", {
             },
             style() {
                 let look = {width: '100px', minHeight: '45px', color: "white", borderRadius: '0'}
-                if (!player.sma.inStarmetalChallenge && !options.themeDarken) {
+                if (player.realm != "dimensionalDark" && !options.themeDarken) {
                     if (this.canClick()) {
                         look.background = colors["wood"].miscButton;look.border = "3px solid " + colors["wood"].miscButtonDisable
                     } else {
@@ -440,7 +440,7 @@ addLayer("settings", {
             },
             style() {
                 let look = {width: '100px', minHeight: '45px', color: "white", borderRadius: '0'}
-                if (!player.sma.inStarmetalChallenge && !options.themeDarken) {
+                if (player.realm != "dimensionalDark" && !options.themeDarken) {
                     if (this.canClick()) {
                         look.background = colors["gold"].miscButton;look.border = "3px solid " + colors["gold"].miscButtonDisable
                     } else {
@@ -468,7 +468,7 @@ addLayer("settings", {
             },
             style() {
                 let look = {width: '100px', minHeight: '45px', color: "white", borderRadius: '0'}
-                if (!player.sma.inStarmetalChallenge && !options.themeDarken) {
+                if (player.realm != "dimensionalDark" && !options.themeDarken) {
                     if (this.canClick()) {
                         look.background = colors["silver"].miscButton;look.border = "3px solid " + colors["silver"].miscButtonDisable
                     } else {
@@ -496,7 +496,7 @@ addLayer("settings", {
             },
             style() {
                 let look = {width: '100px', minHeight: '45px', color: "white", borderRadius: '0'}
-                if (!player.sma.inStarmetalChallenge && !options.themeDarken) {
+                if (player.realm != "dimensionalDark" && !options.themeDarken) {
                     if (this.canClick()) {
                         look.background = colors["moss"].miscButton;look.border = "3px solid " + colors["moss"].miscButtonDisable
                     } else {
@@ -524,7 +524,7 @@ addLayer("settings", {
             },
             style() {
                 let look = {width: '100px', minHeight: '45px', color: "white", borderRadius: '0'}
-                if (!player.sma.inStarmetalChallenge && !options.themeDarken) {
+                if (player.realm != "dimensionalDark" && !options.themeDarken) {
                     if (this.canClick()) {
                         look.background = colors["coral"].miscButton;look.border = "3px solid " + colors["coral"].miscButtonDisable
                     } else {
@@ -552,7 +552,7 @@ addLayer("settings", {
             },
             style() {
                 let look = {width: '100px', minHeight: '45px', color: "white", borderRadius: '0'}
-                if (!player.sma.inStarmetalChallenge && !options.themeDarken) {
+                if (player.realm != "dimensionalDark" && !options.themeDarken) {
                     if (this.canClick()) {
                         look.background = colors["midnight"].miscButton;look.border = "3px solid " + colors["midnight"].miscButtonDisable
                     } else {
@@ -580,7 +580,7 @@ addLayer("settings", {
             },
             style() {
                 let look = {width: '100px', minHeight: '45px', color: "white", borderRadius: '0'}
-                if (!player.sma.inStarmetalChallenge && !options.themeDarken) {
+                if (player.realm != "dimensionalDark" && !options.themeDarken) {
                     if (this.canClick()) {
                         look.background = colors["teal"].miscButton;look.border = "3px solid " + colors["teal"].miscButtonDisable
                     } else {
@@ -608,7 +608,7 @@ addLayer("settings", {
             },
             style() {
                 let look = {width: '100px', minHeight: '45px', color: "white", borderRadius: '0'}
-                if (!player.sma.inStarmetalChallenge && !options.themeDarken) {
+                if (player.realm != "dimensionalDark" && !options.themeDarken) {
                     if (this.canClick()) {
                         look.background = colors["blossom"].miscButton;look.border = "3px solid " + colors["blossom"].miscButtonDisable
                     } else {
@@ -636,7 +636,7 @@ addLayer("settings", {
             },
             style() {
                 let look = {width: '100px', minHeight: '45px', color: "white", borderRadius: '0'}
-                if (!player.sma.inStarmetalChallenge && !options.themeDarken) {
+                if (player.realm != "dimensionalDark" && !options.themeDarken) {
                     if (this.canClick()) {
                         look.background = colors["miasma"].miscButton;look.border = "3px solid " + colors["miasma"].miscButtonDisable
                     } else {

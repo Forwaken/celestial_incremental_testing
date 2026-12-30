@@ -1,6 +1,7 @@
 ﻿addLayer("mr", {
     name: "Mind Radiation", // This is optional, only used in a few places, If absent it just uses the layer id.
     symbol: "<img src='resources/radiation/mind.png' style='width:calc(80% - 3px);height:calc(80% - 3px);margin:10%'></img>",
+    universe: "AD1",
     row: 1,
     position: 0, // Horizontal position within a row. By default it uses the layer id and sorts in alphabetical order
     startData() { return {
@@ -303,8 +304,7 @@
         ["microtabs", "stuff", { 'border-width': '0px' }],
         ["blank", "25px"],
     ],
-    layerShown() { return player.sma.inStarmetalChallenge && hasUpgrade("ani", 24)},
-    deactivated() { return !player.sma.inStarmetalChallenge},
+    layerShown() { return player.realm == "dimensionalDark" && hasUpgrade("ani", 24)},
 })
 const mindRadiation = {
     image: "resources/radiation/mind.png",

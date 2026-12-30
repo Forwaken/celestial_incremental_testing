@@ -35,5 +35,4 @@ addLayer("mwa", {
         ["blank", "25px"],
     ],
     layerShown() { return player.mse.buyables["mse", "gen7"].gt(0) },
-    deactivated() { return !player.sma.inStarmetalChallenge},
 });

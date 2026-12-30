@@ -243,5 +243,5 @@ addLayer("h", {
         ["blank", "10px"],
         ["blank", "15px"],
     ],
-    layerShown() { return player.startedGame == true && (inChallenge("ip", 13) || player.po.hex || hasUpgrade("s", 18)) && !player.cp.cantepocalypseActive && !player.sma.inStarmetalChallenge}
+    layerShown() { return player.startedGame == true && (inChallenge("ip", 13) || player.po.hex || hasUpgrade("s", 18)) && !player.cp.cantepocalypseActive && player.realm != "dimensionalDark"}
 })

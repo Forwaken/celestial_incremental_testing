@@ -844,7 +844,6 @@
     layerShown() {
         return hasUpgrade("le", 101) || player.dotf.penumbral ? true : 'ghost' 
     },
-    deactivated() { return !player.sma.inStarmetalChallenge},
     hotkeys: [
         {
             key: "b", 

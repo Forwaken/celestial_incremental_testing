@@ -721,7 +721,6 @@
         ["microtabs", "stuff", { 'border-width': '0px' }],
     ],
     layerShown() { return hasUpgrade("dn", 14) },
-    deactivated() { return !player.sma.inStarmetalChallenge},
     hotkeys: [
         {
             key: "s", 

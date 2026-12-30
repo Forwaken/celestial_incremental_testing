@@ -123,8 +123,9 @@ addUniverse("U1", {
         }
         return style
     },
-    unlocked() { return !player.startedGame || (!player.cp.cantepocalypseActive && !player.sma.inStarmetalChallenge)},
-    uniShown() { return !player.startedGame || (!player.cp.cantepocalypseActive && !player.sma.inStarmetalChallenge)},
+    unlocked() { return !player.startedGame || (!player.cp.cantepocalypseActive && player.realm == "dimensional")},
+    uniShown() { return !player.startedGame || (!player.cp.cantepocalypseActive && player.realm == "dimensional")},
+    disabled() { return player.realm != "dimensional" || player.ir.inBattle || (bulletHellNeo && bulletHellNeo.running)},
 })
 
 addUniverse("UA", {
@@ -144,9 +145,11 @@ addUniverse("UA", {
         }
         return style
     },
-    unlocked() { return player.startedGame && (inChallenge("ip", 13) || player.po.hex || hasUpgrade("s", 18)) && !player.cp.cantepocalypseActive && !player.sma.inStarmetalChallenge},
-    uniShown() { return player.startedGame && (inChallenge("ip", 13) || player.po.hex || hasUpgrade("s", 18)) && !player.cp.cantepocalypseActive && !player.sma.inStarmetalChallenge},
-    disabled() {return !player.startedGame || (!inChallenge("ip", 13) && !hasChallenge("ip", 13) && player.s.highestSingularityPoints.lte(0)) || player.cp.cantepocalypseActive},
+    unlocked() { return player.startedGame && (inChallenge("ip", 13) || player.po.hex || hasUpgrade("s", 18)) && !player.cp.cantepocalypseActive && player.realm == "dimensional"},
+    uniShown() { return player.startedGame && (inChallenge("ip", 13) || player.po.hex || hasUpgrade("s", 18)) && !player.cp.cantepocalypseActive && player.realm == "dimensional"},
+    disabled() {return !player.startedGame || (!inChallenge("ip", 13) && !hasChallenge("ip", 13) && player.s.highestSingularityPoints.lte(0)) || player.cp.cantepocalypseActive ||
+        player.realm != "dimensional" || player.ir.inBattle || (bulletHellNeo && bulletHellNeo.running)
+    },
 })
 
 addUniverse("U2", {
@@ -172,9 +175,10 @@ addUniverse("U2", {
         }
         return style
     },
-    unlocked() { return player.startedGame && player.in.unlockedInfinity && !player.cp.cantepocalypseActive && !player.sma.inStarmetalChallenge},
-    uniShown() { return player.startedGame && player.in.unlockedInfinity && !player.cp.cantepocalypseActive && !player.sma.inStarmetalChallenge},
-    disabled() {return !player.startedGame || (!player.in.unlockedInfinity && player.s.highestSingularityPoints.lte(0)) || player.cp.cantepocalypseActive},
+    unlocked() { return player.startedGame && player.in.unlockedInfinity && !player.cp.cantepocalypseActive && player.realm == "dimensional"},
+    uniShown() { return player.startedGame && player.in.unlockedInfinity && !player.cp.cantepocalypseActive && player.realm == "dimensional"},
+    disabled() {return !player.startedGame || (!player.in.unlockedInfinity && player.s.highestSingularityPoints.lte(0)) || player.cp.cantepocalypseActive ||
+        player.realm != "dimensional" || player.ir.inBattle || (bulletHellNeo && bulletHellNeo.running)},
 })
 
 addUniverse("A1", {
@@ -194,9 +198,10 @@ addUniverse("A1", {
         }
         return style
     },
-    unlocked() { return player.startedGame && (((player.ca.cantepocalypseUnlock && !player.s.highestSingularityPoints.gt(0)) || (player.s.highestSingularityPoints.gt(0) && hasUpgrade("bi", 28))) || hasMilestone("s", 18)) && !player.sma.inStarmetalChallenge},
-    uniShown() { return player.startedGame && (((player.ca.cantepocalypseUnlock && !player.s.highestSingularityPoints.gt(0)) || (player.s.highestSingularityPoints.gt(0) && hasUpgrade("bi", 28))) || hasMilestone("s", 18)) && !player.sma.inStarmetalChallenge},
-    disabled() {return (!player.startedGame || (!player.ca.cantepocalypseUnlock && player.s.highestSingularityPoints.lte(0))) && !player.ca.cantepocalypsePrep},
+    unlocked() { return player.startedGame && (((player.ca.cantepocalypseUnlock && !player.s.highestSingularityPoints.gt(0)) || (player.s.highestSingularityPoints.gt(0) && hasUpgrade("bi", 28))) || hasMilestone("s", 18)) && player.realm == "dimensional"},
+    uniShown() { return player.startedGame && (((player.ca.cantepocalypseUnlock && !player.s.highestSingularityPoints.gt(0)) || (player.s.highestSingularityPoints.gt(0) && hasUpgrade("bi", 28))) || hasMilestone("s", 18)) && player.realm == "dimensional"},
+    disabled() {return (!player.startedGame || (!player.ca.cantepocalypseUnlock && player.s.highestSingularityPoints.lte(0)) || player.realm != "dimensional" ||
+        player.ir.inBattle || (bulletHellNeo && bulletHellNeo.running)) && !player.ca.cantepocalypsePrep},
 })
 
 addUniverse("A2", {
@@ -217,9 +222,10 @@ addUniverse("A2", {
         }
         return style
     },
-    unlocked() { return player.startedGame && player.au2.au2Unlocked && !player.sma.inStarmetalChallenge},
-    uniShown() { return player.startedGame && player.au2.au2Unlocked && !player.sma.inStarmetalChallenge},
-    disabled() {return !player.startedGame || !player.au2.au2Unlocked},
+    unlocked() { return player.startedGame && player.au2.au2Unlocked && player.realm == "dimensional"},
+    uniShown() { return player.startedGame && player.au2.au2Unlocked && player.realm == "dimensional"},
+    disabled() {return !player.startedGame || !player.au2.au2Unlocked || (player.ir.inBattle && player.tab != "ir") ||
+        (bulletHellNeo && bulletHellNeo.running)},
 })
 
 addUniverse("SB", {
@@ -240,9 +246,9 @@ addUniverse("SB", {
         }
         return style
     },
-    unlocked() { return player.startedGame && player.au2.au2Unlocked && !player.sma.inStarmetalChallenge},
+    unlocked() { return player.startedGame && player.au2.au2Unlocked},
     uniShown: false,
-    disabled() {return !player.startedGame || !player.au2.au2Unlocked},
+    disabled() {return !player.startedGame || !player.au2.au2Unlocked || (bulletHellNeo && bulletHellNeo.running)},
 })
 
 addUniverse("U3", {
@@ -262,9 +268,10 @@ addUniverse("U3", {
         }
         return style
     },
-    unlocked() { return player.startedGame && (player.ca.defeatedCante || player.s.highestSingularityPoints.gt(0)) && !player.cp.cantepocalypseActive && !player.sma.inStarmetalChallenge},
-    uniShown() { return player.startedGame && (player.ca.defeatedCante || player.s.highestSingularityPoints.gt(0)) && !player.cp.cantepocalypseActive && !player.sma.inStarmetalChallenge},
-    disabled() {return !player.startedGame || (!player.ca.defeatedCante && player.s.highestSingularityPoints.lte(0))}
+    unlocked() { return player.startedGame && (player.ca.defeatedCante || player.s.highestSingularityPoints.gt(0)) && !player.cp.cantepocalypseActive && player.realm == "dimensional"},
+    uniShown() { return player.startedGame && (player.ca.defeatedCante || player.s.highestSingularityPoints.gt(0)) && !player.cp.cantepocalypseActive && player.realm == "dimensional"},
+    disabled() {return !player.startedGame || (!player.ca.defeatedCante && player.s.highestSingularityPoints.lte(0)) || player.realm != "dimensional" ||
+        player.ir.inBattle || (bulletHellNeo && bulletHellNeo.running)},
 })
 
 addUniverse("D1", {
@@ -286,7 +293,9 @@ addUniverse("D1", {
         return style
     },
     unlocked() { return hasUpgrade("s", 21)},
-    uniShown() { return player.startedGame && player.sma.inStarmetalChallenge},
+    uniShown() { return player.startedGame && player.realm == "dimensionalDark"},
+    disabled() { return !player.startedGame || player.realm != "dimensionalDark" || (player.ir.inBattle && player.tab != "bl") ||
+        (bulletHellNeo && bulletHellNeo.running)},
 })
 
 addUniverse("DA", {
@@ -308,7 +317,9 @@ addUniverse("DA", {
         return style
     },
     unlocked() { return player.tera.virtueUnlocks2[0]},
-    uniShown() { return player.startedGame && player.sma.inStarmetalChallenge && player.dotf.miasmata},
+    uniShown() { return player.startedGame && player.realm == "dimensionalDark" && player.dotf.miasmata},
+    disabled() { return !player.startedGame || player.realm != "dimensionalDark" || player.ir.inBattle ||
+        (bulletHellNeo && bulletHellNeo.running && player.tab != "mwa")},
 })
 addUniverse("AD1", {
     name: "Alt-Dark Universe 1<br>The Decay Horizon",
@@ -328,7 +339,10 @@ addUniverse("AD1", {
         }
         return style
     },
-    uniShown() { return player.startedGame && player.sma.inStarmetalChallenge && getLevelableTier("pu", 403, true)},
+    unlocked() { return player.s.pylonBuilt && player.bl.noxDefeated},
+    uniShown() { return player.startedGame && player.realm == "dimensionalDark" && getLevelableTier("pu", 403, true)},
+    disabled() { return !player.startedGame || player.realm != "dimensionalDark" || (player.ir.inBattle && player.tab != "anl") ||
+        (bulletHellNeo && bulletHellNeo.running)},
 })
 
 addUniverse("CB", {
@@ -340,9 +354,10 @@ addUniverse("CB", {
             background: "#094599",
         }
     },
-    unlocked() { return player.startedGame && hasUpgrade("i", 19) || hasMilestone("ip", 12) || hasMilestone("s", 14)},
+    unlocked() { return player.startedGame && (hasUpgrade("i", 19) || hasMilestone("ip", 12) || hasMilestone("s", 14)) && player.realm == "dimensional"},
     uniShown: false,
-    disabled() {return !player.startedGame || (!hasUpgrade("i", 19) && !player.in.unlockedInfinity && player.s.highestSingularityPoints.lte(0)) || player.cp.cantepocalypseActive},
+    disabled() {return !player.startedGame || (!hasUpgrade("i", 19) && !player.in.unlockedInfinity && player.s.highestSingularityPoints.lte(0)) || player.cp.cantepocalypseActive ||
+        player.realm != "dimensional" || player.ir.inBattle || (bulletHellNeo && bulletHellNeo.running)},
 })
 
 addUniverse("UB", {
@@ -367,9 +382,10 @@ addUniverse("UB", {
         }
         return style
     },
-    unlocked() { return player.startedGame && player.pol.unlockHive >= 2 && !player.sma.inStarmetalChallenge},
-    uniShown() { return player.startedGame && player.pol.unlockHive >= 2 && !player.sma.inStarmetalChallenge},
-    disabled() {return !player.startedGame && player.pol.unlockHive < 2}
+    unlocked() { return player.startedGame && player.pol.unlockHive >= 2 && player.realm == "dimensional"},
+    uniShown() { return player.startedGame && player.pol.unlockHive >= 2 && player.realm == "dimensional"},
+    disabled() {return !player.startedGame || player.pol.unlockHive < 2 || player.realm != "dimensional" ||
+        player.ir.inBattle || (bulletHellNeo && bulletHellNeo.running)},
 })
 
 addUniverse("BH", {
@@ -392,7 +408,7 @@ addUniverse("BH", {
         }
         return style
     },
-    unlocked() { return player.startedGame && tmp.pu.levelables[302].canClick && !player.cp.cantepocalypseActive && !player.sma.inStarmetalChallenge},
+    unlocked() { return player.startedGame && tmp.pu.levelables[302].canClick && !player.cp.cantepocalypseActive && player.realm == "dimensional"},
     uniShown: false,
     disabled() {return !player.startedGame || !tmp.pu.levelables[302].canClick}
 })
@@ -415,8 +431,9 @@ addUniverse("CH", {
         }
         return style
     },
-    unlocked() { return player.startedGame && player.fu.defeatedJocus && !player.sma.inStarmetalChallenge},
-    uniShown() { return player.startedGame && player.fu.defeatedJocus && !player.sma.inStarmetalChallenge},
+    unlocked() { return player.startedGame && player.fu.defeatedJocus && player.realm == "dimensional"},
+    uniShown() { return player.startedGame && player.fu.defeatedJocus && player.realm == "dimensional"},
+    disabled() { return player.realm != "dimensional" || player.ir.inBattle || (bulletHellNeo && bulletHellNeo.running)},
 })
 
 addUniverse("DS", {
@@ -438,9 +455,9 @@ addUniverse("DS", {
         }
         return style
     },
-    unlocked() { return player.d.diceSpaceUnlocked && !player.sma.inStarmetalChallenge }, //make it something
-    uniShown() { return player.d.diceSpaceUnlocked && !player.sma.inStarmetalChallenge }, //make it something
-    disabled() {return false}
+    unlocked() { return player.d.diceSpaceUnlocked && player.realm == "dimensional" }, //make it something
+    uniShown() { return player.d.diceSpaceUnlocked && player.realm == "dimensional" }, //make it something
+    disabled() { return player.realm != "dimensional" || (player.ir.inBattle && player.tab != "cbs") || (bulletHellNeo && bulletHellNeo.running)},
 })
 
 addUniverse("UD", {
@@ -461,8 +478,9 @@ addUniverse("UD", {
         }
         return style
     },
-    unlocked() { return player.startedGame && player.lightRift.interspaceUnlocked && !player.sma.inStarmetalChallenge},
-    uniShown() { return player.startedGame && player.lightRift.interspaceUnlocked && !player.sma.inStarmetalChallenge},
+    unlocked() { return player.startedGame && player.lightRift.interspaceUnlocked && player.realm == "dimensional"},
+    uniShown() { return player.startedGame && player.lightRift.interspaceUnlocked && player.realm == "dimensional"},
+    disabled() { return player.realm != "dimensional" || player.ir.inBattle || (bulletHellNeo && bulletHellNeo.running)},
 })
 
 addUniverse("UZ", {
@@ -485,9 +503,9 @@ addUniverse("UZ", {
         }
         return style
     },
-    unlocked() { return false && !player.sma.inStarmetalChallenge },
-    uniShown() { return false && !player.sma.inStarmetalChallenge },
-    disabled() {return false}
+    unlocked() { return false && player.realm == "dimensional" },
+    uniShown() { return false && player.realm == "dimensional" },
+    disabled() { return player.realm != "dimensional" || player.ir.inBattle || (bulletHellNeo && bulletHellNeo.running)},
 })
 
 addUniverse("PF", {
@@ -508,6 +526,7 @@ addUniverse("PF", {
         }
         return style
     },
-    unlocked() { return false && !player.sma.inStarmetalChallenge },
-    uniShown() { return false && !player.sma.inStarmetalChallenge },
+    unlocked() { return false && player.realm == "dimensional" },
+    uniShown() { return false && player.realm == "dimensional" },
+    disabled() { return player.realm != "dimensional" || player.ir.inBattle || (bulletHellNeo && bulletHellNeo.running)},
 })

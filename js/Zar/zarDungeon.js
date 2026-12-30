@@ -983,7 +983,7 @@
         ["raw-html", () => { return player.za.chancePoints.gte(player.za.chancePointsSoftcapStart) ? "After " + format(player.za.chancePointsSoftcapStart) + " chance points, gain is divided by /" + format(player.za.chancePointsSoftcapEffect) + "." : "Softcap start: " + format(player.za.chancePointsSoftcapStart) + "." }, {color: "red", fontSize: "16px", fontFamily: "monospace"}],
         ["microtabs", "stuff", { 'border-width': '0px' }],
     ],
-    layerShown() { return player.startedGame == true && !player.sma.inStarmetalChallenge && hasUpgrade("car", 19)}
+    layerShown() { return player.startedGame == true && player.realm != "dimensionalDark" && hasUpgrade("car", 19)}
 })
 
 function shuffle(array) {

@@ -335,7 +335,6 @@ addLayer("funify", {
         ["style-row", [], {backgroundColor: "#E5E500", border: "3px solid #404000", borderTop: "0px", borderRadius: "0px 0px 13px 13px", width: "762px", height: "20px"}],
     ],
     layerShown() { return getLevelableTier("pu", 300, true) },
-    deactivated() { return !player.sma.inStarmetalChallenge},
     hotkeys: [
         {
             key: "f", 

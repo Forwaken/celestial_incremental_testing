@@ -1,7 +1,7 @@
 ﻿addLayer("rar", {
     name: "Rage Radiation", // This is optional, only used in a few places, If absent it just uses the layer id.
     symbol() {
-        return player.sma.inStarmetalChallenge ? "<img src='resources/radiation/rage.png' style='width:calc(80% + 0px);height:calc(80% + 0px);margin:10%'></img>" : "RR"
+        return player.realm == "dimensionalDark" ? "<img src='resources/radiation/rage.png' style='width:calc(80% + 0px);height:calc(80% + 0px);margin:10%'></img>" : "RR"
     },
     row: 1,
     position: 0, // Horizontal position within a row. By default it uses the layer id and sorts in alphabetical order
@@ -28,7 +28,7 @@
     automate() {
     },
     nodeStyle() {
-        return player.sma.inStarmetalChallenge ? {
+        return player.realm == "dimensionalDark" ? {
             background: "#520c61",
             backgroundOrigin: "border-box",
             color: "#f6fff5",
@@ -367,7 +367,7 @@
         ["blank", "25px"],
     ],
     layerShown() { return hasUpgrade("ani", 28)},
-    deactivated() { return false},
+    deactivated() { return (universes.AD1.disabled() || player.uni.AD1.paused) && (universes.UB.disabled() || player.uni.UB.paused)},
 })
 const rageRadiation = {
     image: "resources/radiation/rage.png",

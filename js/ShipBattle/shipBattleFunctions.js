@@ -522,19 +522,15 @@ function SB_exitRun() {
 
     if (player.tab == "ir") {
         player.subtabs["ir"]['stuff'] = 'stages'
-        if (player.tempPaused) pauseUniverseAll(["A2", "SB"], "unpause", true)
     }
     if (player.tab == "bl") {
         player.subtabs["bl"]['stuff'] = 'stages'
-        pauseUniverseAll(["A2", "D1"], "unpause", true)
     }
     if (player.tab == "cbs") {
         player.subtabs["cbs"]['stuff'] = 'Ritual'
-        if (player.tempPaused) pauseUniverseAll(["A2", "SB", "DS"], "unpause", true)
     }
     if (player.tab == "anl") {
         player.subtabs["anl"]['stuff'] = 'Labyrinth'
-        pauseUniverseAll(["A2", "AD1"], "unpause", true)
     }
 
     if (arena) {
@@ -554,19 +550,15 @@ function SB_enterRun(zoneId, data = {}) {
 
     if (player.tab == "ir") {
         player.subtabs["ir"]['stuff'] = 'Battle'
-        pauseUniverseAll(["A2", "SB"], "pause", true)
     }
     if (player.tab == "bl") {
         player.subtabs["bl"]['stuff'] = 'Battle'
-        pauseUniverseAll(["A2", "D1"], "pause", true)
     }
     if (player.tab == "cbs") {
         player.subtabs["cbs"]['stuff'] = 'Battle'
-        pauseUniverseAll(["A2", "SB", "DS"], "pause", true)
     }
     if (player.tab == "anl") {
         player.subtabs["anl"]['stuff'] = 'Battle'
-        pauseUniverseAll(["A2", "AD1"], "pause", true)
     }
     
     player.ir.primaryColor = SB_zones[zoneId].primaryColor

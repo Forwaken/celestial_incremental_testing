@@ -430,7 +430,7 @@ addLayer("el", {
                 ["raw-html", function () { return "You have <h3>" + format(player.ak.puzzlePoints) + "</h3> puzzle points. (+" + format(player.ak.puzzlePointsPerSecond) + "/s)" }, { "color": "white", "font-size": "24px", "font-family": "monospace" }],
         ["microtabs", "stuff", { 'border-width': '0px' }],
     ],
-    layerShown() { return hasUpgrade("ak", 11) && !player.sma.inStarmetalChallenge},
+    layerShown() { return hasUpgrade("ak", 11) && player.realm != "dimensionalDark"},
     
 })
 

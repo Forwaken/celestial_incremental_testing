@@ -176,7 +176,7 @@ addLayer("pu", {
         2: {
             title: "Selection",
             canClick() {return player.subtabs.pu["stuff"] != "Selection"},
-            unlocked() {return player.sma.inStarmetalChallenge},
+            unlocked() {return player.realm == "dimensionalDark"},
             onClick() {
                 player.subtabs.pu["stuff"] = "Selection"
             },
@@ -195,7 +195,7 @@ addLayer("pu", {
             },
             style() {
                 let look = {width: "308.5px", border: "3px solid #0000003f", minHeight: "40px", fontSize: "12px", color: "black", borderRadius: "0 20px 0 0"}
-                if (!player.sma.inStarmetalChallenge) {
+                if (player.realm != "dimensionalDark") {
                     look.width = "620px"
                     look.borderRadius = "20px 20px 0 0"
                 }
@@ -214,7 +214,7 @@ addLayer("pu", {
             onClick() {
                 player.pu.heldCards[player.pu.heldIndex] = layers.pu.levelables.index
 
-                if (player.sma.inStarmetalChallenge) {
+                if (player.realm == "dimensionalDark") {
                     if (!player.pet.legPetTimers[0].active) {
                         player.sb.storedSpaceEnergy = player.sb.storedSpaceEnergy.add(player.ds.storedSpaceEnergyToGet)
                         player.sma.starmetalAlloy = player.sma.starmetalAlloy.add(player.le.starmetalAlloyToGetTrue.mul(10).floor().div(10))
@@ -3666,13 +3666,13 @@ addLayer("pu", {
         ["blank", "25px"],
         ["style-row", [
             ["hoverless-clickable", 2],
-            ["style-row", [], () => {return player.sma.inStarmetalChallenge ? {width: "3px", height: "40px", backgroundColor: "#8ca3ff"} : {display: "none !important"}}],
+            ["style-row", [], () => {return player.realm == "dimensionalDark" ? {width: "3px", height: "40px", backgroundColor: "#8ca3ff"} : {display: "none !important"}}],
             ["hoverless-clickable", 3],
         ], {width: "620px", height: "40px", border: "3px solid #8ca3ff", borderBottom: "0", borderRight: "3px solid #8ca3ff", borderRadius: "23px 23px 0 0"}],
         ["buttonless-microtabs", "stuff", { 'border-width': '0px' }],
         ["style-row", [
             ["raw-html", () => {return "Gain +" + formatSimple(player.pet.legPetTimers[0].active ? player.le.eclipseShardsToGetTrue.mul(player.le.eclipseShardsValue).floor() : player.le.starmetalAlloyToGetTrue.mul(player.le.starmetalAlloyValue).floor()) + " XP on universe exit."}, () => {
-                return {color: "black", fontSize: "20px", fontFamily: "monospace", display: player.sma.inStarmetalChallenge ? "" : "none !important"}
+                return {color: "black", fontSize: "20px", fontFamily: "monospace", display: player.realm == "dimensionalDark" ? "" : "none !important"}
             }],
         ], {background: "#697abf", width: "620px", height: "40px", border: "3px solid #8ca3ff", borderTop: "0", borderRadius: "0 0 23px 23px"}],
         ["blank", "25px"],

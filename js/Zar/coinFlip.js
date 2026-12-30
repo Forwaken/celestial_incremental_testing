@@ -883,7 +883,7 @@
 
         ["microtabs", "stuff", { 'border-width': '0px' }],
     ],
-    layerShown() { return player.startedGame == true && hasUpgrade("za", 12) && !player.sma.inStarmetalChallenge},
+    layerShown() { return player.startedGame == true && hasUpgrade("za", 12) && player.realm != "dimensionalDark"},
     hotkeys: [
         {
             key: "c", 

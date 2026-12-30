@@ -106,8 +106,8 @@
             }
         }
 
-        if (player.sme.autoEnterToggle && !player.sma.inStarmetalChallenge) {
-            player.sma.inStarmetalChallenge = true;
+        if (player.sme.autoEnterToggle && player.realm != "dimensionalDark") {
+            player.realm = "dimensionalDark";
             player.universe = "D1";
             player.tab = "le";
             changeTheme();
@@ -118,8 +118,6 @@
 
             player.subtabs["le"]["stuff"] = "Main";
             player.subtabs.pu["stuff"] = "Selection";
-
-            pauseUniverseAll(["D1", "U3", "A2", "A1", "SB", "UB", "BH", "DS"], "pause", true);
         }
 
         player.sma.exitTimeSpeed = new Decimal(1)
@@ -134,7 +132,7 @@
             canClick: true,
             unlocked: true,
             onClick() {
-                player.sma.inStarmetalChallenge = true
+                player.realm = "dimensionalDark"
                 player.uni["D1"].paused = false
                 player.universe = "D1"
                 player.tab = "le"
@@ -146,8 +144,6 @@
 
                 player.subtabs["le"]["stuff"] = "Main"
                 player.subtabs.pu["stuff"] = "Selection"
-
-                pauseUniverseAll(["D1", "AD1", "DA", "A2", "SB", "BH"], "pause", true)
             },
             style: {width: "600px", minHeight: "200px", color: "white", backgroundImage: "radial-gradient(circle, black 60%, #13292f 70%, #54265e 80%, #8d3947 90%, #e6eb57 110%)", border: "3px solid rgba(0,0,0,0.5)", borderRadius: "15px"},
         },
@@ -160,7 +156,7 @@
                 player.pet.legPetTimers[0].current = player.pet.legPetTimers[0].max
                 player.pet.legPetTimers[0].active = true
 
-                player.sma.inStarmetalChallenge = true
+                player.realm = "dimensionalDark"
                 player.uni["D1"].paused = false
                 player.universe = "D1"
                 player.tab = "le"
@@ -170,9 +166,7 @@
                 layers.pu.generateSelection();
 
                 player.subtabs.le["stuff"] = "Shards"
-                player.subtabs.pu["stuff"] = "Selection"   
-                
-                pauseUniverseAll(["D1", "AD1", "DA", "A2", "SB", "BH"], "pause", true)
+                player.subtabs.pu["stuff"] = "Selection"
             },
             style() {
                 let look = {width: "600px", minHeight: "200px", color: "#ffe066", border: "3px solid rgba(0,0,0,0.5)", borderRadius: "15px"}
@@ -244,7 +238,7 @@
             effectDisplay() { return "x" + format(upgradeEffect(this.layer, this.id)) }, // Add formatting to the effect
             style() {
                 let look = {borderRadius: "15px", color: "white", border: "2px solid", margin: "2px"}
-                if (player.sma.inStarmetalChallenge) {look.borderColor = "#384166"} else {look.borderColor = "rgba(255,255,255,0.5)"}
+                if (player.realm == "dimensionalDark") {look.borderColor = "#384166"} else {look.borderColor = "rgba(255,255,255,0.5)"}
                 hasUpgrade(this.layer, this.id) ? look.background = "#1a3b0f" : !canAffordUpgrade(this.layer, this.id) ? look.background =  "#361e1e" : look.background = "linear-gradient(120deg, #2e2f11 0%, #261e0a 25%, #2f1317 50%, #2a132f, 75%,  #13292f 100%)"
                 return look
             }
@@ -259,7 +253,7 @@
             currencyInternalName: "starmetalAlloy",
             style() {
                 let look = {borderRadius: "15px", color: "white", border: "2px solid", margin: "2px"}
-                if (player.sma.inStarmetalChallenge) {look.borderColor = "#384166"} else {look.borderColor = "rgba(255,255,255,0.5)"}
+                if (player.realm == "dimensionalDark") {look.borderColor = "#384166"} else {look.borderColor = "rgba(255,255,255,0.5)"}
                 hasUpgrade(this.layer, this.id) ? look.background = "#1a3b0f" : !canAffordUpgrade(this.layer, this.id) ? look.background =  "#361e1e" : look.background = "linear-gradient(120deg, #2e2f11 0%, #261e0a 25%, #2f1317 50%, #2a132f, 75%,  #13292f 100%)"
                 return look
             }
@@ -274,7 +268,7 @@
             currencyInternalName: "starmetalAlloy",
             style() {
                 let look = {borderRadius: "15px", color: "white", border: "2px solid", margin: "2px"}
-                if (player.sma.inStarmetalChallenge) {look.borderColor = "#384166"} else {look.borderColor = "rgba(255,255,255,0.5)"}
+                if (player.realm == "dimensionalDark") {look.borderColor = "#384166"} else {look.borderColor = "rgba(255,255,255,0.5)"}
                 hasUpgrade(this.layer, this.id) ? look.background = "#1a3b0f" : !canAffordUpgrade(this.layer, this.id) ? look.background =  "#361e1e" : look.background = "linear-gradient(120deg, #2e2f11 0%, #261e0a 25%, #2f1317 50%, #2a132f, 75%,  #13292f 100%)"
                 return look
             }
@@ -294,7 +288,7 @@
             effectDisplay() { return "x" + format(upgradeEffect(this.layer, this.id)) }, // Add formatting to the effect
             style() {
                 let look = {width: "150px", borderRadius: "15px", color: "white", border: "2px solid", margin: "2px"}
-                if (player.sma.inStarmetalChallenge) {look.borderColor = "#384166"} else {look.borderColor = "rgba(255,255,255,0.5)"}
+                if (player.realm == "dimensionalDark") {look.borderColor = "#384166"} else {look.borderColor = "rgba(255,255,255,0.5)"}
                 hasUpgrade(this.layer, this.id) ? look.background = "#1a3b0f" : !canAffordUpgrade(this.layer, this.id) ? look.background =  "#361e1e" : look.background = "linear-gradient(120deg, #2e2f11 0%, #261e0a 25%, #2f1317 50%, #2a132f, 75%,  #13292f 100%)"
                 return look
             }
@@ -309,7 +303,7 @@
             currencyInternalName: "starmetalAlloy",
             style() {
                 let look = {borderRadius: "15px", color: "white", border: "2px solid", margin: "2px"}
-                if (player.sma.inStarmetalChallenge) {look.borderColor = "#384166"} else {look.borderColor = "rgba(255,255,255,0.5)"}
+                if (player.realm == "dimensionalDark") {look.borderColor = "#384166"} else {look.borderColor = "rgba(255,255,255,0.5)"}
                 hasUpgrade(this.layer, this.id) ? look.background = "#1a3b0f" : !canAffordUpgrade(this.layer, this.id) ? look.background =  "#361e1e" : look.background = "linear-gradient(120deg, #2e2f11 0%, #261e0a 25%, #2f1317 50%, #2a132f, 75%,  #13292f 100%)"
                 return look
             }
@@ -324,7 +318,7 @@
             currencyInternalName: "starmetalAlloy",
             style() {
                 let look = {borderRadius: "15px", color: "white", border: "2px solid", margin: "2px"}
-                if (player.sma.inStarmetalChallenge) {look.borderColor = "#384166"} else {look.borderColor = "rgba(255,255,255,0.5)"}
+                if (player.realm == "dimensionalDark") {look.borderColor = "#384166"} else {look.borderColor = "rgba(255,255,255,0.5)"}
                 hasUpgrade(this.layer, this.id) ? look.background = "#1a3b0f" : !canAffordUpgrade(this.layer, this.id) ? look.background =  "#361e1e" : look.background = "linear-gradient(120deg, #2e2f11 0%, #261e0a 25%, #2f1317 50%, #2a132f, 75%,  #13292f 100%)"
                 return look
             }
@@ -339,7 +333,7 @@
             currencyInternalName: "starmetalAlloy",
             style() {
                 let look = {borderRadius: "15px", color: "white", border: "2px solid", margin: "2px"}
-                if (player.sma.inStarmetalChallenge) {look.borderColor = "#384166"} else {look.borderColor = "rgba(255,255,255,0.5)"}
+                if (player.realm == "dimensionalDark") {look.borderColor = "#384166"} else {look.borderColor = "rgba(255,255,255,0.5)"}
                 hasUpgrade(this.layer, this.id) ? look.background = "#1a3b0f" : !canAffordUpgrade(this.layer, this.id) ? look.background =  "#361e1e" : look.background = "linear-gradient(120deg, #2e2f11 0%, #261e0a 25%, #2f1317 50%, #2a132f, 75%,  #13292f 100%)"
                 return look
             }
@@ -354,7 +348,7 @@
             currencyInternalName: "starmetalAlloy",
             style() {
                 let look = {borderRadius: "15px", color: "white", border: "2px solid", margin: "2px"}
-                if (player.sma.inStarmetalChallenge) {look.borderColor = "#384166"} else {look.borderColor = "rgba(255,255,255,0.5)"}
+                if (player.realm == "dimensionalDark") {look.borderColor = "#384166"} else {look.borderColor = "rgba(255,255,255,0.5)"}
                 hasUpgrade(this.layer, this.id) ? look.background = "#1a3b0f" : !canAffordUpgrade(this.layer, this.id) ? look.background =  "#361e1e" : look.background = "linear-gradient(120deg, #2e2f11 0%, #261e0a 25%, #2f1317 50%, #2a132f, 75%,  #13292f 100%)"
                 return look
             }
@@ -369,7 +363,7 @@
             currencyInternalName: "starmetalAlloy",
             style() {
                 let look = {borderRadius: "15px", color: "white", border: "2px solid", margin: "2px"}
-                if (player.sma.inStarmetalChallenge) {look.borderColor = "#384166"} else {look.borderColor = "rgba(255,255,255,0.5)"}
+                if (player.realm == "dimensionalDark") {look.borderColor = "#384166"} else {look.borderColor = "rgba(255,255,255,0.5)"}
                 hasUpgrade(this.layer, this.id) ? look.background = "#1a3b0f" : !canAffordUpgrade(this.layer, this.id) ? look.background =  "#361e1e" : look.background = "linear-gradient(120deg, #2e2f11 0%, #261e0a 25%, #2f1317 50%, #2a132f, 75%,  #13292f 100%)"
                 return look
             }
@@ -384,7 +378,7 @@
             currencyInternalName: "starmetalAlloy",
             style() {
                 let look = {borderRadius: "15px", color: "white", border: "2px solid", margin: "2px"}
-                if (player.sma.inStarmetalChallenge) {look.borderColor = "#384166"} else {look.borderColor = "rgba(255,255,255,0.5)"}
+                if (player.realm == "dimensionalDark") {look.borderColor = "#384166"} else {look.borderColor = "rgba(255,255,255,0.5)"}
                 hasUpgrade(this.layer, this.id) ? look.background = "#1a3b0f" : !canAffordUpgrade(this.layer, this.id) ? look.background =  "#361e1e" : look.background = "linear-gradient(120deg, #2e2f11 0%, #261e0a 25%, #2f1317 50%, #2a132f, 75%,  #13292f 100%)"
                 return look
             }
@@ -399,7 +393,7 @@
             currencyInternalName: "starmetalAlloy",
             style() {
                 let look = {borderRadius: "15px", color: "white", border: "2px solid", margin: "2px"}
-                if (player.sma.inStarmetalChallenge) {look.borderColor = "#384166"} else {look.borderColor = "rgba(255,255,255,0.5)"}
+                if (player.realm == "dimensionalDark") {look.borderColor = "#384166"} else {look.borderColor = "rgba(255,255,255,0.5)"}
                 hasUpgrade(this.layer, this.id) ? look.background = "#1a3b0f" : !canAffordUpgrade(this.layer, this.id) ? look.background =  "#361e1e" : look.background = "linear-gradient(120deg, #2e2f11 0%, #261e0a 25%, #2f1317 50%, #2a132f, 75%,  #13292f 100%)"
                 return look
             }
@@ -414,7 +408,7 @@
             currencyInternalName: "starmetalAlloy",
             style() {
                 let look = {borderRadius: "15px", color: "white", border: "2px solid", margin: "2px"}
-                if (player.sma.inStarmetalChallenge) {look.borderColor = "#384166"} else {look.borderColor = "rgba(255,255,255,0.5)"}
+                if (player.realm == "dimensionalDark") {look.borderColor = "#384166"} else {look.borderColor = "rgba(255,255,255,0.5)"}
                 hasUpgrade(this.layer, this.id) ? look.background = "#1a3b0f" : !canAffordUpgrade(this.layer, this.id) ? look.background =  "#361e1e" : look.background = "linear-gradient(120deg, #2e2f11 0%, #261e0a 25%, #2f1317 50%, #2a132f, 75%,  #13292f 100%)"
                 return look
             }

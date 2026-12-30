@@ -94,5 +94,4 @@ addLayer("dotf", {
         ["blank", "25px"],
     ],
     layerShown() { return hasUpgrade("le", 150) },
-    deactivated() { return !player.sma.inStarmetalChallenge},
 })

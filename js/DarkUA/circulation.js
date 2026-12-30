@@ -547,5 +547,4 @@ addLayer("mci", {
         ["blank", "25px"],
     ],
     layerShown() { return hasUpgrade("mcu", 11) },
-    deactivated() { return !player.sma.inStarmetalChallenge},
 });

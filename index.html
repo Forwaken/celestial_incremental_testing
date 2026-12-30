@@ -67,20 +67,20 @@
 				</span>
 			</div>
 			<div class="miscMenu">
-				<button class="miscButton" v-bind:class="{pause: player.uni.CB.paused}" v-if="!player.cp.cantepocalypseActive && !player.sma.inStarmetalChallenge" :disabled="!layerShown('cb')" onclick="if (player.uni.CB.paused) {if (confirm('Are you sure you want to unpause check back?')) player.uni.CB.paused = false} else {player.universe='CB';showTab('cb')}">
+				<button class="miscButton" v-bind:class="{pause: player.uni.CB.paused}" v-if="!player.cp.cantepocalypseActive && player.realm != 'dimensionalDark'" :disabled="!layerShown('cb')" onclick="if (player.uni.CB.paused) {if (confirm('Are you sure you want to unpause check back?')) player.uni.CB.paused = false} else {player.universe='CB';showTab('cb')}">
 					<img class="miscImg" src="resources/ui/checkback.png" v-if="layerShown('cb')"></img>
 					<div class="miscText" v-if="!layerShown('cb')">?</div>
 					<div v-if="player.uni.CB.paused" class="cbpaused">⏸</div>
 				</button>
-				<button class="miscButton" v-if="!player.cp.cantepocalypseActive && !player.sma.inStarmetalChallenge" :disabled="!(hasUpgrade('i', 21) || hasUpgrade('ad', 13))" onclick="showTab('po');player.subtabs['po']['stuff'] = 'Otherworldly Features'" style="border-left:0px">
+				<button class="miscButton" v-if="!player.cp.cantepocalypseActive && player.realm != 'dimensionalDark'" :disabled="!(hasUpgrade('i', 21) || hasUpgrade('ad', 13))" onclick="showTab('po');player.subtabs['po']['stuff'] = 'Otherworldly Features'" style="border-left:0px">
 					<img class="miscImg" src="resources/ui/universe.png" v-if="hasUpgrade('i', 21) || hasUpgrade('ad', 13)"></img>
 					<div class="miscText" v-if="!(hasUpgrade('i', 21) || hasUpgrade('ad', 13))">?</div>
 				</button>
-				<button class="miscButton" v-if="player.sma.inStarmetalChallenge && player.tera.virtueUnlocks2[0]" :disabled="!hasUpgrade('le', 150)" onclick="showTab('dotf')" style="border-left:0px">
+				<button class="miscButton" v-if="player.realm == 'dimensionalDark' && player.tera.virtueUnlocks2[0]" :disabled="!hasUpgrade('le', 150)" onclick="showTab('dotf')" style="border-left:0px">
 					<img class="miscImg" src="resources/ui/universe.png" v-if="hasUpgrade('le', 150)"></img>
 					<div class="miscText" v-if="!hasUpgrade('le', 150)">?</div>
 				</button>
-				<button class="miscButton" v-if="!player.cp.cantepocalypseActive && !player.sma.inStarmetalChallenge" :disabled="!tmp.po.microtabs.stuff.Halter.unlocked" onclick="showTab('po');player.subtabs['po']['stuff'] = 'Halter'">
+				<button class="miscButton" v-if="!player.cp.cantepocalypseActive && player.realm != 'dimensionalDark'" :disabled="!tmp.po.microtabs.stuff.Halter.unlocked" onclick="showTab('po');player.subtabs['po']['stuff'] = 'Halter'">
 					<img class="miscImg" src="resources/ui/halter.png" v-if="tmp.po.microtabs.stuff.Halter.unlocked"></img>
 					<div class="miscText" v-if="!tmp.po.microtabs.stuff.Halter.unlocked">?</div>
 				</button>

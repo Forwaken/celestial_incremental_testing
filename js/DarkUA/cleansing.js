@@ -694,5 +694,4 @@ addLayer("mcl", {
         ["blank", "25px"],
     ],
     layerShown() { return (hasUpgrade("mcu", 26) || player.mcl.highestCleanse.gt(0)) ? true : 'ghost' },
-    deactivated() { return !player.sma.inStarmetalChallenge},
 });

@@ -1828,7 +1828,6 @@
         ["microtabs", "stuff2", { 'border-width': '0px' }],
     ],
     layerShown() { return getLevelableTier("pu", 401, true) },
-    deactivated() { return !player.sma.inStarmetalChallenge},
     hotkeys: [
         {
             key: "l", 

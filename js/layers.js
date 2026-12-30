@@ -761,7 +761,7 @@
     ],
     layerShown() {
         if (player.startedGame == false) return true
-        return !player.cp.cantepocalypseActive && !player.sma.inStarmetalChallenge
+        return !player.cp.cantepocalypseActive && player.realm != "dimensionalDark"
     },
 
 })

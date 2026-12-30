@@ -428,7 +428,6 @@
         if (hasUpgrade("le", 17) || player.dotf.penumbral) return true
         else return "ghost"
      },
-    deactivated() { return !player.sma.inStarmetalChallenge},
     hotkeys: [
         {
             key: "g", 

@@ -135,14 +135,14 @@ function updateStyles() {
 			if (player.c.currentCutscene == 33 || player.c.currentCutscene == 34 || (player.c.currentCutscene == 35 && player.c.cutsceneIndex < 24)) layerBG = "linear-gradient(-180deg,rgb(114, 8, 4) 0%, rgb(114, 4, 85) 100%)"
 			break;
 		case "settings": case "jukebox": case "savebank": case "changelog": case "credits":
-			if (!player.sma.inStarmetalChallenge && !options.themeDarken) {
+			if (player.realm != "dimensionalDark" && !options.themeDarken) {
 				layerBG = "linear-gradient(90deg, #57636d, #2e3d49)"
 			} else {
 				layerBG = "linear-gradient(90deg, #1b242b, #12181d)"
 			}
 			break;
 		case "achievements":
-			if (!player.sma.inStarmetalChallenge && !options.themeDarken) {
+			if (player.realm != "dimensionalDark" && !options.themeDarken) {
 				layerBG = "linear-gradient(45deg, #450054, #00307f)"
 			} else {
 				layerBG = "linear-gradient(90deg, #0d0010, #000919)"
@@ -358,9 +358,9 @@ function updateStyles() {
 			layerBG = "linear-gradient(0deg, #111, #361010)"
 			break;
 		case "ani": case "tr": case "sr": case "mr": case "hr": case "hor": case "rar": case "anl":
-			if (player.sma.inStarmetalChallenge) layerBG = "url(resources/ad1bg.png)"
-			if (!player.sma.inStarmetalChallenge && player.tab == "hor") layerBG = "linear-gradient(0deg, #342d10 0%, #dfd297 800%)"
-			if (!player.sma.inStarmetalChallenge && player.tab == "rar") layerBG = "linear-gradient(0deg, #290630)"
+			if (player.realm == "dimensionalDark") layerBG = "url(resources/ad1bg.png)"
+			if (player.realm != "dimensionalDark" && player.tab == "hor") layerBG = "linear-gradient(0deg, #342d10 0%, #dfd297 800%)"
+			if (player.realm != "dimensionalDark" && player.tab == "rar") layerBG = "linear-gradient(0deg, #290630)"
 			break;
 		case "dec":
 			layerBG = "url(resources/ad1bg2.png)"
@@ -590,7 +590,7 @@ function updateStyles() {
 	        fancyBloodBackground.remove();
 	    }
 	}*/
-	if (!options.performanceMode && (player.tab === "cp" || player.tab === "ar" || player.tab === "an" || player.tab === "pr" || player.tab === "rt" || player.tab === "rg" || player.tab === "gs" || player.tab === "fu" || player.tab === "oi" || player.tab === "en" || (player.tab === "hor" && !player.sma.inStarmetalChallenge))) {
+	if (!options.performanceMode && (player.tab === "cp" || player.tab === "ar" || player.tab === "an" || player.tab === "pr" || player.tab === "rt" || player.tab === "rg" || player.tab === "gs" || player.tab === "fu" || player.tab === "oi" || player.tab === "en" || (player.tab === "hor" && player.realm != "dimensionalDark"))) {
 	    // Add the rain background if it doesn't already exist
     	if (!document.getElementById("rain-background")) {
 	        const rainBackground = document.createElement("canvas");
@@ -845,7 +845,7 @@ function updateStyles() {
 	}
 	
 	// Solar Eclipse Effect (moving sun/moon)
-	if (!options.performanceMode && player.sma.inStarmetalChallenge && player.pet.legPetTimers[0].active && player.musuniverse == "D1") {
+	if (!options.performanceMode && player.realm == "dimensionalDark" && player.pet.legPetTimers[0].active && player.musuniverse == "D1") {
 	    if (!document.getElementById("solar-eclipse-bg")) {
     	    // Create the eclipse overlay
 	        const eclipse = document.createElement("div");
@@ -1177,9 +1177,9 @@ function updateStyles() {
             player.musuniverse = "D1"
 			break;
 		case "ani": case "tr": case "sr": case "mr": case "hr": case "hor": case "rar": case "dec": case "anl":
-            if (player.sma.inStarmetalChallenge) player.musuniverse = "AD1"
-			if (!player.sma.inStarmetalChallenge && player.tab == "hor") player.musuniverse = "A1"
-			if (!player.sma.inStarmetalChallenge && player.tab == "rar") player.musuniverse = "UB"
+            if (player.realm == "dimensionalDark") player.musuniverse = "AD1"
+			if (player.realm != "dimensionalDark" && player.tab == "hor") player.musuniverse = "A1"
+			if (player.realm != "dimensionalDark" && player.tab == "rar") player.musuniverse = "UB"
 			break;
 		case "ch": case "mm": case "ch2":
             player.musuniverse = "CH"
@@ -2506,6 +2506,7 @@ function addedPlayerData() { return {
 	gain: new Decimal(0),
 	universe: "U1",
 	musuniverse: "U1",
+	realm: "dimensional",
 	hideMenu: true,
 	tempPaused: false,
 }}
@@ -3042,6 +3043,7 @@ function fixOldSave(oldVersion){
 				player.stagnantSynestia.milestone[50] = player.stagnantSynestia.milestone[100]
 			}
 		}
+		if (player.sma.inStarmetalChallenge) player.realm = "dimensionalDark"
 	}
 }
 

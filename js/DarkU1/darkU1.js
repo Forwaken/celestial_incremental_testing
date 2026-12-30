@@ -30,7 +30,7 @@
     update(delta) {
         let onepersec = new Decimal(1)
 
-        if (player.sma.inStarmetalChallenge && (player.tab == "i" || player.tab == "in" || player.tab == "s" || player.tab == "cp")) {
+        if (player.realm == "dimensionalDark" && (player.tab == "i" || player.tab == "in" || player.tab == "s" || player.tab == "cp")) {
             player.tab = "du"
         } 
 
@@ -117,7 +117,7 @@
         if (player.pet.legPetTimers[0].active) player.uni["D1"].tickspeed = player.uni["D1"].tickspeed.mul(buyableEffect("funify", 13))
         if (hasMilestone("mci", 12)) player.uni["D1"].tickspeed = player.uni["D1"].tickspeed.mul(player.mci.flowEffects2[1])
             
-        if (player.sma.inStarmetalChallenge) {
+        if (player.realm == "dimensionalDark") {
             player.du.points = player.du.points.add(player.du.pointGain.mul(delta))
         }
 
@@ -160,7 +160,5 @@
         ["microtabs", "stuff", { 'border-width': '0px' }],
         ["blank", "25px"],
     ],
-    layerShown() { return player.sma.inStarmetalChallenge},
-    deactivated() { return !player.sma.inStarmetalChallenge},
-
+    layerShown() { return player.realm == "dimensionalDark"},
 })

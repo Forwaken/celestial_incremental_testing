@@ -1,7 +1,7 @@
 ﻿addLayer("hor", {
     name: "Hope Radiation", // This is optional, only used in a few places, If absent it just uses the layer id.
     symbol() {
-        return player.sma.inStarmetalChallenge ? "<img src='resources/radiation/hope.png' style='width:calc(80% + 0px);height:calc(80% + 0px);margin:10%'></img>" : "HR"
+        return player.realm == "dimensionalDark" ? "<img src='resources/radiation/hope.png' style='width:calc(80% + 0px);height:calc(80% + 0px);margin:10%'></img>" : "HR"
     },
     row: 1,
     position: 0, // Horizontal position within a row. By default it uses the layer id and sorts in alphabetical order
@@ -29,7 +29,7 @@
     automate() {
     },
     nodeStyle() {
-        return player.sma.inStarmetalChallenge ? {
+        return player.realm == "dimensionalDark" ? {
             background: "#ffde55",
             backgroundOrigin: "border-box",
             color: "#f6fff5",
@@ -366,7 +366,7 @@
         ["blank", "25px"],
     ],
     layerShown() { return hasUpgrade("ani", 28)},
-    deactivated() { return false},
+    deactivated() { return (universes.AD1.disabled() || player.uni.AD1.paused) && (universes.A1.disabled() || player.uni.A1.paused)},
 })
 const hopeRadiation = {
     image: "resources/radiation/hope.png",
