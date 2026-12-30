@@ -318,8 +318,8 @@ addUniverse("DA", {
     },
     unlocked() { return player.tera.virtueUnlocks2[0]},
     uniShown() { return player.startedGame && player.realm == "dimensionalDark" && player.dotf.miasmata},
-    disabled() { return !player.startedGame || player.realm != "dimensionalDark" || player.ir.inBattle ||
-        (bulletHellNeo && bulletHellNeo.running && player.tab != "mwa")},
+    disabled() { return !player.startedGame || !player.tera.virtueUnlocks2[0] || player.realm != "dimensionalDark" ||
+        player.ir.inBattle || (bulletHellNeo && bulletHellNeo.running && player.tab != "mwa")},
 })
 addUniverse("AD1", {
     name: "Alt-Dark Universe 1<br>The Decay Horizon",
@@ -341,8 +341,8 @@ addUniverse("AD1", {
     },
     unlocked() { return player.s.pylonBuilt && player.bl.noxDefeated},
     uniShown() { return player.startedGame && player.realm == "dimensionalDark" && getLevelableTier("pu", 403, true)},
-    disabled() { return !player.startedGame || player.realm != "dimensionalDark" || (player.ir.inBattle && player.tab != "anl") ||
-        (bulletHellNeo && bulletHellNeo.running)},
+    disabled() { return !player.startedGame || !(player.s.pylonBuilt && player.bl.noxDefeated) || player.realm != "dimensionalDark" ||
+        (player.ir.inBattle && player.tab != "anl") || (bulletHellNeo && bulletHellNeo.running)},
 })
 
 addUniverse("CB", {
@@ -457,7 +457,8 @@ addUniverse("DS", {
     },
     unlocked() { return player.d.diceSpaceUnlocked && player.realm == "dimensional" }, //make it something
     uniShown() { return player.d.diceSpaceUnlocked && player.realm == "dimensional" }, //make it something
-    disabled() { return player.realm != "dimensional" || (player.ir.inBattle && player.tab != "cbs") || (bulletHellNeo && bulletHellNeo.running)},
+    disabled() { return !player.d.diceSpaceUnlocked || player.realm != "dimensional" || (player.ir.inBattle && player.tab != "cbs") ||
+        (bulletHellNeo && bulletHellNeo.running)},
 })
 
 addUniverse("UD", {
@@ -480,7 +481,8 @@ addUniverse("UD", {
     },
     unlocked() { return player.startedGame && player.lightRift.interspaceUnlocked && player.realm == "dimensional"},
     uniShown() { return player.startedGame && player.lightRift.interspaceUnlocked && player.realm == "dimensional"},
-    disabled() { return player.realm != "dimensional" || player.ir.inBattle || (bulletHellNeo && bulletHellNeo.running)},
+    disabled() { return !player.lightRift.interspaceUnlocked || player.realm != "dimensional" || player.ir.inBattle
+        || (bulletHellNeo && bulletHellNeo.running)},
 })
 
 addUniverse("UZ", {
