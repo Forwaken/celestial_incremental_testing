@@ -497,7 +497,7 @@
                 content: [
                     ['blank', '25px'],
                     ["row", [
-                        ["raw-html", () => {return "You have <h3>" + formatWhole(player.db.boosters) + "</h3> boosters." + (hasUpgrade("dv", 13) ? ("<span style='color:" + (player.db.boosterBulk.gte(1) ? "white" : "gray") + "'> (+" + formatWhole(player.db.boosterBulk) + ")</span>") : "") + (player.db.boosters.gte(100) ? "<small><span style='color:red'> [SOFTCAPPED]</span></small>" : "")}, {color: "white", fontSize: "24px", fontFamily: "monospace"}],
+                        ["raw-html", () => {return "You have <h3>" + formatWhole(player.db.boosters) + "</h3> boosters." + (hasUpgrade("dv", 13) ? ("<span style='color:" + (player.du.points.gte(player.db.boosterReq) ? "white" : "gray") + "'> (+" + formatWhole(player.db.boosterBulk) + ")</span>") : "") + (player.db.boosters.gte(100) ? "<small><span style='color:red'> [SOFTCAPPED]</span></small>" : "")}, {color: "white", fontSize: "24px", fontFamily: "monospace"}],
                     ]],
                     ["raw-html", () => {
                         if (!player.tera.virtueUnlocks2[0]) return "(Best boosters: " + formatWhole(player.db.bestBoosters) + ")"

@@ -433,7 +433,8 @@ addUniverse("CH", {
     },
     unlocked() { return player.startedGame && player.fu.defeatedJocus && player.realm == "dimensional"},
     uniShown() { return player.startedGame && player.fu.defeatedJocus && player.realm == "dimensional"},
-    disabled() { return player.realm != "dimensional" || player.ir.inBattle || (bulletHellNeo && bulletHellNeo.running)},
+    disabled() { return !player.fu.defeatedJocus || player.realm != "dimensional" || player.ir.inBattle
+        || (bulletHellNeo && bulletHellNeo.running)},
 })
 
 addUniverse("DS", {

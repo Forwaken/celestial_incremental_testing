@@ -61,7 +61,7 @@
         //normality softcap
         if (player.dn.normalityToGet.gte(1e120)) player.dn.normalityToGet = player.dn.normalityToGet.div(1e120).pow(0.5).mul(1e120)
 
-        if (hasUpgrade("sma", 208) && player.pet.legPetTimers[0].current.lte(0)) player.dn.normality = player.dn.normality.add(player.dn.normalityToGet.mul(0.01).mul(delta))
+        if (hasUpgrade("sma", 208) && player.pet.legPetTimers[0].current.lte(0)) player.dn.normality = player.dn.normality.add(player.dn.normalityToGet.div(100).mul(delta))
 
         player.dn.normalityEffect = player.dn.normality.mul(10).pow(3).add(1)
         if (getLevelableTier("pu", 403, true)) player.dn.normalityEffect = player.dn.normalityEffect.pow(buyableEffect("ani", 23))

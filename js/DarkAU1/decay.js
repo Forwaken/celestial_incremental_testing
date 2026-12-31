@@ -183,7 +183,7 @@
 
         if (player.dec.carbon14.gt(0))
         {
-            player.dec.carbon14 = player.dec.carbon14.sub(player.dec.carbon14DecayPerSecond.mul(delta))
+            player.dec.carbon14 = player.dec.carbon14.sub(player.dec.carbon14DecayPerSecond.mul(delta)).max(0)
         } else
         {
             player.dec.carbon14 = new Decimal(0)
@@ -206,7 +206,7 @@
 
         if (player.dec.magnesium28.gt(0))
         {
-            player.dec.magnesium28 = player.dec.magnesium28.sub(player.dec.magnesium28DecayPerSecond.mul(delta))
+            player.dec.magnesium28 = player.dec.magnesium28.sub(player.dec.magnesium28DecayPerSecond.mul(delta)).max(0)
         } else
         {
             player.dec.magnesium28 = new Decimal(0)
@@ -219,7 +219,7 @@
 
         if (player.dec.aluminum28.gt(0))
         {
-            player.dec.aluminum28 = player.dec.aluminum28.sub(player.dec.aluminum28DecayPerSecond.mul(delta))
+            player.dec.aluminum28 = player.dec.aluminum28.sub(player.dec.aluminum28DecayPerSecond.mul(delta)).max(0)
         } else
         {
             player.dec.aluminum28 = new Decimal(0)
@@ -246,7 +246,7 @@
 
         if (player.dec.dysprosium154.gt(0))
         {
-            player.dec.dysprosium154 = player.dec.dysprosium154.sub(player.dec.dysprosium154DecayPerSecond.mul(delta))
+            player.dec.dysprosium154 = player.dec.dysprosium154.sub(player.dec.dysprosium154DecayPerSecond.mul(delta)).max(0)
         } else
         {
             player.dec.dysprosium154 = new Decimal(0)
@@ -262,7 +262,7 @@
 
         if (player.dec.gadolinium150.gt(0))
         {
-            player.dec.gadolinium150 = player.dec.gadolinium150.sub(player.dec.gadolinium150DecayPerSecond.mul(delta))
+            player.dec.gadolinium150 = player.dec.gadolinium150.sub(player.dec.gadolinium150DecayPerSecond.mul(delta)).max(0)
         } else
         {
             player.dec.gadolinium150 = new Decimal(0)
@@ -278,7 +278,7 @@
 
         if (player.dec.samarium146.gt(0))
         {
-            player.dec.samarium146 = player.dec.samarium146.sub(player.dec.samarium146DecayPerSecond.mul(delta))
+            player.dec.samarium146 = player.dec.samarium146.sub(player.dec.samarium146DecayPerSecond.mul(delta)).max(0)
         } else
         {
             player.dec.samarium146 = new Decimal(0)
