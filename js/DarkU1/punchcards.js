@@ -2981,7 +2981,7 @@ addLayer("pu", {
                     !getLevelableTier(this.layer, this.id, true) ? "<span style='color:gray'>" : "",
                     "<u>Active</u><br>",
                     "Unlocks evolved boosts (in light extractor)</small><br>",
-                    "x" + format(this.effect()[0]) + " to effective deposited shard count<br><small>(Based on punchcard level)</small><br>",
+                    "x" + format(this.effect()[0]) + " to effective deposited shards<br>",
                     !getLevelableTier(this.layer, this.id, true) ? "</span>" : "",
                     "<u>Passive</u><br>",
                     "x" + format(this.effect()[1]) + " to ESC",

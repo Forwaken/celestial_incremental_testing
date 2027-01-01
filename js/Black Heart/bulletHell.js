@@ -8374,21 +8374,20 @@ BHB.warning = {
 
 BHB.bloodwordCurse = {
     codeFunc() {
-        const act = bulletHellNeo.actions["bloodwordCurse"];
-        act.targetText = (act.targetText || "PURGE SYSTEM").toUpperCase();
-        act.dps = act.dps || 100;
-        act.damageInterval = act.damageInterval || 250;
-        act.lockMovement = act.lockMovement ?? true;
-        act.caseSensitive = act.caseSensitive ?? false;
+        bulletHellNeo.actions["bloodwordCurse"].targetText = (bulletHellNeo.actions["bloodwordCurse"].targetText || "PURGE SYSTEM").toUpperCase();
+        bulletHellNeo.actions["bloodwordCurse"].dps = bulletHellNeo.actions["bloodwordCurse"].dps || 100;
+        bulletHellNeo.actions["bloodwordCurse"].damageInterval = bulletHellNeo.actions["bloodwordCurse"].damageInterval || 250;
+        bulletHellNeo.actions["bloodwordCurse"].lockMovement = bulletHellNeo.actions["bloodwordCurse"].lockMovement ?? true;
+        bulletHellNeo.actions["bloodwordCurse"].caseSensitive = bulletHellNeo.actions["bloodwordCurse"].caseSensitive ?? false;
 
-        act._typedIndex = 0;
-        act._completed = false;
-        act._damageTimer = 0;
-        act._errorFlash = 0;
+        bulletHellNeo.actions["bloodwordCurse"]._typedIndex = 0;
+        bulletHellNeo.actions["bloodwordCurse"]._completed = false;
+        bulletHellNeo.actions["bloodwordCurse"]._damageTimer = 0;
+        bulletHellNeo.actions["bloodwordCurse"]._errorFlash = 0;
 
         bulletHellNeo.duration = 999999;
 
-        if (act.lockMovement) {
+        if (bulletHellNeo.actions["bloodwordCurse"].lockMovement) {
             bulletHellNeo.px = bulletHellNeo.width / 2;
             bulletHellNeo.py = bulletHellNeo.height * 0.65;
             bulletHellNeo.vx = 0;
@@ -8397,22 +8396,22 @@ BHB.bloodwordCurse = {
 
         // Shared character validation logic
         const processInputChar = (rawChar) => {
-            if (!bulletHellNeo.active || act._completed) return;
+            if (!bulletHellNeo.running || bulletHellNeo.actions["bloodwordCurse"]._completed) return;
 
-            const expectedChar = act.targetText[act._typedIndex];
-            const inputChar = act.caseSensitive ? rawChar : rawChar.toUpperCase();
-            const targetChar = act.caseSensitive ? expectedChar : expectedChar.toUpperCase();
+            const expectedChar = bulletHellNeo.actions["bloodwordCurse"].targetText[bulletHellNeo.actions["bloodwordCurse"]._typedIndex];
+            const inputChar = bulletHellNeo.actions["bloodwordCurse"].caseSensitive ? rawChar : rawChar.toUpperCase();
+            const targetChar = bulletHellNeo.actions["bloodwordCurse"].caseSensitive ? expectedChar : expectedChar.toUpperCase();
 
             if (inputChar === targetChar) {
-                act._typedIndex++;
-                if (act._typedIndex >= act.targetText.length) {
-                    act._completed = true;
+                bulletHellNeo.actions["bloodwordCurse"]._typedIndex++;
+                if (bulletHellNeo.actions["bloodwordCurse"]._typedIndex >= bulletHellNeo.actions["bloodwordCurse"].targetText.length) {
+                    bulletHellNeo.actions["bloodwordCurse"]._completed = true;
 
                     // Clean up DOM input and listeners
-                    if (act._mobileInput && act._mobileInput.parentNode) {
-                        act._mobileInput.remove();
+                    if (bulletHellNeo.actions["bloodwordCurse"]._mobileInput && bulletHellNeo.actions["bloodwordCurse"]._mobileInput.parentNode) {
+                        bulletHellNeo.actions["bloodwordCurse"]._mobileInput.remove();
                     }
-                    window.removeEventListener("keydown", act._keyHandler);
+                    window.removeEventListener("keydown", bulletHellNeo.actions["bloodwordCurse"]._keyHandler);
 
                     if (bulletHellNeo.floatingTexts) {
                         bulletHellNeo.floatingTexts.push({
@@ -8430,18 +8429,18 @@ BHB.bloodwordCurse = {
                     }, 500);
                 }
             } else {
-                act._errorFlash = 14;
+                bulletHellNeo.actions["bloodwordCurse"]._errorFlash = 14;
             }
         };
 
         // Desktop keyboard listener
-        act._keyHandler = function(e) {
+        bulletHellNeo.actions["bloodwordCurse"]._keyHandler = function(e) {
             if (e.key.length === 1) {
                 processInputChar(e.key);
                 e.preventDefault();
             }
         };
-        window.addEventListener("keydown", act._keyHandler);
+        window.addEventListener("keydown", bulletHellNeo.actions["bloodwordCurse"]._keyHandler);
 
         // Mobile hidden input deployment
         const overlay = document.getElementById("bh-overlay");
@@ -8462,17 +8461,17 @@ BHB.bloodwordCurse = {
             input.style.top = "0";
 
             overlay.appendChild(input);
-            act._mobileInput = input;
+            bulletHellNeo.actions["bloodwordCurse"]._mobileInput = input;
 
             // Programmatic focus
             input.focus();
 
             // Mobile browsers require a user gesture to summon keyboards; bind touch/click as fallback
-            act._focusHandler = () => {
-                if (!act._completed && act._mobileInput) act._mobileInput.focus();
+            bulletHellNeo.actions["bloodwordCurse"]._focusHandler = () => {
+                if (!bulletHellNeo.actions["bloodwordCurse"]._completed && bulletHellNeo.actions["bloodwordCurse"]._mobileInput) bulletHellNeo.actions["bloodwordCurse"]._mobileInput.focus();
             };
-            overlay.addEventListener("touchstart", act._focusHandler, { passive: true });
-            overlay.addEventListener("click", act._focusHandler);
+            overlay.addEventListener("touchstart", bulletHellNeo.actions["bloodwordCurse"]._focusHandler, { passive: true });
+            overlay.addEventListener("click", bulletHellNeo.actions["bloodwordCurse"]._focusHandler);
 
             // Listen to virtual keyboard input stream
             input.addEventListener("input", (e) => {
@@ -8500,9 +8499,9 @@ BHB.bloodwordCurse = {
                 ctx.save();
                 ctx.translate(b.x, b.y);
 
-                const text = act.targetText;
-                const idx = act._typedIndex;
-                const completed = act._completed;
+                const text = bulletHellNeo.actions["bloodwordCurse"].targetText;
+                const idx = bulletHellNeo.actions["bloodwordCurse"]._typedIndex;
+                const completed = bulletHellNeo.actions["bloodwordCurse"]._completed;
 
                 ctx.font = "bold 28px 'Courier New', monospace";
                 ctx.textBaseline = "middle";
@@ -8574,7 +8573,7 @@ BHB.bloodwordCurse = {
 
                 const borderColor = completed
                     ? "#540212"
-                    : (act._errorFlash > 0 ? "#540212" : "rgba(121, 36, 40, 0.7)");
+                    : (bulletHellNeo.actions["bloodwordCurse"]._errorFlash > 0 ? "#540212" : "rgba(121, 36, 40, 0.7)");
                 ctx.lineWidth = 2.5;
                 ctx.strokeStyle = borderColor;
                 if (!options.performanceMode) {
@@ -8589,10 +8588,10 @@ BHB.bloodwordCurse = {
                 ctx.textAlign = "center";
                 ctx.fillStyle = completed
                     ? "#540212"
-                    : (act._errorFlash > 0 ? "#ef4444" : "#facc15");
+                    : (bulletHellNeo.actions["bloodwordCurse"]._errorFlash > 0 ? "#ef4444" : "#facc15");
                 const label = completed
                     ? "OVERRIDE ACCEPTED — BLEED HALTED"
-                    : (act._errorFlash > 0 ? "INVALID KEYSTROKE — DECAY ACCELERATING" : "TYPE TO HALT HP DECAY");
+                    : (bulletHellNeo.actions["bloodwordCurse"]._errorFlash > 0 ? "INVALID KEYSTROKE — DECAY ACCELERATING" : "TYPE TO HALT HP DECAY");
                 ctx.fillText(label, 0, -boxH / 2 + 18);
 
                 // 6. Draw Centered Lines & Caret
@@ -8613,10 +8612,10 @@ BHB.bloodwordCurse = {
                             ctx.fillStyle = "#540212";
                         } else if (i === idx && !completed) {
                             const pulse = (Math.sin(Date.now() * 0.015) + 1) * 0.5;
-                            ctx.fillStyle = act._errorFlash > 0 ? "#ef4444" : "#ffffff";
+                            ctx.fillStyle = bulletHellNeo.actions["bloodwordCurse"]._errorFlash > 0 ? "#ef4444" : "#ffffff";
 
                             ctx.save();
-                            ctx.fillStyle = act._errorFlash > 0 ? "#ef4444" : `rgba(121, 36, 40, ${0.5 + pulse * 0.5})`;
+                            ctx.fillStyle = bulletHellNeo.actions["bloodwordCurse"]._errorFlash > 0 ? "#ef4444" : `rgba(121, 36, 40, ${0.5 + pulse * 0.5})`;
                             ctx.fillRect(cursorX - 1, lineY + 16, charWidth + 2, 3);
                             ctx.restore();
                         } else {
@@ -8642,36 +8641,37 @@ BHB.bloodwordCurse = {
     },
 
     moveFunc() {
-        const act = bulletHellNeo.actions["bloodwordCurse"];
         const dt = bulletHellNeo.delta || 1;
         const dtMs = bulletHellNeo.deltaMs || 16.67;
 
-        if (!act._completed) {
+
+        if (!bulletHellNeo.actions["bloodwordCurse"]._completed) {
             bulletHellNeo.duration = 999999;
+            bulletHellNeo.actions["bloodwordCurse"].duration = 999999
         }
 
-        if (!bulletHellNeo.active) {
-            if (act._keyHandler) window.removeEventListener("keydown", act._keyHandler);
-            if (act._mobileInput && act._mobileInput.parentNode) act._mobileInput.remove();
+        if (!bulletHellNeo.running) {
+            if (bulletHellNeo.actions["bloodwordCurse"]._keyHandler) window.removeEventListener("keydown", bulletHellNeo.actions["bloodwordCurse"]._keyHandler);
+            if (bulletHellNeo.actions["bloodwordCurse"]._mobileInput && bulletHellNeo.actions["bloodwordCurse"]._mobileInput.parentNode) bulletHellNeo.actions["bloodwordCurse"]._mobileInput.remove();
             return
         }
 
-        if (act._errorFlash > 0) act._errorFlash -= dt;
+        if (bulletHellNeo.actions["bloodwordCurse"]._errorFlash > 0) bulletHellNeo.actions["bloodwordCurse"]._errorFlash -= dt;
 
-        if (act.lockMovement && !act._completed) {
+        if (bulletHellNeo.actions["bloodwordCurse"].lockMovement && !bulletHellNeo.actions["bloodwordCurse"]._completed) {
             bulletHellNeo.px = bulletHellNeo.width / 2;
             bulletHellNeo.py = bulletHellNeo.height * 0.65;
             bulletHellNeo.vx = 0;
             bulletHellNeo.vy = 0;
         }
 
-        if (!act._completed) {
-            act._damageTimer = (act._damageTimer || 0) + dtMs;
+        if (!bulletHellNeo.actions["bloodwordCurse"]._completed) {
+            bulletHellNeo.actions["bloodwordCurse"]._damageTimer = (bulletHellNeo.actions["bloodwordCurse"]._damageTimer || 0) + dtMs;
 
-            if (act._damageTimer >= act.damageInterval) {
-                act._damageTimer %= act.damageInterval;
+            if (bulletHellNeo.actions["bloodwordCurse"]._damageTimer >= bulletHellNeo.actions["bloodwordCurse"].damageInterval) {
+                bulletHellNeo.actions["bloodwordCurse"]._damageTimer %= bulletHellNeo.actions["bloodwordCurse"].damageInterval;
 
-                const damagePerTick = act.dps * (act.damageInterval / 1000);
+                const damagePerTick = bulletHellNeo.actions["bloodwordCurse"].dps * (bulletHellNeo.actions["bloodwordCurse"].damageInterval / 1000);
                 if (typeof bhAttack === "function") {
                     bhAttack(damagePerTick, 3, 0, "allPlayer");
                 }
