@@ -55,6 +55,7 @@ class BulletHell {
         this.actions = actions
         for (let i in this.actions) {
             if (!this.actions[i].duration) this.actions[i].duration = -1000
+            if (!this.actions[i].start) this.actions[i].start = 0
         }
         this.exitActions = [exitAction]
         this.bullets = []
@@ -314,6 +315,8 @@ class BulletHell {
         for (let i in this.actions) {
             if (BHB[i].codeFunc) this.actions[i].codeFunc = BHB[i].codeFunc
             if (BHB[i].moveFunc) this.actions[i].moveFunc = BHB[i].moveFunc
+            if (!this.actions[i].duration) this.actions[i].duration = -1000
+            if (!this.actions[i].start) this.actions[i].start = 0
             this.actions[i].lastTime = false
 
             if (this.actions[i].codeFunc) this.actions[i].codeFunc()
@@ -560,6 +563,8 @@ class BulletHell {
         for (let i in actions) {
             if (BHB[i].codeFunc) this.actions[i].codeFunc = BHB[i].codeFunc
             if (BHB[i].moveFunc) this.actions[i].moveFunc = BHB[i].moveFunc
+            if (!this.actions[i].duration) this.actions[i].duration = -1000
+            if (!this.actions[i].start) this.actions[i].start = 0
             this.actions[i].lastTime = false
 
             if (this.actions[i].codeFunc) this.actions[i].codeFunc()
@@ -868,14 +873,18 @@ class BulletHell {
 
         // Action update functions
         for (let i in this.actions) {
-            if (this.actions[i].moveFunc) this.actions[i].moveFunc()
-            if (this.actions[i].duration && this.actions[i].duration >= -999) {
-                if (this.actions[i].duration <= 0) {
-                    if (this.actions[i].endAction) this.actions[i].endAction()
-                    delete this.actions[i]
-                } else if (this.actions[i].duration > 0) {
-                    Math.max(this.actions[i].duration -= (this.deltaMs / 1e3), 0)
+            if (this.actions[i].start <= 0) {
+                if (this.actions[i].moveFunc) this.actions[i].moveFunc()
+                if (this.actions[i].duration && this.actions[i].duration >= -999) {
+                    if (this.actions[i].duration <= 0) {
+                        if (this.actions[i].endAction) this.actions[i].endAction()
+                        delete this.actions[i]
+                    } else if (this.actions[i].duration > 0) {
+                        Math.max(this.actions[i].duration -= (this.deltaMs / 1e3), 0)
+                    }
                 }
+            } else {
+                Math.max(this.actions[i].start -= (this.deltaMs / 1e3), 0)
             }
         }
         if (Object.keys(this.actions).length <= 0) this.removeArena()
@@ -891,6 +900,10 @@ class BulletHell {
                 if (b.x > bulletHellNeo.width - b.r + boxL) {b.x = bulletHellNeo.width - b.r + boxL; b.vx *= -1; if (b.angle) b.angle = Math.PI-b.angle}
                 if (b.y < b.r + boxT) {b.y = b.r + boxT; b.vy *= -1; if (b.angle) b.angle = -b.angle}
                 if (b.y > bulletHellNeo.height - b.r + boxT) {b.y = bulletHellNeo.height - b.r + boxT; b.vy *= -1; if (b.angle) b.angle = -b.angle}
+            }
+            if (b.lifespan) {
+                Math.max(b.lifespan -= (this.deltaMs / 1e3), 0)
+                if (b.lifespan <= 0) b._dead = true
             }
         }
 
@@ -931,6 +944,7 @@ class BulletHell {
 
         // Check collision between player and each bullet (Optimized via AABB & squared distance)
         for (let b of this.bullets) {
+            if (b.safe) continue
             if (b.yellow && b._yellowState !== "striking") continue // Yellow bullets can't hit yet
             let playerX = this.px + (this.subArena ? this.subx : 0)
             let playerY = this.py + (this.subArena ? this.suby : 0)

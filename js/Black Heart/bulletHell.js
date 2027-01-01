@@ -8333,6 +8333,41 @@ window.bulletHellAniciffoUltimate = function(actionValues = {}, values = {}, exi
     return bulletHell({ "aniciffoUltimate": actionValues }, values, exitAction);
 };
 
+BHB.warning = {
+    codeFunc() {
+        let text = bulletHellNeo.actions["warning"].text ?? ""
+        let color = bulletHellNeo.actions["warning"].color ?? "#fff"
+        let size = bulletHellNeo.actions["warning"].size ?? 32
+        let life = bulletHellNeo.actions["warning"].duration ?? undefined
+        bulletHellNeo.bullets.push({
+            name: "text",
+            boxRender: true,
+            safe: true,
+            x: bulletHellNeo.width / 2,
+            y: bulletHellNeo.height / 2,
+            vx: 0,
+            vy: 0,
+            r: size,
+            text: text,
+            color: color,
+            lifespan: life,
+            draw(b, ctx) {
+                ctx.save();
+                ctx.font = 'bold ' + size + 'px monospace';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'top';
+                ctx.fillStyle = b.color;
+                if (!options.performanceMode) {
+                    ctx.shadowColor = '#000';
+                    ctx.shadowBlur = 6;
+                }
+                ctx.fillText(b.text, bulletHellNeo.width / 2, bulletHellNeo.height / 2);
+                ctx.restore();
+            }
+        });
+    }
+}
+
 // ============================================================================
 // TYPING DRAIN ATTACK (BHB.typingDrain) — HIGH-VISIBILITY HUD
 // ============================================================================

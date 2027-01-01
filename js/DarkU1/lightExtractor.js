@@ -248,7 +248,11 @@
                 player.cb.paragonShards = player.cb.paragonShards.sub(player.le.paraInput)
                 player.le.evolutionBoost = player.le.potentialBoost
             },
-            style: {width: '360px', minHeight: '100px', lineHeight: "1", borderRadius: "30px", fontSize: "16px", color: "white"},
+            style() {
+                let look = {width: "360px", minHeight: "80px", fontSize: "12px", borderRadius: "15px", color: "white", border: "3px solid #384166"}
+                !this.canClick() ? look.backgroundColor =  "#361e1e" : look.backgroundColor = "black"
+                return look
+            },
         },
         11: {
             title() { return "<h2>Reset everything in this universe for stored starmetal alloy.<br>Req: " + format(player.le.starmetalAlloyReq) + " Points" },
@@ -1353,34 +1357,37 @@
                 embedLayer: 'pu',
             },
             "Evolved Boosts": {
-                buttonStyle() { return { border: "2px solid #384166", background: "linear-gradient(90deg, #d487fd, #4b79ff)", borderRadius: "10px" } },
+                buttonStyle() { return { border: "2px solid #384166", background: "linear-gradient(90deg, #3f284b, #16244c)", borderRadius: "10px" } },
                 unlocked() { return getLevelableTier("pu", 310, true) },
                 content: [
                     ["blank", "25px"],
-                            ["left-row", [
-            ["tooltip-row", [
-                ["raw-html", "<img src='resources/evoShard.png'style='width:40px;height:40px;margin:5px'></img>", {width: "50px", height: "50px", display: "block"}],
-                ["raw-html", () => { return formatShortWhole(player.cb.evolutionShards)}, {width: "93px", height: "50px", color: "#d487fd", display: "inline-flex", alignItems: "center", paddingLeft: "5px"}],
-                ["raw-html", "<div class='bottomTooltip'>Evolution Shards<hr><small>(Gained from check back buttons)</small></div>"],
-            ], {width: "148px", height: "50px", borderRight: "2px solid #7f7f7f"}],
-            ["tooltip-row", [
-                ["raw-html", "<img src='resources/paragonShard.png'style='width:40px;height:40px;margin:5px'></img>", {width: "50px", height: "50px", display: "block"}],
-                ["raw-html", () => { return formatShortWhole(player.cb.paragonShards)}, {width: "95px", height: "50px", color: "#4C64FF", display: "inline-flex", alignItems: "center", paddingLeft: "5px"}],
-                ["raw-html", "<div class='bottomTooltip'>Paragon Shards<hr><small>(Gained from XPBoost buttons)</small></div>"],
-            ], {width: "150px", height: "50px"}],
-        ], {width: "300px", height: "50px", backgroundColor: "black", border: "2px solid #7f7f7f", borderRadius: "10px", userSelect: "none"}],
+                    ["left-row", [
+                        ["tooltip-row", [
+                            ["raw-html", "<img src='resources/evoShard.png'style='width:40px;height:40px;margin:5px'></img>", {width: "50px", height: "50px", display: "block"}],
+                            ["raw-html", () => { return formatShortWhole(player.cb.evolutionShards)}, {width: "93px", height: "50px", color: "#d487fd", display: "inline-flex", alignItems: "center", paddingLeft: "5px"}],
+                            ["raw-html", "<div class='bottomTooltip'>Evolution Shards<hr><small>(Gained from check back buttons)</small></div>"],
+                        ], {width: "148px", height: "50px", borderRight: "2px solid #384166"}],
+                        ["tooltip-row", [
+                            ["raw-html", "<img src='resources/paragonShard.png'style='width:40px;height:40px;margin:5px'></img>", {width: "50px", height: "50px", display: "block"}],
+                            ["raw-html", () => { return formatShortWhole(player.cb.paragonShards)}, {width: "95px", height: "50px", color: "#4C64FF", display: "inline-flex", alignItems: "center", paddingLeft: "5px"}],
+                            ["raw-html", "<div class='bottomTooltip'>Paragon Shards<hr><small>(Gained from XPBoost buttons)</small></div>"],
+                        ], {width: "150px", height: "50px"}],
+                    ], {width: "300px", height: "50px", backgroundColor: "black", border: "2px solid #384166", borderRadius: "10px", userSelect: "none"}],
                     ["blank", "25px"],
-                    ["top-column", [
-                ["raw-html", "Evo-Shards", {color: "white", fontSize: "40px", fontFamily: "monospace"}],
-                ["blank", "5px"],
-                ["text-input", "evoInput", {width: "320px", height: "80px", backgroundColor: "rgba(0,0,0,0.4)", color: "white", fontSize: "40px", border: "0px", padding: "0px 10px"}],
-                ["blank", "5px"],
-                ["raw-html", "Para-Shards", {color: "white", fontSize: "40px", fontFamily: "monospace"}],
-                ["blank", "5px"],
-                ["text-input", "paraInput", {width: "320px", height: "80px", backgroundColor: "rgba(0,0,0,0.4)", color: "white", fontSize: "40px", border: "0px", padding: "0px 10px"}],
-                ["blank", "8px"],
-                ["clickable", 1],
-            ], () => {return {width: "400px", height: "400px", padding: "10px", background: "linear-gradient(90deg, #d487fd, #4b79ff)", borderRadius: "10px", marginLeft: "20px"}}],
+                    ["row", [
+                        ["style-column", [
+                            ["raw-html", "Evo-Shards", {color: "white", fontSize: "24px", fontFamily: "monospace"}],
+                            ["blank", "5px"],
+                            ["text-input", "evoInput", {width: "180px", height: "40px", backgroundColor: "rgba(0,0,0,0.4)", color: "white", fontSize: "20px", border: "0px", borderRadius: "20px", padding: "0px 10px"}],
+                        ], {width: "200px", padding: "10px", background: "#3f284b", border: "3px solid #384166", borderRadius: "20px", marginRight: "50px"}],
+                        ["style-column", [
+                            ["raw-html", "Para-Shards", {color: "white", fontSize: "24px", fontFamily: "monospace"}],
+                            ["blank", "5px"],
+                            ["text-input", "paraInput", {width: "180px", height: "40px", backgroundColor: "rgba(0,0,0,0.4)", color: "white", fontSize: "20px", border: "0px", borderRadius: "20px", padding: "0px 10px"}],
+                        ], {width: "200px", padding: "10px", background: "#16244c", border: "3px solid #384166", borderRadius: "20px"}],
+                    ]],
+                    ["blank", "20px"],
+                    ["clickable", 1],
                 ]
             },
         },

@@ -837,7 +837,6 @@ BHC.aleph = {
                         }, 32000)
                         player.bh.celestialite.attackID = 15
                     } else {
-                        console.log("ye")
                         player.bh.celestialite.health = new Decimal(50)
                         if (player.bh.characters[0].id != "none") player.bh.characters[0].stun = ["hard", new Decimal(5)]
                         if (player.bh.characters[1].id != "none") player.bh.characters[1].stun = ["hard", new Decimal(5)]
@@ -848,7 +847,7 @@ BHC.aleph = {
                                 if (i == 9) player.bh.celestialite.attackID = 16
                             }, i*300)
                         }
-                        player.bh.celestialite.attackID += 1
+                        player.bh.celestialite.attackID = 15
                     }
                 }
                 if (player.bh.celestialite.attackID >= 16) {

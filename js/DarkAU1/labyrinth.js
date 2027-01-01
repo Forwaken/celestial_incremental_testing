@@ -397,7 +397,7 @@ addLayer("anl", {
             currencyDisplayName: "Celestial Radiation",
             currencyInternalName: "celestialRadiation",
             style() {
-                let look = {borderRadius: "15px", width: "120px", height: "120px", color: "white", fontSize: "9px", margin: "2px", border: "3px solid rgba(0,0,0,0.5)", borderRadius: "15px",}
+                let look = {borderRadius: "15px", width: "120px", height: "120px", color: "white", fontSize: "9px", lineHeight: "1.2", margin: "2px", border: "3px solid rgba(0,0,0,0.5)", borderRadius: "15px",}
                 hasUpgrade(this.layer, this.id) ? look.backgroundColor = "#1a3b0f" : !canAffordUpgrade(this.layer, this.id) ? look.backgroundColor =  "#361e1e" : look.backgroundColor = "#455541"
                 if (!this.canAfford()) {look.background = "black";look.borderColor = "#3d4d39"}
                 return look
@@ -513,12 +513,12 @@ addLayer("anl", {
         },
         43: {
             fullDisplay() {
-                if (!this.canAfford()) return "<h3>Requires Room H completion.</h3>"
+                if (!this.canAfford()) return "<h3>Requires Room H completion and another upgrade.</h3>"
                 return "<h3>Ascended Radiation III</h3><br>Increase the ascension shard chance to 0.025%.<br><br>Cost: 7,500 Celestial Radiation"
             },
             unlocked: true,
             cost: new Decimal(7500),
-            canAfford() { return player.anl.clearedRooms.roomH},
+            canAfford() { return player.anl.clearedRooms.roomH && hasUpgrade("anl", 23)},
             currencyLocation() { return player.anl },
             currencyDisplayName: "Celestial Radiation",
             currencyInternalName: "celestialRadiation",
@@ -597,7 +597,7 @@ addLayer("anl", {
                 if (!player.anl.clearedRooms.roomC) return "<h3>Requires Room C completion.</h3>"
                 return "<h3>Radiation Relinquisher</h3> (" + formatWhole(getBuyableAmount(this.layer, this.id)) + "/20)\n\
                     Boost dark radiation gain.\n\
-                    Currently: ^" + format(tmp[this.layer].buyables[this.id].effect) + "\n\ \n\
+                    Currently: ^" + format(tmp[this.layer].buyables[this.id].effect, 3) + "\n\ \n\
                     Cost: " + formatWhole(tmp[this.layer].buyables[this.id].cost) + "<br>Celestial Radiation"
             },
             buy() {
@@ -4444,20 +4444,25 @@ BHC.aniciffoBoss = {
                     player.bh.celestialite.attackID += 1
                 }      
                 if (player.bh.celestialite.health.lt(100000) && player.bh.celestialite.attackID == 14) {
-                    bulletHell(
-                    {
+                    bulletHell({
+                        "warning": {
+                            text: "Stay Still!",
+                            color: "#b68c18",
+                            size: 32,
+                            duration: 3,
+                        },
                         "aniciffoArrowChaos": {
                             arrowPerSec: 50,      // balanced rate to weave between lasers
-                            arrowSpeed: 26,                   
+                            arrowSpeed: 10,
                             arrowLength: 72,
                             arrowWidth: 12,
                             headSize: 14,
                             damage: 26,
                             redChance: 1,
-                            orbitTriggerDist: 140
+                            orbitTriggerDist: 140,
+                            start: 3,
                         },
-                    }
-                    , {width: window.innerWidth, height: window.innerHeight,transparent: true,duration: 20, pSpeed: 12.5})
+                    } , {width: window.innerWidth, height: window.innerHeight,transparent: true, duration: 20, pSpeed: 12.5})
                     player.bh.celestialite.attackID += 1
                 }      
                 if (player.bh.celestialite.health.lt(90000) && player.bh.celestialite.attackID == 15) {
