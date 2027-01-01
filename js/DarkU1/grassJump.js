@@ -59,8 +59,8 @@ addLayer("dgj", {
         player.dgj.milestone2Effect = Decimal.pow(2, player.dgj.grassJump)
         player.dgj.milestone3Effect = Decimal.pow(1.05, player.dgj.grassJump)
         player.dgj.milestone5Effect = buyableEffect("dgr", 13).mul(levelableEffect("spet", 206)[0]).mul(buyableEffect("st", 102))
-        player.dgj.milestone6Effect = Decimal.pow(1.01, player.dgj.grassJump.sub(11).max(0))
-        player.dgj.milestone7Effect = Decimal.pow(1.05, player.dgj.grassJump.sub(15).max(0))
+        player.dgj.milestone6Effect = player.dgj.grassJump.sub(11).div(100).add(1).min(1.2).max(0)
+        player.dgj.milestone7Effect = player.dgj.grassJump.sub(15).div(20).add(1).max(0)
 
         player.dgj.grassJumpersGain = player.dgj.grassJump.div(10).mul(Decimal.pow(1.2, player.dgj.grassJump))
         if (getLevelableTier("pu", 308, true)) player.dgj.grassJumpersGain = player.dgj.grassJumpersGain.mul(levelableEffect("pu", 308)[0])
@@ -351,7 +351,10 @@ addLayer("dgj", {
         },
         13: {
             requirementDescription: "4 Grass Jumps",
-            effectDescription() { return "Decreases eclipse timer tickspeed by 5% per grass jump<br>Currently: /" + format(player.dgj.milestone3Effect) + "." },
+            effectDescription() {
+                if (getLevelableTier("pu", 403, true)) return "Increases eclipse timer tickspeed by 5% per grass jump<br>Currently: x" + format(player.dgj.milestone3Effect) + "."
+                return "Decreases eclipse timer tickspeed by 5% per grass jump<br>Currently: /" + format(player.dgj.milestone3Effect) + "."
+            },
             done() { return player.dgj.grassJump.gte(4) },
             style() {
                 let look = {width: "500px", minHeight: "75px", color: "white", border: "3px solid #00488F", borderTop: "0px", borderRadius: "0px"}
@@ -381,7 +384,10 @@ addLayer("dgj", {
         },
         16: {
             requirementDescription: "12 Grass Jumps",
-            effectDescription() { return "Replace the formulas for the dark grass buyables and scale the dark grass buyables by 1% per grass jump, starting at 12<br>Currently: x" + format(player.dgj.milestone6Effect) + "." },
+            effectDescription() {
+                if (player.dgj.milestone6Effect.gte(1.2)) return "Replace the formulas for the dark grass buyables and scale the dark grass buyables by +1% per grass jump, starting at 12, capping at +20%<br>Currently: x" + format(player.dgj.milestone6Effect) + ". <small style='#f88'>[HARDCAPPED]</small>"
+                return "Replace the formulas for the dark grass buyables and scale the dark grass buyables by +1% per grass jump, starting at 12, capping at +20%<br>Currently: x" + format(player.dgj.milestone6Effect) + "."
+            },
             done() { return player.dgj.grassJump.gte(12) },
             style() {
                 let look = {width: "500px", minHeight: "75px", color: "white", border: "3px solid #00488F", borderTop: "0px", borderRadius: "0px"}
@@ -391,7 +397,7 @@ addLayer("dgj", {
         },
         17: {
             requirementDescription: "16 Grass Jumps",
-            effectDescription() { return "Increase space pet xp gain by 5% per grass jump, starting at 16<br>Currently: x" + format(player.dgj.milestone7Effect) + "." },
+            effectDescription() { return "Increase space pet xp gain by +5% per grass jump, starting at 16<br>Currently: x" + format(player.dgj.milestone7Effect) + "." },
             done() { return player.dgj.grassJump.gte(16) },
             style() {
                 let look = {width: "500px", minHeight: "75px", color: "white", border: "3px solid #00488F", borderTop: "0px", borderRadius: "0px"}

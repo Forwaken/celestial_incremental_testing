@@ -705,7 +705,10 @@
         },
         109: {
             requirementDescription() {return formatWhole(this.cycleReq()) + " " + layers.prj.projects[this.projectId()].title + " Project ↻"},
-            effectDescription() { return "<small>/1.5 to the eclipse timer tickspeed.</small>" },
+            effectDescription() {
+                if (getLevelableTier("pu", 403, true)) return "<small>x1.5 to the eclipse timer tickspeed.</small>"
+                return "<small>/1.5 to the eclipse timer tickspeed.</small>"
+            },
             cycleReq() { return new Decimal(9) },
             projectId() { return 1 },
             unlocked() { return hasMilestone(this.layer, this.id - 3) && hasMilestone("prj", 201) },

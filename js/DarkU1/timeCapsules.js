@@ -232,9 +232,14 @@
             cost(x) { return this.costGrowth().pow(x || getBuyableAmount(this.layer, this.id)).mul(this.costBase()) },
             canAfford() { return this.currency().gte(this.cost()) },
             title() {
+                if (getLevelableTier("pu", 403, true)) return "Running into Time"
                 return "Running Out of Time"
             },
             display() {
+                if (getLevelableTier("pu", 403, true)) {
+                    return "which are increasing the eclipse timer tickspeed by x" + format(tmp[this.layer].buyables[this.id].effect, 1) + ".\n\
+                        Cost: " + format(tmp[this.layer].buyables[this.id].cost) + " Time Energy"
+                }
                 return "which are reducing the eclipse timer tickspeed by /" + format(tmp[this.layer].buyables[this.id].effect, 1) + ".\n\
                     Cost: " + format(tmp[this.layer].buyables[this.id].cost) + " Time Energy"
             },

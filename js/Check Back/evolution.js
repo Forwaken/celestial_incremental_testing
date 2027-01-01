@@ -1354,19 +1354,20 @@ addLayer("ev8", {
                 player.cbs.ascensionShards = player.cbs.ascensionShards.add(player.ev8.ascTimers[0].base)
                 player.ev8.ascTimers[0].current = player.ev8.ascTimers[0].max
                 doPopup("none", "+" + formatWhole(player.ev8.ascTimers[0].base) + " Shards of Ascension!", "Shard Obtained!", 5, "#c6f7ff", "resources/ascensionShard.png")
-                playAscensionEffect(9000, {
-                    texts: [
-                    "ASCENDANT RELIC RECOVERED",
-                    "RITUAL UNECESSARY",
-                    "FRAMEWORK OF THE TRUE ASCENDANT",
-                    "SHARD OF ASCENSION OBTAINED"
-                ]
-                });
+                if (!options.performanceMode) {
+                    playAscensionEffect(9000, {
+                        texts: [
+                        "ASCENDANT RELIC RECOVERED",
+                        "RITUAL UNECCESSARY",
+                        "FRAMEWORK OF THE TRUE ASCENDANT",
+                        "SHARD OF ASCENSION OBTAINED"
+                    ]
+                    });
+                }
             },
             style() {
                 let look = {width: "250px", minHeight: "250px", maxHeight: "250px", color: "white", border: "3px solid #000000", borderRadius: "15px", textShadow: "1px 1px 1px black, -1px 1px 1px black, -1px -1px 1px black, 1px -1px 1px black, 0px 0px 3px black"}
-                look.background = tmp[this.layer].clickables[this.id].canClick ? "linear-gradient(180deg, #064666 0%, #032333 50%, #064666 100%)" : "#361e1e"
-                look.backgroundImage = "url(resources/ascensionShardDark.png)"
+                look.background = tmp[this.layer].clickables[this.id].canClick ? "url(resources/ascensionShardDark.png)" : "url(resources/ascensionShardDarker.png)"
                 look.backgroundSize = "244px 244px"
                 return look
             },

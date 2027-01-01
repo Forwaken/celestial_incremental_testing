@@ -1231,11 +1231,10 @@ addLayer("anl", {
                     }, 100*i)
                 }
             },
-            onExit() {
-
-            },
+            onExit() {},
             buttonStyle: {backgroundColor: "white"},
-            style: { width: '350px', height: '275px'},
+            textStyle: {color: "#fffc"},
+            style: {width: "350px", height: "300px", backgroundColor: "#606e2f"},
 
         },
         12: {
@@ -1267,12 +1266,11 @@ addLayer("anl", {
                     }, 100*i)
                 }
             },
-            onExit() {
-
-            },
+            onExit() {},
             unlocked() { return player.anl.clearedRooms.roomE},
             buttonStyle: {backgroundColor: "white"},
-            style: { width: '350px', height: '275px'},
+            textStyle: {color: "#fffc"},
+            style: {width: "350px", height: "300px", backgroundColor: "#606e2f"},
 
         },
         13: {
@@ -1294,14 +1292,12 @@ addLayer("anl", {
             rewardDescription() {
                 return "Unlocks Room F (also requires Nuclear Meltdown), and unlock the hover option for radiation particles. (In particle toggle menu)"
             },
-            onEnter() {
-            },
-            onExit() {
-
-            },
+            onEnter() {},
+            onExit() {},
             unlocked() { return player.anl.clearedRooms.roomE},
             buttonStyle: {backgroundColor: "white"},
-            style: { width: '350px', height: '275px'},
+            textStyle: {color: "#fffc"},
+            style: {width: "350px", height: "300px", backgroundColor: "#606e2f"},
 
         },
         14: {
@@ -1333,12 +1329,11 @@ addLayer("anl", {
                     }, 100*i)
                 }
             },
-            onExit() {
-
-            },
+            onExit() {},
             unlocked() { return player.anl.clearedRooms.roomF},
             buttonStyle: {backgroundColor: "white"},
-            style: { width: '350px', height: '275px'},
+            textStyle: {color: "#fffc"},
+            style: {width: "350px", height: "300px", backgroundColor: "#606e2f"},
 
         },
         15: {
@@ -1363,14 +1358,12 @@ addLayer("anl", {
             rewardDescription() {
                 return "Unlocks Room H, and boost incremental energy gain by x" + format(challengeEffect(this.layer, this.id)) + "."
             },
-            onEnter() {
-            },
-            onExit() {
-
-            },
+            onEnter() {},
+            onExit() {},
             unlocked() { return player.anl.clearedRooms.roomG},
             buttonStyle: {backgroundColor: "white"},
-            style: { width: '350px', height: '275px'},
+            textStyle: {color: "#fffc"},
+            style: {width: "350px", height: "300px", backgroundColor: "#606e2f"},
 
         },
         16: {
@@ -1386,24 +1379,19 @@ addLayer("anl", {
                 return Decimal.add(1, Decimal.mul(0.25, challengeCompletions(this.layer, this.id))).mul(200)
             },
             goalDescription() { return Decimal.add(1, Decimal.mul(0.25, challengeCompletions(this.layer, this.id))).mul(200) + " Soul Energy" },
-            canComplete() {
-                return false
-            },
+            canComplete() {return false},
             rewardEffect() {
                 return Decimal.mul(0.1, challengeCompletions(this.layer, this.id)).add(1)
             },
             rewardDescription() {
                 return "Unlocks ???, and boost maximum soul energy by x" + format(challengeEffect(this.layer, this.id)) + "."
             },
-            onEnter() {
-            },
-            onExit() {
-
-            },
+            onEnter() {},
+            onExit() {},
             unlocked() { return player.anl.clearedRooms.roomH},
-            buttonStyle: {backgroundColor: "white"},
-            style: { width: '350px', height: '275px'},
-
+            buttonStyle: {backgroundColor: "color"},
+            textStyle: {color: "#fffc"},
+            style: {width: "350px", height: "300px", backgroundColor: "#606e2f"},
         },
     },
     infoboxes: {
@@ -1603,8 +1591,8 @@ addLayer("anl", {
                     ["blank", "25px"],
                     ["raw-html", () => { return "All challenges perform a hope/rage level reset."}, { "color": "white", "font-size": "24px", "font-family": "monospace" }], 
                     ["blank", "25px"],
-                    ["row", [["challenge", 11],["challenge", 12],["challenge", 13],]],
-                    ["row", [["challenge", 14],["challenge", 15],["challenge", 16],]],
+                    ["row", [["ex-challenge", 11],["ex-challenge", 12],["ex-challenge", 13],]],
+                    ["row", [["ex-challenge", 14],["ex-challenge", 15],["ex-challenge", 16],]],
                 ]
             },
         },

@@ -97,7 +97,8 @@
         player.db.milestone2Effect = player.du.points.add(1).pow(0.15).div(30).add(1)
         player.db.milestone4Effect = player.db.boosters.sub(11).max(0).pow(0.666).pow_base(2.5)
         player.db.milestone8Effect = player.sma.starmetalAlloy.div(1e10).add(1).log(10).pow(2).div(100).add(1)
-        player.db.milestone9Effect = player.pet.eclipseTimerTickspeedDivisor
+        if (getLevelableTier("pu", 403, true)) player.db.milestone9Effect = player.pet.eclipseTimerTickspeedDivisor.mul(player.pet.eclipseTimerTickspeedMultiplier).add(1).log(10).add(1)
+        else player.db.milestone9Effect = player.pet.eclipseTimerTickspeedDivisor
 
         player.db.permaMilestone4Effect = player.db.bestBoosters.add(1).pow(0.35).div(10).add(1)
 
@@ -259,7 +260,10 @@
         },
         18: {
             requirementDescription: "60 Boosters",
-            effectDescription() { return "/2 to the eclipse timer tickspeed." },
+            effectDescription() {
+                if (getLevelableTier("pu", 403, true)) return "x2 to the eclipse timer tickspeed."
+                return "/2 to the eclipse timer tickspeed."
+            },
             unlocked() { return player.ir.iriditeDefeated && getBuyableAmount("sme", 161).gte(5) },
             done() { return player.db.boosters.gte(60) && getBuyableAmount("sme", 161).gte(5) },
             style() {
@@ -284,7 +288,10 @@
         },
         20: {
             requirementDescription: "90 Boosters",
-            effectDescription() { return "Starmetal alloy reduces the eclipse timer tickspeed.<br>Currently: /" + format(player.db.milestone8Effect) + "." },
+            effectDescription() {
+                if (getLevelableTier("pu", 403, true)) return "Starmetal alloy increases the eclipse timer tickspeed.<br>Currently: x" + format(player.db.milestone8Effect) + "."
+                return "Starmetal alloy reduces the eclipse timer tickspeed.<br>Currently: /" + format(player.db.milestone8Effect) + "."
+            },
             unlocked() { return player.lightRift.interspaceUnlocked },
             done() { return player.db.boosters.gte(90) && player.lightRift.interspaceUnlocked },
             style() {
@@ -295,7 +302,10 @@
         },
         21: {
             requirementDescription: "105 Boosters",
-            effectDescription() { return "Divisors to the eclipse timer tickspeed multiply D1 tickspeed.<br>Currently: x" + format(player.db.milestone9Effect) + "." },
+            effectDescription() {
+                if (getLevelableTier("pu", 403, true)) return "Multipliers to the eclipse timer tickspeed multiply D1 tickspeed at a <i>heavily</i> reduced rate.<br>Currently: x" + format(player.db.milestone9Effect) + "."
+                return "Dividers to the eclipse timer tickspeed multiply D1 tickspeed.<br>Currently: x" + format(player.db.milestone9Effect) + "."
+            },
             unlocked() { return player.lightRift.interspaceUnlocked },
             done() { return player.db.boosters.gte(105) && player.lightRift.interspaceUnlocked },
             style() {
@@ -383,7 +393,10 @@
         },
         106: {
             requirementDescription: "50 Total Boosters",
-            effectDescription() { return "/2 to the eclipse timer tickspeed.<br>"},
+            effectDescription() {
+                if (getLevelableTier("pu", 403, true)) return "x2 to the eclipse timer tickspeed.<br>"
+                return "/2 to the eclipse timer tickspeed.<br>"
+            },
             unlocked() { return player.lightRift.interspaceUnlocked },
             done() { return player.db.bestBoosters.gte(50) && player.lightRift.interspaceUnlocked },
             style() {

@@ -1182,6 +1182,7 @@
             image() { return this.canClick() ? "resources/Pets/forbiddenCoreRarePet.png" : "resources/secret.png"},
             title() { return "Forbidden Core" },
             description() {
+                if (getLevelableTier("pu", 403, true)) return "x" + format(this.effect()[0]) + " to eclipse timer tickspeed.<br>"
                 return "/" + format(this.effect()[0]) + " to eclipse timer tickspeed.<br>"
             },
             levelLimit() { return getLevelableTier(this.layer, this.id).mul(5).add(10).min(50)},

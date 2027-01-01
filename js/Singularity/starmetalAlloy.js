@@ -617,7 +617,10 @@
         206: {
             title: "Eclipse Shard Upgrade VI",
             unlocked: true,
-            description: "Reduce eclipse tickspeed by /1.2.",
+            description() {
+                if (getLevelableTier("pu", 403, true)) return "Increase eclipse timer tickspeed by /1.2"
+                return "Reduce eclipse timer tickspeed by /1.2."
+            },
             cost: new Decimal(75),
             currencyLocation() { return player.sma },
             currencyDisplayName: "Eclipse Shards",

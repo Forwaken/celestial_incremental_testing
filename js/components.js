@@ -471,7 +471,7 @@ function loadVue() {
 			<div v-bind:class="['exChallengeHeader', challengeStyle(layer, data)]" v-bind:style="layers[layer].challenges[data].headerStyle ? run(layers[layer].challenges[data].headerStyle, layers[layer].challenges[data]) : {}">
 				<h3 v-html="tmp[layer].challenges[data].name"></h3>
 			</div>
-			<div v-bind:class="['exChallengeContent']">
+			<div v-bind:class="['exChallengeContent']" v-bind:style="[tmp[layer].challenges[data].textStyle]">
 				<span v-if="layers[layer].challenges[data].fullDisplay" v-html="run(layers[layer].challenges[data].fullDisplay, layers[layer].challenges[data])"></span>
 				<span v-else>
 					<span v-html="run(layers[layer].challenges[data].challengeDescription, layers[layer].challenges[data])"></span><br><br>
