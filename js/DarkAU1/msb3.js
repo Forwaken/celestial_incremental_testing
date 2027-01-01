@@ -4,7 +4,7 @@ addLayer("roomGamma", {
     symbol: "γ", // This appears on the layer's node. Default is the id with the first letter capitalized
     universe: "BH",
     row: 1,
-    branches: [["roomB", "#daff74"]],
+    branches: [["roomBeta", "#daff74"], ["roomH", "#daff74"]],
     position: 0, // Horizontal position within a row. By default it uses the layer id and sorts in alphabetical order,
         onClick() {
         player.anl.selectedRoom = "roomGamma"

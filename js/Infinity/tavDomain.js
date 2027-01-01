@@ -386,7 +386,7 @@ addLayer("tad", {
         // MATTER MODIFIERS
         player.tad.matterBase = new Decimal(0)
         for (let i = 11; i < 46; ) {
-            player.tad.matterBase = player.tad.matterBase.add(buyableEffect("tad", i))
+            if (player.tad.buyables[i].gt(0)) player.tad.matterBase = player.tad.matterBase.add(buyableEffect("tad", i))
             if (i % 10 == 5) {i = i+6} else {i++}
         }
 

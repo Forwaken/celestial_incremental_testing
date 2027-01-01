@@ -152,7 +152,7 @@
         if (hasUpgrade("depth2", 103)) player.p.crystalsToGet = player.p.crystalsToGet.pow(buyableEffect("oi", 22))
 
         // CRYSTALS PER SECOND
-        player.p.crystals = player.p.crystals.add(player.p.crystalsToGet.mul(Decimal.mul(buyableEffect("fa", 202), delta)))
+        player.p.crystals = player.p.crystals.add(player.p.crystalsToGet.mul(Decimal.mul(buyableEffect("fa", 202).sub(1), delta)))
 
         // CRYSTAL EFFECT
         player.p.crystalEffect = player.p.crystals.plus(1).log(10).pow(0.265).mul(0.045).add(1)

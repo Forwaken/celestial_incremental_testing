@@ -190,7 +190,10 @@ addLayer("tera", {
         }
         if (hasUpgrade("tera", "hept8")) player.tera.heptEssencePerSecond = player.tera.heptEssencePerSecond.mul(upgradeEffect("tera", "hept8"))
 
-        if (player.tera.heptEssencePerSecond.gt(1e49)) player.tera.heptEssencePerSecond = player.tera.heptEssencePerSecond.div(1e49).pow(0.7).mul(1e49)
+        if (player.tera.heptEssencePerSecond.gt(1e49)) {
+            if (player.tera.trueHept.lt(10)) player.tera.heptEssencePerSecond = player.tera.heptEssencePerSecond.div(1e49).pow(0.7).mul(1e49)
+            else player.tera.heptEssencePerSecond = player.tera.heptEssencePerSecond.div(1e49).pow(0.75).mul(1e49)
+        }
 
         player.tera.heptEssence = player.tera.heptEssence.add(player.tera.heptEssencePerSecond.mul(delta))
 
@@ -229,6 +232,7 @@ addLayer("tera", {
         player.tera.virtueEffects[3][2] = player.tera.virtueEssence[3].gte(1e10) ? Decimal.pow(2, player.tera.virtueEssence[3].div(1e10).add(1).log(7).pow(0.5)) : new Decimal(1)
         if (!player.tera.virtueUnlocks[3] && player.tera.virtueEssence[3].gte(350000)) player.tera.virtueUnlocks[3] = true
         if (!player.tera.virtueUnlocks2[3] && player.tera.virtueEssence[3].gte(1e18)) player.tera.virtueUnlocks2[3] = true
+        if (player.tera.trueHept.gte(9)) player.tera.virtue[3] = player.tera.virtue[3].add(player.tera.virtueGain[3])
         player.tera.virtueReq[4] = layers.h.hexReq(player.tera.virtue[4], 28, 1.35, new Decimal(1)).floor()
         player.tera.virtueGain[4] = layers.h.hexGain(player.tera.virtue[3], 28, 1.35, new Decimal(1)).sub(player.tera.virtue[4]).max(0).ceil()
         player.tera.virtueEssenceGain[4] = player.tera.virtue[4].div(3).pow(1.22)
@@ -237,6 +241,7 @@ addLayer("tera", {
         player.tera.virtueEffects[4][2] = player.tera.virtueEssence[4].gte(1e11) ? Decimal.pow(1.5, player.tera.virtueEssence[4].div(1e11).add(1).log(7).pow(0.7)) : new Decimal(1)
         if (!player.tera.virtueUnlocks[4] && player.tera.virtueEssence[4].gte(1.4e6)) player.tera.virtueUnlocks[4] = true
         if (!player.tera.virtueUnlocks2[4] && player.tera.virtueEssence[4].gte(1e19)) player.tera.virtueUnlocks2[4] = true
+        if (player.tera.trueHept.gte(14)) player.tera.virtue[4] = player.tera.virtue[4].add(player.tera.virtueGain[4])
         player.tera.virtueReq[5] = layers.h.hexReq(player.tera.virtue[5], 35, 1.3, new Decimal(1)).floor()
         player.tera.virtueGain[5] = layers.h.hexGain(player.tera.virtue[4], 35, 1.3, new Decimal(1)).sub(player.tera.virtue[5]).max(0).ceil()
         player.tera.virtueEssenceGain[5] = player.tera.virtue[5].div(2).pow(1.2)
@@ -245,6 +250,7 @@ addLayer("tera", {
         player.tera.virtueEffects[5][2] = player.tera.virtueEssence[5].gte(1e12) ? Decimal.pow(2, player.tera.virtueEssence[5].div(1e12).add(1).log(7).pow(0.7)) : new Decimal(1)
         if (!player.tera.virtueUnlocks[5] && player.tera.virtueEssence[5].gte(7e6)) player.tera.virtueUnlocks[5] = true
         if (!player.tera.virtueUnlocks2[5] && player.tera.virtueEssence[5].gte(1e20)) player.tera.virtueUnlocks2[5] = true
+        if (player.tera.trueHept.gte(18)) player.tera.virtue[5] = player.tera.virtue[5].add(player.tera.virtueGain[5])
         player.tera.virtueReq[6] = layers.h.hexReq(player.tera.virtue[6], 42, 1.25, new Decimal(1)).floor()
         player.tera.virtueGain[6] = layers.h.hexGain(player.tera.virtue[5], 42, 1.25, new Decimal(1)).sub(player.tera.virtue[6]).max(0).ceil()
         player.tera.virtueEssenceGain[6] = player.tera.virtue[6].pow(1.18)
@@ -253,6 +259,7 @@ addLayer("tera", {
         player.tera.virtueEffects[6][2] = player.tera.virtueEssence[6].gte(1e14) ? player.tera.virtueEssence[6].div(1e14).add(1).log(7).pow(0.7).div(100).add(1) : new Decimal(1)
         if (!player.tera.virtueUnlocks[6] && player.tera.virtueEssence[6].gte(3.5e7)) player.tera.virtueUnlocks[6] = true
         if (!player.tera.virtueUnlocks2[6] && player.tera.virtueEssence[6].gte(1e24)) player.tera.virtueUnlocks2[6] = true
+        if (player.tera.trueHept.gte(25)) player.tera.virtue[6] = player.tera.virtue[6].add(player.tera.virtueGain[6])
 
         for (let i = 0; i < 7; i++) {
             player.tera.virtueEssence[i] = player.tera.virtueEssence[i].add(player.tera.virtueEssenceGain[i].mul(delta))
@@ -780,11 +787,15 @@ addLayer("tera", {
                 if (player.tera.trueHept.eq(4)) str = str.concat("<br>At true hept 5, essence of patience is no longer reset.") // ADDED
                 if (player.tera.trueHept.eq(5)) str = str.concat("<br>At true hept 6, automate chastity gain.") // ADDED
                 if (player.tera.trueHept.eq(6)) str = str.concat("<br>At true hept 7, unlock bulk true hepting.") // ADDED
-                // Automate Chastity Gain
-                // Automate Temperance Gain
-                // Automate Diligence Gain
-                // Automate Charity Gain
-                // Automate Humility Gain
+                if (player.tera.trueHept.eq(7)) str = str.concat("<br>At true hept 8, essence of chastity is no longer reset.") // ADDED
+                if (player.tera.trueHept.eq(8)) str = str.concat("<br>At true hept 9, automate temperance gain.") // ADDED
+                if (player.tera.trueHept.eq(9)) str = str.concat("<br>At true hept 10, slightly reduce hept essence softcap.") // ADDED
+                if (player.tera.trueHept.eq(10)) str = str.concat("<br>At true hept 12, essence of temperance is no longer reset.") // ADDED
+                if (player.tera.trueHept.eq(12)) str = str.concat("<br>At true hept 14, automate diligence gain.") // ADDED
+                if (player.tera.trueHept.eq(14)) str = str.concat("<br>At true hept 16, essence of diligence is no longer reset.") // ADDED
+                if (player.tera.trueHept.eq(16)) str = str.concat("<br>At true hept 18, automate charity gain.") // ADDED
+                if (player.tera.trueHept.eq(18)) str = str.concat("<br>At true hept 20, essence of charity is no longer reset.") // ADDED
+                if (player.tera.trueHept.eq(20)) str = str.concat("<br>At true hept 24, automate humility gain.") // ADDED
                 return str
             },
             canClick() {return player.h.stage.eq(7) && player.hpw.power.gte(player.tera.trueHeptReq)},
@@ -1009,6 +1020,7 @@ addLayer("tera", {
                     player.tera.virtueGain[i] = new Decimal(0)
                     if (i == 0 && player.tera.trueHept.gte(3)) continue
                     if (i == 1 && player.tera.trueHept.gte(5)) continue
+                    if (i == 2 && player.tera.trueHept.gte(8)) continue
                     player.tera.virtueEssence[i] = new Decimal(0)
                     player.tera.virtueEssenceGain[i] = new Decimal(0)
                 }
@@ -1033,6 +1045,8 @@ addLayer("tera", {
                     player.tera.virtueGain[i] = new Decimal(0)
                     if (i == 0 && player.tera.trueHept.gte(3)) continue
                     if (i == 1 && player.tera.trueHept.gte(5)) continue
+                    if (i == 2 && player.tera.trueHept.gte(8)) continue
+                    if (i == 3 && player.tera.trueHept.gte(12)) continue
                     player.tera.virtueEssence[i] = new Decimal(0)
                     player.tera.virtueEssenceGain[i] = new Decimal(0)
                 }
@@ -1057,6 +1071,9 @@ addLayer("tera", {
                     player.tera.virtueGain[i] = new Decimal(0)
                     if (i == 0 && player.tera.trueHept.gte(3)) continue
                     if (i == 1 && player.tera.trueHept.gte(5)) continue
+                    if (i == 2 && player.tera.trueHept.gte(8)) continue
+                    if (i == 3 && player.tera.trueHept.gte(12)) continue
+                    if (i == 4 && player.tera.trueHept.gte(16)) continue
                     player.tera.virtueEssence[i] = new Decimal(0)
                     player.tera.virtueEssenceGain[i] = new Decimal(0)
                 }
@@ -1081,6 +1098,10 @@ addLayer("tera", {
                     player.tera.virtueGain[i] = new Decimal(0)
                     if (i == 0 && player.tera.trueHept.gte(3)) continue
                     if (i == 1 && player.tera.trueHept.gte(5)) continue
+                    if (i == 2 && player.tera.trueHept.gte(8)) continue
+                    if (i == 3 && player.tera.trueHept.gte(12)) continue
+                    if (i == 4 && player.tera.trueHept.gte(16)) continue
+                    if (i == 4 && player.tera.trueHept.gte(20)) continue
                     player.tera.virtueEssence[i] = new Decimal(0)
                     player.tera.virtueEssenceGain[i] = new Decimal(0)
                 }
@@ -2119,7 +2140,7 @@ addLayer("tera", {
                         ["raw-html", () => {return player.tera.trueHex.gte(12) ? "At true hex 12, unlock the fifth hex spell. [NOT IMPLEMENTED]" : ""}, {color: "white", fontSize: "16px", fontFamily: "monospace"}],
                         ["raw-html", () => {return player.tera.trueHex.gte(15) ? "At true hex 15, improve piosity's spell formula." : ""}, {color: "white", fontSize: "16px", fontFamily: "monospace"}],
                         ["raw-html", () => {return player.tera.trueHex.gte(18) ? "At true hex 18, unlock the sixth hex spell. [NOT IMPLEMENTED]" : ""}, {color: "white", fontSize: "16px", fontFamily: "monospace"}],
-                    ], {width: "650px", height: "250px", background: "#425673", border: "3px solid #273345", marginTop: "-3px", marginBottom: "-3px"}],
+                    ], {width: "650px", minHeight: "250px", background: "#425673", border: "3px solid #273345", marginTop: "-3px", marginBottom: "-3px"}],
                     ["style-column", [], {width: "650px", height: "20px", background: "#85ADE6", border: "3px solid #273345", borderRadius: "0 0 20px 20px"}],
                 ],
             },
@@ -2555,8 +2576,17 @@ addLayer("tera", {
                         ["raw-html", () => {return player.tera.trueHept.gte(4) ? "At true hept 4, automate patience gain." : ""}, {color: "white", fontSize: "16px", fontFamily: "monospace"}],
                         ["raw-html", () => {return player.tera.trueHept.gte(5) ? "At true hept 5, essence of patience is no longer reset." : ""}, {color: "white", fontSize: "16px", fontFamily: "monospace"}],
                         ["raw-html", () => {return player.tera.trueHept.gte(6) ? "At true hept 6, automate chastity gain." : ""}, {color: "white", fontSize: "16px", fontFamily: "monospace"}],
-                        ["raw-html", () => {return player.tera.trueHept.gte(7) ? "At true hept 7, unlock bulk true hepting" : ""}, {color: "white", fontSize: "16px", fontFamily: "monospace"}],
-                    ], {width: "650px", height: "250px", background: "#4a536e", border: "3px solid #2c3142", marginTop: "-3px", marginBottom: "-3px"}],
+                        ["raw-html", () => {return player.tera.trueHept.gte(7) ? "At true hept 7, unlock bulk true hepting." : ""}, {color: "white", fontSize: "16px", fontFamily: "monospace"}],
+                        ["raw-html", () => {return player.tera.trueHept.gte(8) ? "At true hept 8, essence of chastity is no longer reset." : ""}, {color: "white", fontSize: "16px", fontFamily: "monospace"}],
+                        ["raw-html", () => {return player.tera.trueHept.gte(9) ? "At true hept 9, automate temperance gain." : ""}, {color: "white", fontSize: "16px", fontFamily: "monospace"}],
+                        ["raw-html", () => {return player.tera.trueHept.gte(10) ? "At true hept 10, slightly reduce hept essence softcap." : ""}, {color: "white", fontSize: "16px", fontFamily: "monospace"}],
+                        ["raw-html", () => {return player.tera.trueHept.gte(12) ? "At true hept 12, essence of temperance is no longer reset." : ""}, {color: "white", fontSize: "16px", fontFamily: "monospace"}],
+                        ["raw-html", () => {return player.tera.trueHept.gte(14) ? "At true hept 14, automate diligence gain." : ""}, {color: "white", fontSize: "16px", fontFamily: "monospace"}],
+                        ["raw-html", () => {return player.tera.trueHept.gte(16) ? "At true hept 16, essence of diligence is no longer reset." : ""}, {color: "white", fontSize: "16px", fontFamily: "monospace"}],
+                        ["raw-html", () => {return player.tera.trueHept.gte(18) ? "At true hept 18, automate charity gain." : ""}, {color: "white", fontSize: "16px", fontFamily: "monospace"}],
+                        ["raw-html", () => {return player.tera.trueHept.gte(20) ? "At true hept 20, essence of charity is no longer reset." : ""}, {color: "white", fontSize: "16px", fontFamily: "monospace"}],
+                        ["raw-html", () => {return player.tera.trueHept.gte(24) ? "At true hept 24, automate humility gain." : ""}, {color: "white", fontSize: "16px", fontFamily: "monospace"}],
+                    ], {width: "650px", minHeight: "250px", background: "#4a536e", border: "3px solid #2c3142", marginTop: "-3px", marginBottom: "-3px"}],
                     ["style-column", [], {width: "650px", height: "20px", background: "#95A6DD", border: "3px solid #2c3142", borderRadius: "0 0 20px 20px"}],
                 ],
             },

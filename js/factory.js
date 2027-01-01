@@ -472,7 +472,7 @@
             effect(x) {
                 let eff = getBuyableAmount(this.layer, this.id).mul(0.01).mul(buyableEffect("fa", 12))
                 if (hasUpgrade("cs", 903)) eff = eff.add(1).pow(2).sub(1)
-                return eff
+                return eff.add(1)
             },
             unlocked() { return true },
             cost(x) { return this.costGrowth().pow(x || getBuyableAmount(this.layer, this.id)).mul(this.costBase()) },
@@ -481,7 +481,7 @@
                 return 'Crystal Generator'
             },
             display() {
-                return 'which are producing ' + format(tmp[this.layer].buyables[this.id].effect.mul(100)) + '% of crystals per second.\n\
+                return 'which are producing ' + format(tmp[this.layer].buyables[this.id].effect.sub(1).mul(100)) + '% of crystals per second.\n\
                     Cost: ' + format(tmp[this.layer].buyables[this.id].cost) + ' Crystals'
             },
             buy(mult) {

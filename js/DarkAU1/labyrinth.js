@@ -4973,7 +4973,7 @@ addLayer("roomD", {
     symbol: "D", // This appears on the layer's node. Default is the id with the first letter capitalized
     universe: "BH",
     row: 1,
-    branches: [["roomB", "#daff74"]],
+    branches: [["roomC", "#daff74"]],
     position: 0, // Horizontal position within a row. By default it uses the layer id and sorts in alphabetical order,
         onClick() {
         player.anl.selectedRoom = "roomD"
@@ -5007,7 +5007,7 @@ addLayer("roomE", {
     symbol: "E", // This appears on the layer's node. Default is the id with the first letter capitalized
     universe: "BH",
     row: 1,
-    branches: [["roomB", "#daff74"]],
+    branches: [["roomD", "#daff74"]],
     position: 0, // Horizontal position within a row. By default it uses the layer id and sorts in alphabetical order,
         onClick() {
         player.anl.selectedRoom = "roomE"
@@ -5041,7 +5041,7 @@ addLayer("roomF", {
     symbol: "F", // This appears on the layer's node. Default is the id with the first letter capitalized
     universe: "BH",
     row: 1,
-    branches: [["roomB", "#daff74"]],
+    branches: [["roomE", "#daff74"]],
     position: 0, // Horizontal position within a row. By default it uses the layer id and sorts in alphabetical order,
         onClick() {
         player.anl.selectedRoom = "roomF"
@@ -5075,7 +5075,7 @@ addLayer("roomG", {
     symbol: "G", // This appears on the layer's node. Default is the id with the first letter capitalized
     universe: "BH",
     row: 1,
-    branches: [["roomB", "#daff74"]],
+    branches: [["roomF", "#daff74"]],
     position: 0, // Horizontal position within a row. By default it uses the layer id and sorts in alphabetical order,
         onClick() {
         player.anl.selectedRoom = "roomG"
@@ -5109,7 +5109,7 @@ addLayer("roomH", {
     symbol: "H", // This appears on the layer's node. Default is the id with the first letter capitalized
     universe: "BH",
     row: 1,
-    branches: [["roomB", "#daff74"]],
+    branches: [["roomG", "#daff74"]],
     position: 0, // Horizontal position within a row. By default it uses the layer id and sorts in alphabetical order,
         onClick() {
         player.anl.selectedRoom = "roomH"
@@ -5143,7 +5143,7 @@ addLayer("roomBoss", {
     symbol: "<img src='resources/radiation/whiteRadiation.png' style='width:calc(60%);height:calc(60%);margin:-12.5%'></img>", // This appears on the layer's node. Default is the id with the first letter capitalized
     universe: "BH",
     row: 1,
-    branches: [["roomB", "#daff74"]],
+    branches: [["roomH", "#daff74"]],
     position: 0, // Horizontal position within a row. By default it uses the layer id and sorts in alphabetical order,
         onClick() {
         player.anl.selectedRoom = "roomBoss"
