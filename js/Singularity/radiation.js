@@ -72,8 +72,8 @@
         if (hasUpgrade("cs", 1301)) player.ra.radiationSoftcapStart = player.ra.radiationSoftcapStart.mul(10)
 
         player.ra.radiationSoftcapEffect = new Decimal(1)
-        if (player.ra.radiation.gte(player.ra.radiationSoftcapStart)) {
-            player.ra.radiationSoftcapEffect = player.ra.radiation.div(player.ra.radiationSoftcapStart).mul(5)
+        if (player.ra.radiation.add(player.ra.radiationPerSecond).gte(player.ra.radiationSoftcapStart)) {
+            player.ra.radiationSoftcapEffect = player.ra.radiation.add(player.ra.radiationPerSecond).div(player.ra.radiationSoftcapStart).mul(5)
             if (!hasUpgrade("cs", 1303)) player.ra.radiationSoftcapEffect = player.ra.radiationSoftcapEffect.pow(player.ra.radiation.div(player.ra.radiationSoftcapStart).add(1).pow(0.5).log(player.ra.radiationSoftcapStart).add(1))
             if (hasUpgrade("cs", 1303)) player.ra.radiationSoftcapEffect = player.ra.radiationSoftcapEffect.pow(player.ra.radiation.div(player.ra.radiationSoftcapStart).add(1).pow(0.45).log(player.ra.radiationSoftcapStart).add(1))
             player.ra.radiationSoftcapEffect = player.ra.radiationSoftcapEffect.div(buyableEffect("ra", 12))
@@ -590,7 +590,7 @@
                     ["raw-html", function () { return "You have " + format(player.ra.radiation) + " radiation. <small>(" + format(player.ra.radiationPerSecond) + "/s)</small>" }, {color: "white", fontSize: "24px", fontFamily: "monospace"}],
                     ["raw-html", function () { return "(Stored radiation: " + format(player.ra.storedRadiation) + ")" }, {color: "white", fontSize: "16px", fontFamily: "monospace"}],
                     ["raw-html", () => {return "After " + format(player.ra.radiationSoftcapStart) + " radiation, radiation gain is divided by /" + format(player.ra.radiationSoftcapEffect)},
-                        () => {return player.ra.radiation.gte(player.ra.radiationSoftcapStart) ? {color: "red", fontSize: "20px", fontFamily: "monospace"} : {color: "gray", fontSize: "16px", fontFamily: "monospace"}}],
+                        () => {return player.ra.radiation.add(player.ra.radiationPerSecond).gte(player.ra.radiationSoftcapStart) ? {color: "red", fontSize: "20px", fontFamily: "monospace"} : {color: "gray", fontSize: "16px", fontFamily: "monospace"}}],
                     ["blank", "25px"],
                     ["style-row", [
                         ["ex-buyable", 11], ["ex-buyable", 12], ["ex-buyable", 13],

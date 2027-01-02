@@ -32,7 +32,7 @@ function bulletHellOld(actions, values = {}, exitAction = () => {}) {
     info.blindness = values.blindness || false  // radius of visibility around player; false = disabled
     info.active = true;
     if (info.values.saveContent) {
-        let storedInfo = localStorage.getItem('bhState')
+        let storedInfo = localStorage.getItem('bhDuration')
         if (storedInfo) {
             storedInfo = JSON.parse(storedInfo)
             if (storedInfo.px) {

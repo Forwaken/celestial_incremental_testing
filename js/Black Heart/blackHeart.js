@@ -902,11 +902,14 @@ addLayer("bh", {
             player.bh.bulletHell = true
             if (!bulletHellNeo) {
                 player.subtabs["bh"]["stuff"] = "battle"
-                player.universe = "U3"
                 options.fullscreen = false
                 player.bh.bulletHell = false
-                if (player.bh.currentStage != "none") {
-                    bhAttack(Decimal.mul(player.bh.celestialite.damage, 3), 3, 0, "allPlayer", "<span style='color:#aa2798'>[BH] </span>")
+                let duration = +localStorage.getItem('bhDuration') || 10
+                if (player.bh.currentStage != "none" && player.bh.celestialite.health.gt(0)) {
+                    let amt = 0
+                    for (let i = 0; i < 3; i++) {if (player.bh.characters[i].id != "none" && Decimal.gt(player.bh.characters[i].health, 0)) amt++}
+                    if (BHS[player.bh.currentStage].skipPenalty) duration = duration * run(BHS[player.bh.currentStage].skipPenalty)
+                    bhAttack(Decimal.mul(player.bh.celestialite.damage, duration/amt), 3, 0, "allPlayer", "<span style='color:#aa2798'>[BH] </span>")
                     player.subtabs["bh"]["stuff"] = "battle"
                 } else player.subtabs["bh"]["stuff"] = "stages"
             }

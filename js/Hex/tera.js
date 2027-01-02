@@ -152,8 +152,8 @@ addLayer("tera", {
 
         let softcapStart = new Decimal(1e6)
         if (hasUpgrade("tera", "hex12")) softcapStart = softcapStart.mul(upgradeEffect("tera", "hex12"))
-        player.tera.hexEssenceSoftcap = player.tera.hexEssencePerSecond.gte(softcapStart) ? Decimal.div(0.6, player.tera.hexEssencePerSecond.div(1e6).add(1).log(1e6).pow(0.6).max(1)) : new Decimal(1)
-        if (player.tera.trueHex.gte(5) && player.tera.hexEssenceSoftcap.lt(1)) player.tera.hexEssenceSoftcap = Decimal.div(0.6, player.tera.hexEssencePerSecond.div(1e6).add(1).log(1e12).pow(0.6).max(1))
+        player.tera.hexEssenceSoftcap = player.tera.hexEssencePerSecond.gte(softcapStart) ? Decimal.div(1, player.tera.hexEssencePerSecond.div(1e6).add(1).log(1e6).pow(0.6).max(1)) : new Decimal(1)
+        if (player.tera.trueHex.gte(5) && player.tera.hexEssenceSoftcap.lt(1)) player.tera.hexEssenceSoftcap = Decimal.div(1, player.tera.hexEssencePerSecond.div(1e6).add(1).log(1e12).pow(0.6).max(1))
         player.tera.hexEssencePerSecond = player.tera.hexEssencePerSecond.div(softcapStart).pow(player.tera.hexEssenceSoftcap).mul(softcapStart)
         player.tera.hexEssence = player.tera.hexEssence.add(player.tera.hexEssencePerSecond.mul(delta))
 
@@ -1008,7 +1008,7 @@ addLayer("tera", {
         },
         "virtue4": {
             title() { return "Reset previous true hept content,<br>but gain temperance.<br><small>Req: " + formatSimple(player.tera.virtueReq[3]) + " Chastity</small>"},
-            canClick() { return player.tera.virtueGain[3].gt(0) && player.tera.heptEssence.gt(0)},
+            canClick() { return player.tera.virtueGain[3].gt(0) && player.tera.heptEssence.gt(0) && player.tera.trueHept.lt(9)},
             unlocked: true,
             onClick() {
                 player.tera.virtue[3] = player.tera.virtue[3].add(player.tera.virtueGain[3])
@@ -1027,13 +1027,13 @@ addLayer("tera", {
             },
             style() {
                 let look = {width: "175px", minHeight: "100px", fontSize: "10px", lineHeight: "1.1", border: "3px solid rgba(0,0,0,0.5)", borderRadius: "0"}
-                this.canClick() ? look.background = "#95A6DD" : look.background = "#bf8f8f"
+                player.tera.trueHept.gte(9) ? look.background = "#77bf5f" : this.canClick() ? look.background = "#95A6DD" : look.background = "#bf8f8f"
                 return look
             },
         },
         "virtue5": {
             title() { return "Reset previous true hept content,<br>but gain diligence.<br><small>Req: " + formatSimple(player.tera.virtueReq[4]) + " Temperance</small>"},
-            canClick() { return player.tera.virtueGain[4].gt(0) && player.tera.heptEssence.gt(0)},
+            canClick() { return player.tera.virtueGain[4].gt(0) && player.tera.heptEssence.gt(0) && player.tera.trueHept.lt(14)},
             unlocked: true,
             onClick() {
                 player.tera.virtue[4] = player.tera.virtue[4].add(player.tera.virtueGain[4])
@@ -1053,13 +1053,13 @@ addLayer("tera", {
             },
             style() {
                 let look = {width: "175px", minHeight: "100px", fontSize: "10px", lineHeight: "1.1", border: "3px solid rgba(0,0,0,0.5)", borderRadius: "0"}
-                this.canClick() ? look.background = "#95A6DD" : look.background = "#bf8f8f"
+                player.tera.trueHept.gte(14) ? look.background = "#77bf5f" : this.canClick() ? look.background = "#95A6DD" : look.background = "#bf8f8f"
                 return look
             },
         },
         "virtue6": {
             title() { return "Reset previous true hept content,<br>but gain charity.<br><small>Req: " + formatSimple(player.tera.virtueReq[5]) + " Diligence</small>"},
-            canClick() { return player.tera.virtueGain[5].gt(0) && player.tera.heptEssence.gt(0)},
+            canClick() { return player.tera.virtueGain[5].gt(0) && player.tera.heptEssence.gt(0) && player.tera.trueHept.lt(18)},
             unlocked: true,
             onClick() {
                 player.tera.virtue[5] = player.tera.virtue[5].add(player.tera.virtueGain[5])
@@ -1080,13 +1080,13 @@ addLayer("tera", {
             },
             style() {
                 let look = {width: "175px", minHeight: "100px", fontSize: "10px", lineHeight: "1.1", border: "3px solid rgba(0,0,0,0.5)", borderRadius: "0"}
-                this.canClick() ? look.background = "#95A6DD" : look.background = "#bf8f8f"
+                player.tera.trueHept.gte(18) ? look.background = "#77bf5f" : this.canClick() ? look.background = "#95A6DD" : look.background = "#bf8f8f"
                 return look
             },
         },
         "virtue7": {
             title() { return "Reset previous true hept content,<br>but gain humility.<br><small>Req: " + formatSimple(player.tera.virtueReq[6]) + " Charity</small>"},
-            canClick() { return player.tera.virtueGain[6].gt(0) && player.tera.heptEssence.gt(0)},
+            canClick() { return player.tera.virtueGain[6].gt(0) && player.tera.heptEssence.gt(0) && player.tera.trueHept.lt(24)},
             unlocked: true,
             onClick() {
                 player.tera.virtue[6] = player.tera.virtue[6].add(player.tera.virtueGain[6])
@@ -1108,7 +1108,7 @@ addLayer("tera", {
             },
             style() {
                 let look = {width: "175px", minHeight: "100px", fontSize: "10px", lineHeight: "1.1", border: "3px solid rgba(0,0,0,0.5)", borderRadius: "0"}
-                this.canClick() ? look.background = "#95A6DD" : look.background = "#bf8f8f"
+                player.tera.trueHept.gte(24) ? look.background = "#77bf5f" : this.canClick() ? look.background = "#95A6DD" : look.background = "#bf8f8f"
                 return look
             },
         },
@@ -1391,10 +1391,10 @@ addLayer("tera", {
         "piosityAuto": {
             costBase() { return new Decimal(1e30) },
             costGrowth() { return new Decimal(1e3) },
-            purchaseLimit() { return new Decimal(100) },
+            purchaseLimit() { return new Decimal(36) },
             currency() { return player.tera.hexEssence},
             pay(amt) { player.tera.hexEssence = this.currency().sub(amt) },
-            effect(x) { return Decimal.div(300, Decimal.pow(1.05, getBuyableAmount(this.layer, this.id).sub(1))) },
+            effect(x) { return Decimal.div(300, Decimal.pow(1.1, getBuyableAmount(this.layer, this.id).sub(1))).max(10) },
             unlocked: true,
             cost(x) { return this.costGrowth().pow(x || getBuyableAmount(this.layer, this.id)).mul(this.costBase()) },
             canAfford() { return this.currency().gte(this.cost()) && player.tera.trueHex.gte(8)},
@@ -1415,7 +1415,7 @@ addLayer("tera", {
                 setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
             },
             style() {
-                let look = {width: "158px", height: "120px", fontSize: "12px", color: "rgba(0,0,0,0.8)", border: "3px solid rgba(0,0,0,0.5)", borderRadius: "0"}
+                let look = {width: "158px", height: "120px", fontSize: "12px", lineHeight: "1", color: "rgba(0,0,0,0.8)", border: "3px solid rgba(0,0,0,0.5)", borderRadius: "0"}
                 getBuyableAmount(this.layer, this.id).gte(this.purchaseLimit()) ? look.background = "#77bf5f" : !this.canAfford() ? look.background =  "#bf8f8f" : look.background = "#ffbf00"
                 if (player.tera.trueHex.lt(8)) {look.fontSize = "20px"; look.background = "#425673"; look.color = "rgba(255,255,255,0.8)"}
                 return look
@@ -2019,7 +2019,7 @@ addLayer("tera", {
                         ["raw-html", "True Hex Upgrades", {color: "rgba(0,0,0,0.7)", fontSize: "20px", fontFamily: "monospace"}],
                     ], {width: "650px", height: "40px", background: "#85ADE6", border: "3px solid #273345", borderRadius: "20px 20px 0 0 "}],
                     ["style-row", [
-                        ["style-row", [["upgrade", "hex1"], ["bt-upgrade", "hex2"], ["upgrade", "hex3"], ["bt-upgrade", "hex4"], ["bt-upgrade", "hex5"], ["upgrade", "hex6"]], {width: "300px"}],
+                        ["style-row", [["upgrade", "hex1"], ["bt-upgrade", "hex2"], ["upgrade", "hex3"], ["bt-upgrade", "hex6"], ["bt-upgrade", "hex5"], ["upgrade", "hex4"]], {width: "300px"}],
                         ["blank", ["25px", "10px"]],
                         ["style-row", [["bt-upgrade", "hex7"], ["bt-upgrade", "hex8"], ["upgrade", "hex9"], ["bt-upgrade", "hex10"], ["bt-upgrade", "hex11"], ["bt-upgrade", "hex12"]], {width: "300px"}],
                     ], {width: "650px", height: "370px", background: "repeating-linear-gradient(135deg, #5d79a1 0px, #5d79a1 20px, #425673 20px, #425673 40px)", border: "3px solid #273345", marginTop: "-3px", marginBottom: "-3px"}],

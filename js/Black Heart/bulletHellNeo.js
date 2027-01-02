@@ -332,11 +332,14 @@ class BulletHell {
         }
         window.addEventListener("click", this.clickHandler)
 
-        // Pause Universes to prevent problems
+        // Change subtab and fullscreen
         if (this.running == false && (player.bh.celestialite.health.gt(0) || BHC[player.bh.celestialite.id].immortal)) {
             player.subtabs["bh"]["stuff"] = "bullet";
             options.fullscreen = true
         }
+
+        // Save attack duration in case of refresh
+        localStorage.setItem('bhDuration', JSON.stringify(this.duration))
 
         // Run Loop
         this.running = true
@@ -362,7 +365,6 @@ class BulletHell {
             this.overlay = null
         }
         if (next) player.subtabs["bh"]["stuff"] = next
-        player.universe = "U3"
         options.fullscreen = this.prevScreenState
         if (damage) bhAttack(Decimal.mul(player.bh.celestialite.damage, 3), 3, 0, "allPlayer", "<span style='color:#aa2798'>[BH] </span>")
     }
@@ -572,7 +574,10 @@ class BulletHell {
         this.exitActions.push(exitAction)
 
         // Extend global duration if duration value
-        if (values.duration) this.duration = this.duration + values.duration
+        if (values.duration) {
+            this.duration = this.duration + values.duration
+            localStorage.setItem('bhDuration', JSON.stringify(this.duration))
+        }
     }
 
     updatePos(e, touch = false) {
