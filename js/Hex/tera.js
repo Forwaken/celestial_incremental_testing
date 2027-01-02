@@ -752,7 +752,7 @@ addLayer("tera", {
                 if (player.tera.trueHex.eq(6)) str = str.concat("<br>At true hex 7, unlock the fourth hex spell.<br>[NOT IMPLEMENTED]")
                 if (player.tera.trueHex.eq(7)) str = str.concat("<br>At true hex 8, unlock the third set of spell buyables.") // ADDED
                 if (player.tera.trueHex.gte(8) && player.tera.trueHex.lt(10)) str = str.concat("<br>At true hex 10, unlock a true hex effect.") // ADDED
-                if (player.tera.trueHex.gte(9) && player.tera.trueHex.lt(12)) str = str.concat("<br>At true hex 12, unlock the fifth new hex spell.<br>[NOT IMPLEMENTED]")
+                if (player.tera.trueHex.gte(10) && player.tera.trueHex.lt(12)) str = str.concat("<br>At true hex 12, unlock the fifth new hex spell.<br>[NOT IMPLEMENTED]")
                 if (player.tera.trueHex.gte(12) && player.tera.trueHex.lt(15)) str = str.concat("<br>At true hex 15, improve piosity's spell formula.") // ADDED
                 if (player.tera.trueHex.gte(15) && player.tera.trueHex.lt(18)) str = str.concat("<br>At true hex 18, unlock the sixth hex spell.<br>[NOT IMPLEMENTED]")
                 return str
