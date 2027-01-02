@@ -1822,7 +1822,7 @@ addLayer("tera", {
             }
         },
         "hept6": {
-            fullDisplay() {return "<h3>Familiar Feeling</h3><br>Boost emotions based on power<br>Currently: x" + formatSimple(upgradeEffect(this.layer, this.id)) + "<br><br>Req: 42 Purities<br><small>[REQ BEING IN HEPT]</small>"},
+            fullDisplay() {return "<h3>Familiar Feeling</h3><br>Boost emotions based on power<br>Currently: x" + formatSimple(upgradeEffect(this.layer, this.id)) + "<br><br>Req: 1e480 Curses<br><small>[REQ BEING IN HEPT]</small>"},
             tooltip: "log10(Power+1)+1",
             unlocked() {return player.tera.unsealed && player.tera.trueHept.gte(1)},
             canAfford() { return player.h.stage.eq(7) && player.hcu.curses.gte("1e480")},
