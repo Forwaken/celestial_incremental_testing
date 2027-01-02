@@ -25,7 +25,10 @@ addLayer("dotf", {
         if (player.dotf.penumbral) player.dotf.slotsUsed++
         if (player.dotf.miasmata) player.dotf.slotsUsed++
 
-        player.dotf.featureScaling = Decimal.add(1, player.dotf.slotsUsed)
+        let effSlotsUsed = player.dotf.slotsUsed
+        if (player.tera.virtueUnlocks2[4]) effSlotsUsed -= 0.5
+
+        player.dotf.featureScaling = Decimal.add(1, Math.max(effSlotsUsed, 0))
     },
     clickables: {
         11: {

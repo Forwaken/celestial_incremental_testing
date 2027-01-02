@@ -1389,17 +1389,17 @@ addLayer("tera", {
             },
         },
         "piosityAuto": {
-            costBase() { return new Decimal(1e60) },
-            costGrowth() { return new Decimal(1e6) },
+            costBase() { return new Decimal(1e30) },
+            costGrowth() { return new Decimal(1e3) },
             purchaseLimit() { return new Decimal(100) },
             currency() { return player.tera.hexEssence},
             pay(amt) { player.tera.hexEssence = this.currency().sub(amt) },
             effect(x) { return Decimal.div(300, Decimal.pow(1.05, getBuyableAmount(this.layer, this.id).sub(1))) },
             unlocked: true,
             cost(x) { return this.costGrowth().pow(x || getBuyableAmount(this.layer, this.id)).mul(this.costBase()) },
-            canAfford() { return this.currency().gte(this.cost()) && player.tera.trueHex.gte(9)},
+            canAfford() { return this.currency().gte(this.cost()) && player.tera.trueHex.gte(8)},
             display() {
-                if (player.tera.trueHex.lt(9)) return "???"
+                if (player.tera.trueHex.lt(8)) return "???"
                 if (getBuyableAmount(this.layer, this.id).eq(0)) {
                     return "<h3>Auto-cast Piosity (" + formatWhole(getBuyableAmount(this.layer, this.id)) + "/" + formatWhole(this.purchaseLimit()) + ")</h3>\n\ \n\
                         Cost: " + formatWhole(tmp[this.layer].buyables[this.id].cost) + " Hex Essence"
@@ -1417,7 +1417,7 @@ addLayer("tera", {
             style() {
                 let look = {width: "158px", height: "120px", fontSize: "12px", color: "rgba(0,0,0,0.8)", border: "3px solid rgba(0,0,0,0.5)", borderRadius: "0"}
                 getBuyableAmount(this.layer, this.id).gte(this.purchaseLimit()) ? look.background = "#77bf5f" : !this.canAfford() ? look.background =  "#bf8f8f" : look.background = "#ffbf00"
-                if (player.tera.trueHex.lt(9)) {look.fontSize = "20px"; look.background = "#425673"; look.color = "rgba(255,255,255,0.8)"}
+                if (player.tera.trueHex.lt(8)) {look.fontSize = "20px"; look.background = "#425673"; look.color = "rgba(255,255,255,0.8)"}
                 return look
             },
         },
@@ -1478,17 +1478,17 @@ addLayer("tera", {
             },
         },
         "bewitchEnhance": {
-            costBase() { return new Decimal(1e90) },
-            costGrowth() { return new Decimal(1e90) },
+            costBase() { return new Decimal(1e45) },
+            costGrowth() { return new Decimal(1e45) },
             purchaseLimit() { return new Decimal(2) },
             currency() { return player.tera.hexEssence},
             pay(amt) { player.tera.hexEssence = this.currency().sub(amt) },
             effect(x) { return getBuyableAmount(this.layer, this.id).add(1) },
             unlocked: true,
             cost(x) { return this.costGrowth().pow(x || getBuyableAmount(this.layer, this.id)).mul(this.costBase()) },
-            canAfford() { return this.currency().gte(this.cost()) && player.tera.trueHex.gte(9)},
+            canAfford() { return this.currency().gte(this.cost()) && player.tera.trueHex.gte(8)},
             display() {
-                if (player.tera.trueHex.lt(9)) return "???"
+                if (player.tera.trueHex.lt(8)) return "???"
                 if (getBuyableAmount(this.layer, this.id).gte(2)) {
                     return "<h3>Unlock new Bewitch Effect (" + formatWhole(getBuyableAmount(this.layer, this.id)) + "/" + formatWhole(this.purchaseLimit()) + ")</h3>\n\
                         [MAXED]\n\ \n\
@@ -1510,7 +1510,7 @@ addLayer("tera", {
             style() {
                 let look = {width: "158px", height: "120px", fontSize: "12px", color: "rgba(0,0,0,0.8)", border: "3px solid rgba(0,0,0,0.5)", borderRadius: "0"}
                 getBuyableAmount(this.layer, this.id).gte(this.purchaseLimit()) ? look.background = "#77bf5f" : !this.canAfford() ? look.background =  "#bf8f8f" : look.background = "#b2d8d8"
-                if (player.tera.trueHex.lt(9)) {look.fontSize = "20px"; look.background = "#425673"; look.color = "rgba(255,255,255,0.8)"}
+                if (player.tera.trueHex.lt(8)) {look.fontSize = "20px"; look.background = "#425673"; look.color = "rgba(255,255,255,0.8)"}
                 return look
             },
         },
@@ -1567,17 +1567,17 @@ addLayer("tera", {
             },
         },
         "chronotachysisDuration": {
-            costBase() { return new Decimal(1e120) },
-            costGrowth() { return new Decimal(1e12) },
+            costBase() { return new Decimal(1e60) },
+            costGrowth() { return new Decimal(1e6) },
             purchaseLimit() { return new Decimal(30) },
             currency() { return player.tera.hexEssence},
             pay(amt) { player.tera.hexEssence = this.currency().sub(amt) },
             effect(x) { return getBuyableAmount(this.layer, this.id).mul(15).add(1) },
             unlocked: true,
             cost(x) { return this.costGrowth().pow(x || getBuyableAmount(this.layer, this.id)).mul(this.costBase()) },
-            canAfford() { return this.currency().gte(this.cost()) && player.tera.trueHex.gte(9)},
+            canAfford() { return this.currency().gte(this.cost()) && player.tera.trueHex.gte(8)},
             display() {
-                if (player.tera.trueHex.lt(9)) return "???"
+                if (player.tera.trueHex.lt(8)) return "???"
                 return "<h3>Improve Chronotachysis Duration (" + formatWhole(getBuyableAmount(this.layer, this.id)) + "/" + formatWhole(this.purchaseLimit()) + ")</h3>\n\
                     Currently: +" + formatTime(tmp[this.layer].buyables[this.id].effect.sub(1)) + "\n\ \n\
                     Cost: " + formatWhole(tmp[this.layer].buyables[this.id].cost) + " Hex Essence"
@@ -1589,7 +1589,7 @@ addLayer("tera", {
             style() {
                 let look = {width: "158px", height: "120px", fontSize: "12px", color: "rgba(0,0,0,0.8)", border: "3px solid rgba(0,0,0,0.5)", borderRadius: "0"}
                 getBuyableAmount(this.layer, this.id).gte(this.purchaseLimit()) ? look.background = "#77bf5f" : !this.canAfford() ? look.background =  "#bf8f8f" : look.background = "#0098E5"
-                if (player.tera.trueHex.lt(9)) {look.fontSize = "20px"; look.background = "#425673"; look.color = "rgba(255,255,255,0.8)"}
+                if (player.tera.trueHex.lt(8)) {look.fontSize = "20px"; look.background = "#425673"; look.color = "rgba(255,255,255,0.8)"}
                 return look
             },
         },
@@ -1790,7 +1790,7 @@ addLayer("tera", {
             }
         },
         "hept3": {
-            fullDisplay() {return "<h3>Further Sinning</h3><br>[NOT IMPLEMENTED]<br><br>Req: 42 Purities<br><small>[REQ BEING IN HEPT]</small>"},
+            fullDisplay() {return "<h3>Further Sinning</h3><br>Unlock the ability to sin multiple times<br>[NOT IMPLEMENTED]<br><br>Req: 42 Purities<br><small>[REQ BEING IN HEPT]</small>"},
             unlocked() {return player.tera.unsealed && player.tera.trueHept.gte(1)},
             canAfford() { return player.h.stage.eq(7) && player.hpu.totalPurity.gte(42)},
             style() {
@@ -1798,7 +1798,7 @@ addLayer("tera", {
                 hasUpgrade(this.layer, this.id) ? look.background = "#77bf5f" : !canAffordUpgrade(this.layer, this.id) ? look.background =  "#bf8f8f" : look.background = "#85ADE6"
                 return look
             }
-        }, // ADDS THE ABILITY TO SIN MULTIPLE TIMES
+        },
         "hept4": {
             fullDisplay() {return "<h3>Crystalized Tiers</h3><br>Remove crystal effect's hardcap<br><br>Cost: 140 η-Provenance<br><small>[REQ BEING IN HEPT]</small>"},
             unlocked() {return player.tera.unsealed && player.tera.trueHept.gte(1)},
@@ -2352,8 +2352,8 @@ addLayer("tera", {
                             ], () => {let look = {width: "392px", height: "27px", background: "#77bf5f", border: "3px solid rgba(0,0,0,0.5)", marginTop: "-3px"};if (player.tera.virtueEssence[4].lt(1e11)) {look.background = "#bf8f8f"};return look}],
                             ["style-row", [
                                 ["style-row", [["raw-html", "1e19", {color: "rgba(0,0,0,0.7)", fontSize: "14px", fontFamily: "monospace"}]], {width: "100px", height: "27px", borderRight: "3px solid rgba(0,0,0,0.5)"}],
-                                ["style-row", [["raw-html", () => {return "[NOT IMPLEMENTED]"}, {color: "rgba(0,0,0,0.7)", fontSize: "14px", fontFamily: "monospace"}]], {width: "289px", height: "27px"}],
-                            ], () => {let look = {width: "392px", height: "27px", background: "#77bf5f", border: "3px solid rgba(0,0,0,0.5)", marginTop: "-3px"};if (!player.tera.virtueUnlocks2[4] && player.tera.virtueEssence[4].lt(1e19)) {look.background = "#bf8f8f"};return look}],
+                                ["style-row", [["raw-html", () => {return "Reduce effective DOTFs selected by -0.5"}, {color: "rgba(0,0,0,0.7)", fontSize: "14px", fontFamily: "monospace"}]], {width: "289px", height: "27px"}],
+                            ], () => {let look = {width: "392px", height: "27px", background: "#77bf5f", lineHeight: "0.75", border: "3px solid rgba(0,0,0,0.5)", marginTop: "-3px"};if (!player.tera.virtueUnlocks2[4] && player.tera.virtueEssence[4].lt(1e19)) {look.background = "#bf8f8f"};return look}],
                         ], {width: "398px", height: "194px", borderLeft: "3px solid #95A6DD", userSelect: "none"}],
                     ], {width: "576px", height: "194px", border: "3px solid #95A6DD", background: "#719696", marginTop: "-3px"}],
                     ["style-row", [
